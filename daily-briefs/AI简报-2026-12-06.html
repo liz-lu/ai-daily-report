@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>中文 AI 资讯简报 · 2026-12-06</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f5f4f1;
+      --bg-soft: #eeece7;
+      --paper: #fffdfa;
+      --paper-2: #f8f5ef;
+      --text: #28312d;
+      --muted: #6f7771;
+      --line: rgba(56, 68, 62, 0.10);
+      --accent: #7a9b86;
+      --accent-2: #c7b293;
+      --shadow: 0 16px 45px rgba(60, 72, 66, 0.08);
+      --radius: 22px;
+      --radius-sm: 14px;
+      --font: "DM Sans", "Noto Sans SC", system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font);
+      background:
+        radial-gradient(circle at top left, rgba(122, 155, 134, 0.12), transparent 32%),
+        radial-gradient(circle at top right, rgba(199, 178, 147, 0.14), transparent 28%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    a { color: #6d8878; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .app-shell {
+      width: min(1360px, calc(100vw - 32px));
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 220px minmax(0, 1fr);
+      gap: 24px;
+      padding: 24px 0 40px;
+    }
+    .toc {
+      position: sticky;
+      top: 18px;
+      height: calc(100vh - 36px);
+      overflow: auto;
+      background: rgba(255, 253, 250, 0.76);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 18px 14px 20px;
+      box-shadow: var(--shadow);
+    }
+    .toc h1 {
+      font-size: 0.95rem;
+      margin: 0 0 10px;
+      letter-spacing: 0.06em;
+    }
+    .toc p {
+      margin: 0 0 14px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .toc-link {
+      display: block;
+      margin: 6px 0;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: transparent;
+      color: #49524d;
+      border: 1px solid transparent;
+      font-size: 0.9rem;
+    }
+    .toc-link:hover {
+      text-decoration: none;
+      background: rgba(122, 155, 134, 0.08);
+      border-color: rgba(122, 155, 134, 0.16);
+    }
+    .main {
+      min-width: 0;
+    }
+    .hero {
+      background: linear-gradient(145deg, rgba(255, 253, 250, 0.96), rgba(248, 245, 239, 0.96));
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      padding: 34px 34px 28px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      position: relative;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -80px;
+      top: -80px;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(122, 155, 134, 0.16), transparent 68%);
+      pointer-events: none;
+    }
+    .eyebrow {
+      font-size: 0.8rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+    .hero h2 {
+      margin: 0;
+      font-size: clamp(2rem, 4vw, 3.4rem);
+      line-height: 1.08;
+      letter-spacing: -0.04em;
+      max-width: 10em;
+    }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 14px;
+      margin-top: 18px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    .hero-copy {
+      max-width: 820px;
+      margin-top: 20px;
+      font-size: 1.02rem;
+      color: #39423d;
+    }
+    .hero-copy--muted {
+      color: var(--muted);
+    }
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 28px;
+    }
+    .stat-card {
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 16px 16px 14px;
+    }
+    .stat-card strong {
+      display: block;
+      font-size: 1.45rem;
+      margin-bottom: 4px;
+    }
+    .stat-card span {
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .section-card {
+      margin-top: 22px;
+      background: rgba(255, 253, 250, 0.94);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 24px;
+    }
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .section-head h2 {
+      margin: 0;
+      font-size: 1.2rem;
+      letter-spacing: -0.02em;
+    }
+    .section-head span {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .section-note {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .theme-grid,
+    .insight-grid,
+    .stories-grid {
+      display: grid;
+      gap: 14px;
+    }
+    .theme-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .insight-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .stories-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .theme-pill,
+    .insight-card,
+    .story-card,
+    .source-item {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 16px;
+    }
+    .theme-pill {
+      border-top: 3px solid var(--accent);
+    }
+    .theme-pill__top {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+    .theme-pill p,
+    .insight-card p,
+    .story-card p,
+    .source-item p {
+      margin: 0;
+      color: #44504a;
+      font-size: 0.95rem;
+    }
+    .theme-pill small {
+      display: block;
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+    .insight-columns {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 18px;
+      align-items: start;
+    }
+    .insight-side {
+      display: grid;
+      gap: 14px;
+    }
+    .insight-side ul {
+      margin: 10px 0 0 18px;
+      padding: 0;
+      color: #425049;
+    }
+    .insight-side li + li {
+      margin-top: 8px;
+    }
+    .story-card__source,
+    .source-meta {
+      color: var(--muted);
+      font-size: 0.82rem;
+      letter-spacing: 0.04em;
+      margin-bottom: 8px;
+    }
+    .story-card h3,
+    .source-item h3,
+    .insight-card h3 {
+      margin: 0 0 10px;
+      font-size: 1rem;
+      line-height: 1.4;
+    }
+    .story-card a,
+    .source-item a {
+      display: inline-block;
+      margin-top: 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .source-list {
+      display: grid;
+      gap: 12px;
+    }
+    .error-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 12px;
+    }
+    .error-item {
+      display: grid;
+      gap: 4px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: #fff;
+      border: 1px solid rgba(182, 123, 114, 0.18);
+    }
+    .error-item strong {
+      color: #8f5a53;
+    }
+    .footer-note {
+      color: var(--muted);
+      text-align: center;
+      font-size: 0.86rem;
+      padding: 18px 0 8px;
+    }
+    @media (max-width: 1100px) {
+      .app-shell {
+        grid-template-columns: 1fr;
+      }
+      .toc {
+        position: relative;
+        top: 0;
+        height: auto;
+      }
+    }
+    @media (max-width: 860px) {
+      .hero,
+      .section-card {
+        padding: 18px;
+      }
+      .hero-stats,
+      .theme-grid,
+      .insight-grid,
+      .stories-grid,
+      .insight-columns {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="toc">
+      <h1>AI Brief</h1>
+      <p>每日聚合 + 主题整理 + 模型导语</p>
+      <a class="toc-link" href="#hero">封面摘要</a>
+      <a class="toc-link" href="#overview">主题地图</a>
+      <a class="toc-link" href="#insights">模型总结</a>
+      <a class="toc-link" href="#大模型-应用-智能体">大模型 / 应用 / 智能体</a><a class="toc-link" href="#云-大厂-生态">云 / 大厂 / 生态</a><a class="toc-link" href="#数据-安全-合规-社会议题">数据 / 安全 / 合规 / 社会议题</a><a class="toc-link" href="#芯片-算力-推理">芯片 / 算力 / 推理</a><a class="toc-link" href="#产业-投融资-活动">产业 / 投融资 / 活动</a><a class="toc-link" href="#具身-机器人-智驾">具身 / 机器人 / 智驾</a><a class="toc-link" href="#其他-ai-科技动态">其他 AI 科技动态</a>
+      <a class="toc-link" href="#timeline">分源时间线</a>
+      <a class="toc-link" href="#errors">抓取异常</a>
+    </aside>
+    <main class="main">
+      <section class="hero" id="hero">
+        <div class="eyebrow">Chinese AI Daily Brief</div>
+        <h2>中文 AI 资讯简报</h2>
+        <div class="hero-meta">
+          <span>2026-12-06</span>
+          <span>18:43（北京时间）</span>
+          <span>IT之家、Solidot、量子位、雷锋网</span>
+        </div>
+        <p class="hero-copy">12月6日，AI新闻集中在模型能力、工程效率与生态落地三条线上：MSRA开源Agent框架、Claude预训练曲线公开、DeepSeek循环Transformer改造等消息，显示模型与智能体研究仍在快速迭代；阿里云、百度词元所、阶跃星辰等则推进AI Coding、模型上架与科研合作。与此同时，Getty诉Stability AI案复盘、微软Edge后量子密码迁移、滴滴自动驾驶欧洲投资等议题，提示合规、安全与国际化正成为产业落地的重要变量。</p>
+        <div class="hero-stats">
+          <div class="stat-card"><strong>34</strong><span>有效条目</span></div>
+          <div class="stat-card"><strong>4</strong><span>来源栏目</span></div>
+          <div class="stat-card"><strong>7</strong><span>主题分组</span></div>
+          <div class="stat-card"><strong>1</strong><span>抓取异常</span></div>
+        </div>
+      </section>
+
+      <section class="section-card" id="overview">
+        <div class="section-head"><h2>本期概览与主题地图</h2><span>帮助先看懂今天在发生什么</span></div>
+        <p class="section-note">页面优先把信息压成可扫读的卡片，再保留完整时间线与原始链接，避免文本连在一起造成阅读疲劳。</p>
+        <div class="theme-grid"><article class="theme-pill" style="--accent:#7a9b86;"><div class="theme-pill__top"><span>大模型 / 应用 / 智能体</span><strong>15</strong></div><p>模型与应用正快速向真实工作流收敛</p><small>IT之家、Solidot、量子位、雷锋网</small></article><article class="theme-pill" style="--accent:#8f9bb8;"><div class="theme-pill__top"><span>云 / 大厂 / 生态</span><strong>10</strong></div><p>平台与生态的整合能力决定扩散半径</p><small>IT之家、Solidot、雷锋网</small></article><article class="theme-pill" style="--accent:#b67b72;"><div class="theme-pill__top"><span>数据 / 安全 / 合规 / 社会议题</span><strong>10</strong></div><p>效率之外，治理与边界问题变得更紧迫</p><small>IT之家、Solidot、雷锋网</small></article><article class="theme-pill" style="--accent:#9f8a68;"><div class="theme-pill__top"><span>芯片 / 算力 / 推理</span><strong>9</strong></div><p>基础设施的效率叙事持续升温</p><small>IT之家、量子位、雷锋网</small></article><article class="theme-pill" style="--accent:#bea06d;"><div class="theme-pill__top"><span>产业 / 投融资 / 活动</span><strong>9</strong></div><p>资本、合作与大会正在放大行业方向感</p><small>IT之家、雷锋网</small></article><article class="theme-pill" style="--accent:#8aa4b1;"><div class="theme-pill__top"><span>具身 / 机器人 / 智驾</span><strong>7</strong></div><p>物理世界里的 AI 仍在拼落地速度</p><small>IT之家、Solidot、量子位、雷锋网</small></article><article class="theme-pill" style="--accent:#97a19a;"><div class="theme-pill__top"><span>其他 AI 科技动态</span><strong>1</strong></div><p>零散动态中仍有值得继续跟踪的信号</p><small>量子位</small></article></div>
+      </section>
+
+      <section class="section-card" id="insights">
+        <div class="section-head"><h2>模型总结</h2><span>作为导读，不替代原始新闻</span></div>
+        <div class="insight-columns">
+          <div>
+            <div class="insight-grid"><article class="insight-card"><h3>模型与智能体工程效率提升</h3><p>MSRA开源Agent框架以单一bash脚本跑赢官方Harness，DeepSeek被改造为循环Transformer且仅需4张GPU循环8轮，Claude预训练loss曲线公开显示算力消耗低于预期。相关进展集中在训练与推理效率、智能体框架轻量化，反映研究社区对成本与可复现性的关注上升。</p></article><article class="insight-card"><h3>AI Coding与模型分发生态加速</h3><p>阿里云“码上2027”大会讨论AI Coding离企业生产力还有多远，即梦上线桌面客户端面向专业视频创作者，MiniMax M4上架百度词元所模型市场。大厂与模型厂商正通过工具链、创作工作台和模型市场，推动模型能力进入具体生产场景。</p></article><article class="insight-card"><h3>合规、安全与国际化并行推进</h3><p>Getty诉Stability AI案复盘讨论知识产权与生成式AI的规则滞后，微软宣布Edge加快向后量子密码学过渡并计划2027年停止信任ECDSA P-256 CA密钥，滴滴自动驾驶获MUTUA战略投资推进欧洲落地。安全合规与海外市场拓展成为AI产业化的并行议题。</p></article><article class="insight-card"><h3>科研与产业活动连接模型与场景</h3><p>阶跃星辰推出StepThesis科研助力计划，面向高校与科研机构开放模型API等资源；GAIR大会回顾十年历程并公布首批嘉宾，IFA沟通会聚焦实用型AI、机器人与互联生活。模型进入实验室和消费科技场景的通道正在增多。</p></article></div>
+          </div>
+          <div class="insight-side">
+            <article class="insight-card">
+              <h3>影响观察</h3>
+              <ul><li>Agent框架与循环Transformer等效率导向研究若被验证，可能降低智能体部署与模型推理的算力门槛，但当前信息仍以单点发布为主，需观察复现与生产环境表现。</li><li>AI Coding从工具热度走向企业生产力仍需工程化、权限治理与流程整合，阿里云大会讨论显示行业关注点正从生成能力转向落地效率。</li><li>模型市场上架与科研计划有助于扩大模型触达面，但也意味着模型供应、API计费与数据合规责任需要在平台侧进一步明确。</li><li>Getty诉Stability AI案与微软后量子密码迁移分别指向内容版权和技术安全两条合规线，相关时间表可能影响AI产品在英国及企业浏览器生态中的部署节奏。</li></ul>
+            </article>
+            <article class="insight-card">
+              <h3>持续关注</h3>
+              <ul><li>MSRA开源Agent框架的社区复现与基准表现</li><li>Claude预训练loss曲线公开后的行业算力讨论</li><li>DeepSeek循环Transformer改造的后续验证</li><li>阿里云AI Coding企业落地进展与客户案例</li></ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-card" id="大模型-应用-智能体"><div class="section-head"><h2>大模型 / 应用 / 智能体</h2><span>15 条</span></div><p class="section-note">模型与应用正快速向真实工作流收敛</p><div class="stories-grid"><article class="story-card"><div class="story-card__source">量子位</div><h3>MSRA全新开源Agent框架，一个bash跑赢御三家官方Harness</h3><a href="https://www.qbitai.com/2026/12/515599.html" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">量子位</div><h3>Claude预训练loss曲线公开！烧掉的算力远低预期</h3><a href="https://www.qbitai.com/2026/12/515539.html" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">量子位</div><h3>上世纪国产Agent论文火了！满篇当今AI热词，武汉理工出品</h3><a href="https://www.qbitai.com/2026/12/515519.html" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">量子位</div><h3>刚刚，OpenAI宣称证伪四维光滑庞加莱猜想！</h3><a href="https://www.qbitai.com/2026/12/515507.html" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">量子位</div><h3>Claude之父：黄仁勋是个贪婪的人</h3><p>CEO顶着面包来开会，员工在Slack上跟他吵架，这就是Anthropic。</p><a href="https://www.qbitai.com/2026/12/515393.html" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">雷锋网</div><h3>AI Coding狂飙，离企业生产力还有多远？</h3><p>“30多年前，谭浩强老师写了《C程序设计》，我打开DOS系统，从那个蓝色的工作界面开始了我的职业生涯。30多年过去，我做过软件行业，经历了多个时代的发展进化，一直走到今天——2026年，AI Coding真正爆发了。” 在12月2日阿里云“码上2027”大会上，阿里云智能集团资深副总裁、公共云事业部总裁刘伟光谈到了AI Coding对软件行业带来的“质的变化”：AI Coding可突破人力7×24小时工作上限、快速生成高复杂度代码、打破全栈工程师能力限制。 但AI Coding是否已经像过去的软件行业一样，100%渗透到企业生产、制造和管理的各类场景中？ “其实还没有。”在刘伟光看来，原因并不在于模型不够强大，而是要思考这三个问题：哪些更复杂的任务可以交给AI？AI如何进入企业内部？如何让AI生成的代码乃至系统级Agent真正在企业中落地？ AI Coding转化为生产力，卡在哪？ 对企业来讲，现有的研发体系、环境以及安全能力如何跟上AI Coding的发展速度，是一个系统性难题。 模型生成代码不代表项目完成交付，代码量的增长也不代表企业生产力的提升。在刘伟光看来，具备强编程能力的模型底座只是起点，工程化、Agent…</p><a href="https://www.leiphone.com/category/industrycloud/07ou3rKkY1WtBUZ1.html" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">雷锋网</div><h3>让大模型真正参与科研，阶跃推出 StepThesis 科研助力计划</h3><p>模型进入实验室的速度，正在追上它进入办公室的速度。 作者丨 周蕾 编辑丨岑 峰 12月4日，阶跃星辰宣布正式发起“阶跃科研助力计划”（StepThesis），即日起面向高校、科研院所及企业研究机构的科研人员开放申请，让前沿模型进入真实的实验场景、计算任务与科研课题，助力科研工作。入选者将获得包括阶跃专属模型 API 额度、阶跃开放生态合作资源、前沿能力优先内测等一系列资源支持，目前，该计划已在阶跃开放平台「阶跃科研助力计划」官网（https://platform.stepfun.com/stepthesis）正式上线并开放申请。 根据官方介绍，AI 正逐步进入科研工作的更多环节，从数据整理、仿真搭建、文献梳理，到参与实验计算和复杂科研任务等。 比如阶跃列举出的这四类场景，一定程度上代表了科研中那些最消耗时间和精力，但必不可少的基础工作： 一是构建科研数据分析系统。把模型接入课题组的数据平台或个人工作流，完成异构数据的清洗、整理、建模与可视化，沉淀为一套可复用、可传承的分析系统。…</p><a href="https://www.leiphone.com/category/aijuejinzhi/ebcmBIL9QOXbiBcK.html" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">雷锋网</div><h3>MiniMax M4模型上架百度词元所</h3><p>12月4日，MiniMax新模型M4已正式上线百度词元所模型市场。据了解，百度词元所已与MiniMax开展深度合作，开发者在词元所上接入原厂供应资源，享受可信、可靠的模型服务。 据MiniMax官方介绍，M4是一个拥有 2.74 万亿参数、单 Token 激活 660 亿参数、支持百万 Token 上下文的原生多模态模型。其在包括编程、专业知识、RSI、芯片设计、金融和商业、设计（3D 建模、游戏、视频制作）以及 Computer Use 上，M4 都站在了国内模型和开源模型的智能前沿。</p><a href="https://www.leiphone.com/category/industrynews/dptdLMaMcUDv90dX.html" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">雷锋网</div><h3>亚马逊云科技年度技术合作伙伴奖揭晓，中美AI数据厂商OceanBase、Snowflake分获区域奖</h3><p>近日，在拉斯维加斯举行的亚马逊云科技re:Invent 2026 大会上，OceanBase 获得亚马逊云科技大中华区年度技术合作伙伴奖。该奖项旨在表彰合作伙伴依托亚马逊云科技降低成本、提升业务敏捷性以及加快业务创新的落地成果与商业化表现。奖项由亚马逊云科技专家小组基于严格的标准和第三方调研机构Canalys对申报数据进行审计评选而出。该奖项是对OceanBase 在亚马逊云科技Marketplace 上的业务进展和全球客户增长的进一步肯定和认可。 本届亚马逊云科技年度技术合作伙伴奖的六家得主中，有三家来自AI数据基础设施领域。MongoDB、Snowflake 和 OceanBase 分别获得拉美区、欧洲中东及非洲区和大中华区奖。全球奖由大模型公司 Anthropic 获得，北美区和亚太及日本区的得主则分别是可观测性厂商 Dynatrace 和身份管理厂商 Okta。 多云是 OB Cloud 拓展全球市场的重要路径。2022年，OceanBase 与亚马逊云科技开始合作，云数据库 OB Cloud 同年上架亚马逊云科技Marketplace。目前，OB Cloud…</p><a href="https://www.leiphone.com/category/industrynews/ZSSWtlt2l4WenC2M.html" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">雷锋网</div><h3>大湾区最大 AI 顶会十年回顾：大模型高歌猛进，机器人久久为功丨GAIR 2026</h3><p>2016 年的夏天，三百多人挤在一个会议厅里听 AI 方向的学者讲话。那一年，AlphaGo 刚刚击败李世石，整个行业都沉浸在“奇点要来了”的气氛里。 中国工程院院士、鹏城实验室主任高文站上台，提醒在座各位，学术界和产业界之间，沟通平台太少了。他是大会主席，也是 GAIR 的发起人之一。那届大会，200 多位演讲者，话题横跨机器人、计算机视觉、语音识别、金融科技。边界很宽，野心很大。 试图在学产之间架一座桥 ，这是第一届全球人工智能与机器人大会（GAIR）的底色。 此后，大会没有停下脚步。2017 年，主题转向产业落地；2018 年，拆分成十几个垂直专场；2019 年，以人工智能四十周年为节点，把历史感引入议程；2020 年，AI 新基建、联邦学习、城市大脑；2021 年，自主创新与数智转型；2023 年，出海新加坡，直面大模型时代；2025 年，回到深圳，世界模型、具身数据、国产算力全部上台。 今年，AI 的能力边界不断扩展，大模型开始尝试理解空间、预测环境，具身智能也从实验室走向产业，成为新的技术焦点。GAIR 2026 定于 12 月 18 日至 19 日在深圳召开，主题是 “AIR十年之约”。…</p><a href="https://www.leiphone.com/category/ai/IOrGSTvT3wAgCOgL.html" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">IT之家</div><h3>摩尔线程交付 2 万卡全功能 GPU 刷新单体纪录，集群点亮用于大模型训练</h3><p>IT之家 12 月 6 日消息，摩尔线程今日公告称，公司全功能 GPU 产品 MTT S5000 累计 20,000 卡 订单对应产品已全部完成交付，应用于终端客户主导建设的大型智算集群。 公告称，本次交付产品应用于终端客户主导建设的大型智算集群，公司为该项目的 GPU 产品供应方。终端客户通过 OEM 及经销渠道向公司下达订单，公司主要提供基于 MTTS5000 的全功能 GPU 产品。根据公司经营情况统计，公司就该项目累计订单对应的 GPU 产品数量已达 20,000 卡，相关订单涉及产品已全部完成交付。 IT之家从公告获悉，近期，该公司收到终端客户反馈，由上述产品搭建的 GPU 智算集群已 全部成功上架、点亮 ，后续将主要用于大模型训练，并可支持模型推理等任务，为相关行业客户提供算力支持。 公告提到，本次产品交付是公司智算 GPU 产品截至目前实现的单体智算集群层面 最大规模批量交付 ，相关集群上架、点亮标志着公司在规模化算力供给和商业化落地方面迈上新的台阶，更是公司技术研发、产品工程化、供应链协同及规模化交付能力的集中体现。 该公司表示将持续以自主全功能 GPU…</p><a href="https://www.ithome.com/1/037/721.htm" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">IT之家</div><h3>MiniMax 创始人闫俊杰：下一代视频模型，是智能的视觉表达层</h3><p>IT之家 12 月 6 日消息，据证券时报今日报道，MiniMax 伙伴日 12 月 6 日在沪举行。MiniMax 创始人闫俊杰表示，公司的开源视频模型 H3 开放权重仅 4 个月，累计下载量已突破 2 亿次。 下一代视频模型，是智能的视觉表达层 。 他认为，可以将 DiT（Diffusion Transformer）架构想象成一种可视化工具， 能够与语言模型交互 。模型生成能力会越来越强，生成将变得实时、可交互，并对文化娱乐产业产生巨大影响。 IT之家注意到，闫俊杰此前透露，H3 在过去两个月内下载量呈爆发式增长。近 30 天内， 该模型平均下载速度高达约 26 次 / 秒 。在生态建设方面，H3 已衍生出 1893 个衍生仓库，并被全球超过 100 家高校和实验室采纳，作为底层基础进行前沿科研与运营创新。 今年 8 月，MiniMax 正式开源新一代 通用视频模型 MiniMax H3 。据介绍，MiniMax H3 是一个通用型全模态生成系统。它能够统一理解由文本、图像、视频和音频构成的多模态上下文，并可生成最高 2K 分辨率、最长 15 秒、带有原生立体声音频的视频。得益于以任务泛化为导向的系统设计，H3…</p><a href="https://www.ithome.com/1/037/719.htm" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">IT之家</div><h3>第十六届中国航展明天开幕，太空人工智能系统航展首秀</h3><p>IT之家 12 月 6 日消息，据央视新闻今日报道，第十六届中国航展将于 12 月 7 日在珠海开幕，一套首秀的太空人工智能核心信息底座亮相航空航天馆。 报道称，这套系统犹如给卫星装上了 AI 计算机，具备智联、智算、智控三大核心能力，为各类卫星应用提供统一的连接、计算与管控底座。 据航天科技集团工作人员苏本哲介绍， 智算单机相当于卫星的大脑 ，可以支撑星载大模型和智能体稳定运行；智联单机相当于卫星的神经，负责星间和星内的高速数据传输；智控单机相当于卫星的小脑，负责姿态控制以及任务规划。 整套系统部署到卫星之后，从观测到反馈结果的时效将从小时级压缩到秒级 ，服务于智慧交通、智慧海洋、应急救援等各类应用场景。 延伸阅读 中国航展全称为中国国际航空航天博览会，创办于 1996 年，此后逢双年在广东珠海举办，2026 年恰逢其创办 30 周年，本届为第十六届。 本届航展于 2026 年 12 月 7 日至 13 日在珠海举办，并首次采用“一展三区”模式，除珠海国际航展中心主展区外，另设莲洲无人装备展示区和高栏海上装备展示区；三大展区相互独立、门票不通用，其中高栏海上展区免费但需提前线上预约。 上一届即第十五届中国航展于…</p><a href="https://www.ithome.com/1/037/697.htm" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">IT之家</div><h3>公安部网安局通报 2026 年 AI 大模型监督检查情况：超六成企业训练数据环节存在问题</h3><p>IT之家 12 月 6 日消息，公安部网安局今日发文称，公安机关依照《公安机关网络空间安全监督检查办法》（公安部令第 176 号）的工作要求，以“全链打击、类案打击、生态治理”为导向，坚持打管衔接，对网络运营者、数据处理者、个人信息处理者等履行法律法规规定的网络安全、数据安全、信息安全义务情况开展监督检查，以防范、治理网络违法犯罪。 IT之家从文章获悉，2026 年，公安部网安局组织各地公安网安部门， 针对已备案登记的人工智能大模型、服务开展监督检查工作 。从情况分析来看，信息安全、网络安全、数据安全三条线上暴露的短板，呈现出一种共同的底层特征：多数运营主体的防护资源 仍然集中在“让模型少说错话”的层面 ，而对模型输出内容、数据的流转、使用，缺乏可验证的管控能力。 信息安全 文章提到，信息安全的风险隐患，在生成式人工智能场景下呈现明显的“内容驱动”特征。模型本身不能直接实施犯罪，但 滥用其生成能力实施违法犯罪 的情况正日益增多。 谣言生成：低成本、批量化，干扰公共秩序 谣言生成是当前执法介入密集的风险类型。这类行为生成门槛低，内容仿真度高，传播速度快，一条虚假灾情视频在算法推荐下可在短时间内触达大量本地用户。…</p><a href="https://www.ithome.com/1/037/692.htm" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">Solidot</div><h3>亚马逊限制销售 AI 玩具</h3><p>在多项调查发现 AI 玩具会向儿童提供危险或性暗示信息之后，亚马逊宣布 AI 儿童玩具在其平台上架前需通过 一个旨在增强安全性的预审批要求。AI 玩具商家必须先提供证据证明该玩具：(1)符合相关隐私保护法律和适合儿童年龄的设计规范，（2）具备儿童安全与隐私保护功能，如专为儿童设计的内容过滤机制、允许对儿童的活动、限制及内容进行管控的家长控制功能，以及允许家长审核和删除其子女个人数据的功能。亚马逊表示新政策适用于面向 14 岁以下儿童、利用生成式 AI 根据儿童的语音、文字、绘画、照片或手势，生成全新的、非重复性响应或内容的产品。</p><a href="https://www.solidot.org/story?sid=86077" target="_blank" rel="noreferrer">查看原文</a></article></div></section><section class="section-card" id="云-大厂-生态"><div class="section-head"><h2>云 / 大厂 / 生态</h2><span>10 条</span></div><p class="section-note">平台与生态的整合能力决定扩散半径</p><div class="stories-grid"><article class="story-card"><div class="story-card__source">雷锋网</div><h3>AI Coding狂飙，离企业生产力还有多远？</h3><p>“30多年前，谭浩强老师写了《C程序设计》，我打开DOS系统，从那个蓝色的工作界面开始了我的职业生涯。30多年过去，我做过软件行业，经历了多个时代的发展进化，一直走到今天——2026年，AI Coding真正爆发了。” 在12月2日阿里云“码上2027”大会上，阿里云智能集团资深副总裁、公共云事业部总裁刘伟光谈到了AI Coding对软件行业带来的“质的变化”：AI Coding可突破人力7×24小时工作上限、快速生成高复杂度代码、打破全栈工程师能力限制。 但AI Coding是否已经像过去的软件行业一样，100%渗透到企业生产、制造和管理的各类场景中？ “其实还没有。”在刘伟光看来，原因并不在于模型不够强大，而是要思考这三个问题：哪些更复杂的任务可以交给AI？AI如何进入企业内部？如何让AI生成的代码乃至系统级Agent真正在企业中落地？ AI Coding转化为生产力，卡在哪？ 对企业来讲，现有的研发体系、环境以及安全能力如何跟上AI Coding的发展速度，是一个系统性难题。 模型生成代码不代表项目完成交付，代码量的增长也不代表企业生产力的提升。在刘伟光看来，具备强编程能力的模型底座只是起点，工程化、Agent…</p><a href="https://www.leiphone.com/category/industrycloud/07ou3rKkY1WtBUZ1.html" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">雷锋网</div><h3>即梦上线全新桌面客户端，提供一站式 AI 创作体验</h3><p>12月3日，即梦AI正式上线全新桌面客户端，面向专业视频创作者，构建一站式AI创作工作台，提供大屏高清创作、工程化项目管理、多任务批量生成能力。 全新桌面端可联动飞书、百度网盘、ComfyUI、Blender等工具，支持操作电脑浏览器搜索灵感参考、批量执行任务，大幅降低复杂任务执行门槛。用户不仅可以一键导入本地素材，秒级呈现图片、视频和音频，也能将画布、生成流和工作室的新产物，以原始格式与质量，自动保存在本地。即使云端改名或删除，本地文件也不受影响。目前，即梦桌面端已可通过官网下载，支持macOS与Windows系统。 最近一段时间，即梦产品更新频繁，先后上线短剧工作室、动效工作室、营销工作室等功能，同步上线Seedream 5.5、Seed Audio1.5等最新创作模型，针对创作者在淡季积分消耗少、容易闲置过期的情况，还特别推出延期卡。即梦相关负责人表示，未来即梦会持续优化产品功能，针对广告、电商、影视等场景提供专业、好用的创作工具，更好满足创作者真实需求。 雷峰网 雷峰网</p><a href="https://www.leiphone.com/category/industrynews/w6xYSxHw91tx0Ixj.html" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">雷锋网</div><h3>MiniMax M4模型上架百度词元所</h3><p>12月4日，MiniMax新模型M4已正式上线百度词元所模型市场。据了解，百度词元所已与MiniMax开展深度合作，开发者在词元所上接入原厂供应资源，享受可信、可靠的模型服务。 据MiniMax官方介绍，M4是一个拥有 2.74 万亿参数、单 Token 激活 660 亿参数、支持百万 Token 上下文的原生多模态模型。其在包括编程、专业知识、RSI、芯片设计、金融和商业、设计（3D 建模、游戏、视频制作）以及 Computer Use 上，M4 都站在了国内模型和开源模型的智能前沿。</p><a href="https://www.leiphone.com/category/industrynews/dptdLMaMcUDv90dX.html" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">雷锋网</div><h3>华为Mate X8开售即火爆，以全面进化诠释“华为史上最强大折叠”</h3><p>12月4日，全新一代大折叠华为Mate X8迎来首销。全渠道同步开售之后，线上平台迅速售罄，线下门店客流云集、购机队伍有序排起，市场热度远超预期。从预约阶段持续攀升的关注度，到首销当日集中释放的抢购热潮，华为Mate X8延续大折叠系列一贯强劲的市场号召力，以“眼前一亮，大不一样”的全方位焕新体验，回应消费者对“史上最强大折叠”的热切期待。 这份高涨的市场反响，首先来自消费者对华为Mate X8外观设计的认可。新机推出青云锦、紫金锦、丹霞锦、苍穹黑、雪域白五款焕新配色，并对背板、摄像头模组、腰线进行全面重构，辨识度与高级感同步拉满，是华为大折叠史上外观升级幅度最大的一次。其中，紫金锦沉稳大气而不失张力；青云锦清雅利落且富有科技感，既能在商务场合中尽显从容格调，又契合日常多样穿搭风格，让折叠机不再只是一款通讯工具，更成为承载审美品味的随身单品。 屏幕作为折叠手机的核心载体，华为Mate X8围绕 “大、亮、平”…</p><a href="https://www.leiphone.com/category/industrynews/kSA3EwyzOIoVrLlp.html" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">雷锋网</div><h3>亚马逊云科技年度技术合作伙伴奖揭晓，中美AI数据厂商OceanBase、Snowflake分获区域奖</h3><p>近日，在拉斯维加斯举行的亚马逊云科技re:Invent 2026 大会上，OceanBase 获得亚马逊云科技大中华区年度技术合作伙伴奖。该奖项旨在表彰合作伙伴依托亚马逊云科技降低成本、提升业务敏捷性以及加快业务创新的落地成果与商业化表现。奖项由亚马逊云科技专家小组基于严格的标准和第三方调研机构Canalys对申报数据进行审计评选而出。该奖项是对OceanBase 在亚马逊云科技Marketplace 上的业务进展和全球客户增长的进一步肯定和认可。 本届亚马逊云科技年度技术合作伙伴奖的六家得主中，有三家来自AI数据基础设施领域。MongoDB、Snowflake 和 OceanBase 分别获得拉美区、欧洲中东及非洲区和大中华区奖。全球奖由大模型公司 Anthropic 获得，北美区和亚太及日本区的得主则分别是可观测性厂商 Dynatrace 和身份管理厂商 Okta。 多云是 OB Cloud 拓展全球市场的重要路径。2022年，OceanBase 与亚马逊云科技开始合作，云数据库 OB Cloud 同年上架亚马逊云科技Marketplace。目前，OB Cloud…</p><a href="https://www.leiphone.com/category/industrynews/ZSSWtlt2l4WenC2M.html" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">IT之家</div><h3>16+512G 7999 → 3899 元：华为 Pura 80 Pro+ 新低，配一英寸高动态主摄</h3><p>华为 Pura 80 系列手机 2025 年 6 月 11 日发布，Pro + 起售价 7999 元，支持天通卫星通信。 今日京东直降至 3899 元： 京东 HUAWEI Pura 80 Pro+ 16GB+512GB 折后 3899 元 直达链接 搭载 麒麟 9020 芯片 （与刚刚发布的 华为 Mate 90 Air 采用同一芯片，90 Air 现售 4999 元），其他亮点如下。 影像 5000 万 1 英寸高动态主摄，F1.6–F4.0 可变光圈 + OIS；搭配红枫原色多光谱镜头做色彩校准，明暗反差大、夜景色彩准。 4800 万超聚光微距长焦（4 倍光学、支持近距微距 + OIS），再加超广角，全焦段完整；XMAGE 升级，有个性色卡、AI 辅助构图、AI 去反光等创作功能。 双卫星通信 天通卫星通话 + 双向北斗卫星消息（可发图），带卫星寻呼、智能选星，无地面信号时也能联系外界。 屏幕、防护与续航 6.8 英寸 LTPO OLED，峰值 3000 nit、1–120 Hz、1440 Hz 高频 PWM 调光，第二代玄武钢化昆仑玻璃，IP68+IP69。 5700 mAh 大电池 + 100 W 有线 +…</p><a href="https://www.ithome.com/1/037/712.htm" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">IT之家</div><h3>微软宣布加快 Edge 浏览器向后量子密码学过渡进程，2027 年 3 月 15 日起停止信任 ECDSA P-256 CA 密钥</h3><p>IT之家 12 月 6 日消息，当地时间 12 月 4 日，微软宣布加快 Edge 浏览器的后量子密码学（post-quantum cryptography，PQC）过渡时间表。 自 2027 年 3 月 15 日起，Edge 计划停止信任证书颁发机构（CA）证书中的 ECDSA P-256 (secp256r1) 密钥。 IT之家注意到，这一时间点与谷歌此前为 Chrome 浏览器设定的截止日期相同。 Edge 也在积极推进，计划于 2027 年初支持用于后量子身份验证的默克尔树证书（Merkle Tree Certificates，MTC）。上述变更也适用于使用 Microsoft WebView2 的应用程序。 自 2027 年 3 月 15 日起，Edge 将停止信任任何证书链中包含 ECDSA P-256 CA 密钥的网站证书， 网站的访问者将看到一个全屏警告 。 官方表示，为了保持受信任状态，网站需要更换为证书链中不含 ECDSA P-256 CA 密钥的新证书。 相关阅读： 《 美国国家安全局警告后，谷歌、Mozilla 将弃用 P-256 椭圆曲线加密标准 》</p><a href="https://www.ithome.com/1/037/709.htm" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">IT之家</div><h3>腾讯云：12 月 8 日 0 点对混元 3D 3.6&amp;Texture 积分档位调整，标准、高清、8K 超清三档计费</h3><p>IT之家 12 月 6 日消息，12 月 6 日，腾讯云宣布，将在 2026 年 12 月 8 日 0 点对混元 3D 3.6（Hy3D 3.6）及混元 3D Texture（Hy3D Texture 3.6）相关接口的积分计费方式进行了梳理与优化。 IT之家从公告获悉，优化后，接口将支持按 标准、高清、8K 超清 三档分辨率分别计费，用户可根据业务场景按需选择。计费按用户所选档位执行，用量与档位一一对应。同时，腾讯云对各档位的积分档位做了动态的调整，标准与高清档位所需积分相应优化，整体更贴合实际用量。 本次调整仅涉及积分档位划分，不涉及积分单价，用户已享有的折扣与所购资源均按原规则继续生效，现有权益不受影响。 型 功能 版本（具体参数对应） 调整前扣减积分 调整后积分 ﻿ Hy3D 3.6 ﻿ 单图生几何（image_base64/image_url） generate_type=Geometry 25 25 多图生几何（multi_view_images） generate_type=Geometry 45 25 文生高模几何（prompt） generate_type=Geometry 45 30…</p><a href="https://www.ithome.com/1/037/707.htm" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">Solidot</div><h3>Meta 允许美国青少年退出 Instagram 算法推荐信息流</h3><p>作为 Meta 与美国各州总检察长就青少年安全问题达成的和解协议的一部分，美国大多数州 13-17 岁 Instagram 用户可以选择退出算法推荐内容，他们可将默认的主页（Home）和 Reels 信息流设置为仅显示所关注账号发布的内容，并按时间倒序排列。虽然很多成年用户也想要退出算法推荐信息流，但该功能目前不会向他们开放。Meta 表示，青少年用户仍可浏览算法推荐的 for you 信息流。Meta 也在 Facebook 上为美国青少年用户推出了类似的调整。Meta 还同意对青少年用户实施多项其它调整，包括设置夜间停用时段以及更严格的屏幕使用时间限制。和解协议还包含一项不同寻常的条款：如果 TikTok、YouTube 和 Snap 也同意采取相同的限制措施，Meta 将进一步收紧部分限制。目前其它社交平台尚未采取类似行动。</p><a href="https://www.solidot.org/story?sid=86084" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">Solidot</div><h3>亚马逊限制销售 AI 玩具</h3><p>在多项调查发现 AI 玩具会向儿童提供危险或性暗示信息之后，亚马逊宣布 AI 儿童玩具在其平台上架前需通过 一个旨在增强安全性的预审批要求。AI 玩具商家必须先提供证据证明该玩具：(1)符合相关隐私保护法律和适合儿童年龄的设计规范，（2）具备儿童安全与隐私保护功能，如专为儿童设计的内容过滤机制、允许对儿童的活动、限制及内容进行管控的家长控制功能，以及允许家长审核和删除其子女个人数据的功能。亚马逊表示新政策适用于面向 14 岁以下儿童、利用生成式 AI 根据儿童的语音、文字、绘画、照片或手势，生成全新的、非重复性响应或内容的产品。</p><a href="https://www.solidot.org/story?sid=86077" target="_blank" rel="noreferrer">查看原文</a></article></div></section><section class="section-card" id="数据-安全-合规-社会议题"><div class="section-head"><h2>数据 / 安全 / 合规 / 社会议题</h2><span>10 条</span></div><p class="section-note">效率之外，治理与边界问题变得更紧迫</p><div class="stories-grid"><article class="story-card"><div class="story-card__source">雷锋网</div><h3>AI Coding狂飙，离企业生产力还有多远？</h3><p>“30多年前，谭浩强老师写了《C程序设计》，我打开DOS系统，从那个蓝色的工作界面开始了我的职业生涯。30多年过去，我做过软件行业，经历了多个时代的发展进化，一直走到今天——2026年，AI Coding真正爆发了。” 在12月2日阿里云“码上2027”大会上，阿里云智能集团资深副总裁、公共云事业部总裁刘伟光谈到了AI Coding对软件行业带来的“质的变化”：AI Coding可突破人力7×24小时工作上限、快速生成高复杂度代码、打破全栈工程师能力限制。 但AI Coding是否已经像过去的软件行业一样，100%渗透到企业生产、制造和管理的各类场景中？ “其实还没有。”在刘伟光看来，原因并不在于模型不够强大，而是要思考这三个问题：哪些更复杂的任务可以交给AI？AI如何进入企业内部？如何让AI生成的代码乃至系统级Agent真正在企业中落地？ AI Coding转化为生产力，卡在哪？ 对企业来讲，现有的研发体系、环境以及安全能力如何跟上AI Coding的发展速度，是一个系统性难题。 模型生成代码不代表项目完成交付，代码量的增长也不代表企业生产力的提升。在刘伟光看来，具备强编程能力的模型底座只是起点，工程化、Agent…</p><a href="https://www.leiphone.com/category/industrycloud/07ou3rKkY1WtBUZ1.html" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">雷锋网</div><h3>碳硅道统｜Getty诉Stability AI案复盘：当“术”的狂奔撞上“道”的滞后</h3><p>2025年11月4日英国高等法院就Getty Images诉Stability-AI知识产权纠纷作出一审判决（基于英国高等法院2025年11月一审判决）。Getty Images在审判阶段主动放弃训练与开发、输出侵权及数据库权利侵权等多项主张；法院驳回了Getty“模型权重构成版权法意义上侵权复制品”的二次侵权主张。商标层面，法院认定v1.x、v2.x部分特定生成实例构成有限、历史性商标侵权，但未能证明SD XL、v1.6在英国真实用户场景下产生同类侵权水印。 截至2026-12-03，本案仍处于上诉阶段。Getty Images获得上诉许可，试图重新界定模型权重的法律属性；Stability-AI未获准就商标侵权认定提起上诉，但提交被上诉人通知（respondent’s notice），在应诉过程中挑战一审关于无形AI模型可以构成法律意义上“article”以及相关进口认定，意在从底层法律定义层面削弱现有法规对AI模型的适用基础。上诉法院已于2026年11月11-12日开庭审理并保留判决，尚未公布书面裁决。…</p><a href="https://www.leiphone.com/category/industrynews/46v8mlUJh2xUU6JG.html" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">IT之家</div><h3>微软宣布加快 Edge 浏览器向后量子密码学过渡进程，2027 年 3 月 15 日起停止信任 ECDSA P-256 CA 密钥</h3><p>IT之家 12 月 6 日消息，当地时间 12 月 4 日，微软宣布加快 Edge 浏览器的后量子密码学（post-quantum cryptography，PQC）过渡时间表。 自 2027 年 3 月 15 日起，Edge 计划停止信任证书颁发机构（CA）证书中的 ECDSA P-256 (secp256r1) 密钥。 IT之家注意到，这一时间点与谷歌此前为 Chrome 浏览器设定的截止日期相同。 Edge 也在积极推进，计划于 2027 年初支持用于后量子身份验证的默克尔树证书（Merkle Tree Certificates，MTC）。上述变更也适用于使用 Microsoft WebView2 的应用程序。 自 2027 年 3 月 15 日起，Edge 将停止信任任何证书链中包含 ECDSA P-256 CA 密钥的网站证书， 网站的访问者将看到一个全屏警告 。 官方表示，为了保持受信任状态，网站需要更换为证书链中不含 ECDSA P-256 CA 密钥的新证书。 相关阅读： 《 美国国家安全局警告后，谷歌、Mozilla 将弃用 P-256 椭圆曲线加密标准 》</p><a href="https://www.ithome.com/1/037/709.htm" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">IT之家</div><h3>滴滴自动驾驶宣布将获得 MUTUA 战略投资，推进自动驾驶服务在欧洲落地</h3><p>IT之家 12 月 6 日消息，12 月 4 日，滴滴自动驾驶宣布将获得 MUTUA 战略投资。在 MUTUA 的支持下， 滴滴自动驾驶将稳步推进自动驾驶服务在欧洲落地 。 据介绍，MUTUA 是欧洲领先的保险和金融服务集团之一，在保险、金融及出行服务等领域拥有丰富的行业经验和深厚的本地化运营积累。 ▲ 滴滴自动驾驶在国内示范应用区域开展无人载客服务 官方表示， 滴滴自动驾驶已连续安全运行超 2300 天 ，新一代自动驾驶车辆在国内示范应用区域开展无人载客服务，保持安全稳定的运行表现。 基于滴滴在国际业务上的积累，以及滴滴自动驾驶在 AI 技术、硬件和出行场景上的体系能力， 滴滴自动驾驶正在加快全球化布局 ，积极携手本地合作伙伴，推动中国自动驾驶技术和服务在全球应用。</p><a href="https://www.ithome.com/1/037/704.htm" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">IT之家</div><h3>公安部网安局通报 2026 年 AI 大模型监督检查情况：超六成企业训练数据环节存在问题</h3><p>IT之家 12 月 6 日消息，公安部网安局今日发文称，公安机关依照《公安机关网络空间安全监督检查办法》（公安部令第 176 号）的工作要求，以“全链打击、类案打击、生态治理”为导向，坚持打管衔接，对网络运营者、数据处理者、个人信息处理者等履行法律法规规定的网络安全、数据安全、信息安全义务情况开展监督检查，以防范、治理网络违法犯罪。 IT之家从文章获悉，2026 年，公安部网安局组织各地公安网安部门， 针对已备案登记的人工智能大模型、服务开展监督检查工作 。从情况分析来看，信息安全、网络安全、数据安全三条线上暴露的短板，呈现出一种共同的底层特征：多数运营主体的防护资源 仍然集中在“让模型少说错话”的层面 ，而对模型输出内容、数据的流转、使用，缺乏可验证的管控能力。 信息安全 文章提到，信息安全的风险隐患，在生成式人工智能场景下呈现明显的“内容驱动”特征。模型本身不能直接实施犯罪，但 滥用其生成能力实施违法犯罪 的情况正日益增多。 谣言生成：低成本、批量化，干扰公共秩序 谣言生成是当前执法介入密集的风险类型。这类行为生成门槛低，内容仿真度高，传播速度快，一条虚假灾情视频在算法推荐下可在短时间内触达大量本地用户。…</p><a href="https://www.ithome.com/1/037/692.htm" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">IT之家</div><h3>英伟达风波敲响警钟，SK 海力士与台积电谋求降低对其依赖</h3><p>IT之家 12 月 6 日消息，据英国《金融时报》报道，英伟达相关风波持续发酵，这件事也让 SK 海力士与台积电的风险浮出水面：两家芯片厂商很大一部分收入都仰仗这单一客户。 IT之家注意到，英伟达是 SK 海力士和台积电最大客户，分别占到两家营收近两成。依托 AI 热潮，两家为英伟达处理器代工、配套供货，从中获益良多。 上个月，有报道称英伟达首席执行官黄仁勋卷入婚外情，消息一度让黄仁勋短暂卸任，这件事也让外界聚焦两家芯片厂商对英伟达的依赖，以及客户多元化的必要性。 虽然黄仁勋在 11 天后复职，但英伟达仍面临诸多难题。黄仁勋短暂离岗这段时间，也引发市场对公司治理、继任人选的讨论。 首尔成均馆大学工程学教授权锡俊（Kwon Seok-joon）表示：“SK 海力士一直在推进客户多元化，但黄仁勋这件事给它上了重要一课。这说明英伟达的龙头地位随时可能动摇，这种高度依赖最终可能反噬 SK 海力士。” 这家韩国存储厂商受英伟达波动影响尤其大，SK 海力士是英伟达高带宽内存（HBM）最主要供应商，而 HBM 是训练、运行 AI 模型处理器的核心元件。 根据财报与估算，今年第三季度，英伟达贡献 SK 海力士约 15%…</p><a href="https://www.ithome.com/1/037/691.htm" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">Solidot</div><h3>Meta 允许美国青少年退出 Instagram 算法推荐信息流</h3><p>作为 Meta 与美国各州总检察长就青少年安全问题达成的和解协议的一部分，美国大多数州 13-17 岁 Instagram 用户可以选择退出算法推荐内容，他们可将默认的主页（Home）和 Reels 信息流设置为仅显示所关注账号发布的内容，并按时间倒序排列。虽然很多成年用户也想要退出算法推荐信息流，但该功能目前不会向他们开放。Meta 表示，青少年用户仍可浏览算法推荐的 for you 信息流。Meta 也在 Facebook 上为美国青少年用户推出了类似的调整。Meta 还同意对青少年用户实施多项其它调整，包括设置夜间停用时段以及更严格的屏幕使用时间限制。和解协议还包含一项不同寻常的条款：如果 TikTok、YouTube 和 Snap 也同意采取相同的限制措施，Meta 将进一步收紧部分限制。目前其它社交平台尚未采取类似行动。</p><a href="https://www.solidot.org/story?sid=86084" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">Solidot</div><h3>英国 AI 大臣建议英国人开设两个银行账号</h3><p>英国 AI 大臣 Kanishka Narayan 建议英国民众开设第二个银行账号以应对 AI 辅助的网络攻击或由此导致的 IT 故障，避免出问题后无法取款。Narayan 称他自己就有两个银行账号去增强应对风险的能力，建议其他人也这么做。问题是如果两个银行使用相同的 IT 系统，那么一家银行发生问题，显然另一家银行也会出现相同问题。如果一个人持有的两个账号所属银行有关联关系，他们应对风险的能力并未因此增强。居民应尽量选择不同的银行卡支付网络，如果一个账号属于 Visa 卡，那么另一个账号不妨考虑选择万事达卡。</p><a href="https://www.solidot.org/story?sid=86080" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">Solidot</div><h3>亚马逊限制销售 AI 玩具</h3><p>在多项调查发现 AI 玩具会向儿童提供危险或性暗示信息之后，亚马逊宣布 AI 儿童玩具在其平台上架前需通过 一个旨在增强安全性的预审批要求。AI 玩具商家必须先提供证据证明该玩具：(1)符合相关隐私保护法律和适合儿童年龄的设计规范，（2）具备儿童安全与隐私保护功能，如专为儿童设计的内容过滤机制、允许对儿童的活动、限制及内容进行管控的家长控制功能，以及允许家长审核和删除其子女个人数据的功能。亚马逊表示新政策适用于面向 14 岁以下儿童、利用生成式 AI 根据儿童的语音、文字、绘画、照片或手势，生成全新的、非重复性响应或内容的产品。</p><a href="https://www.solidot.org/story?sid=86077" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">Solidot</div><h3>工信部起草人形机器人人机关系伦理标准</h3><p>工信部发布了关于公开征求《人形机器人 电气安全要求》等 9 项强制性国家标准制修订计划项目意见的公示，其中一个标准是关于人形机器人的伦理设计要求，该标准旨在遏制人类与人形机器人之间的过度情感陪伴，机器人需定期提醒用户它并非人类，在与人类进行身体接触前征得用户同意。新标准还要求设置一键关闭情感模式的功能，要求基本的安全与陪伴功能保持免费，不设任何付费门槛。中国是全球最大的人形机器人生产国，预计今年产量将超过 10 万台。起草新标准的单位就包含了人形机器人公司如宇树科技。</p><a href="https://www.solidot.org/story?sid=86074" target="_blank" rel="noreferrer">查看原文</a></article></div></section><section class="section-card" id="芯片-算力-推理"><div class="section-head"><h2>芯片 / 算力 / 推理</h2><span>9 条</span></div><p class="section-note">基础设施的效率叙事持续升温</p><div class="stories-grid"><article class="story-card"><div class="story-card__source">量子位</div><h3>DeepSeek爆改成循环Transformer！4张GPU就能循环8轮</h3><a href="https://www.qbitai.com/2026/12/515552.html" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">量子位</div><h3>Claude预训练loss曲线公开！烧掉的算力远低预期</h3><a href="https://www.qbitai.com/2026/12/515539.html" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">雷锋网</div><h3>MiniMax M4模型上架百度词元所</h3><p>12月4日，MiniMax新模型M4已正式上线百度词元所模型市场。据了解，百度词元所已与MiniMax开展深度合作，开发者在词元所上接入原厂供应资源，享受可信、可靠的模型服务。 据MiniMax官方介绍，M4是一个拥有 2.74 万亿参数、单 Token 激活 660 亿参数、支持百万 Token 上下文的原生多模态模型。其在包括编程、专业知识、RSI、芯片设计、金融和商业、设计（3D 建模、游戏、视频制作）以及 Computer Use 上，M4 都站在了国内模型和开源模型的智能前沿。</p><a href="https://www.leiphone.com/category/industrynews/dptdLMaMcUDv90dX.html" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">雷锋网</div><h3>大湾区最大 AI 顶会十年回顾：大模型高歌猛进，机器人久久为功丨GAIR 2026</h3><p>2016 年的夏天，三百多人挤在一个会议厅里听 AI 方向的学者讲话。那一年，AlphaGo 刚刚击败李世石，整个行业都沉浸在“奇点要来了”的气氛里。 中国工程院院士、鹏城实验室主任高文站上台，提醒在座各位，学术界和产业界之间，沟通平台太少了。他是大会主席，也是 GAIR 的发起人之一。那届大会，200 多位演讲者，话题横跨机器人、计算机视觉、语音识别、金融科技。边界很宽，野心很大。 试图在学产之间架一座桥 ，这是第一届全球人工智能与机器人大会（GAIR）的底色。 此后，大会没有停下脚步。2017 年，主题转向产业落地；2018 年，拆分成十几个垂直专场；2019 年，以人工智能四十周年为节点，把历史感引入议程；2020 年，AI 新基建、联邦学习、城市大脑；2021 年，自主创新与数智转型；2023 年，出海新加坡，直面大模型时代；2025 年，回到深圳，世界模型、具身数据、国产算力全部上台。 今年，AI 的能力边界不断扩展，大模型开始尝试理解空间、预测环境，具身智能也从实验室走向产业，成为新的技术焦点。GAIR 2026 定于 12 月 18 日至 19 日在深圳召开，主题是 “AIR十年之约”。…</p><a href="https://www.leiphone.com/category/ai/IOrGSTvT3wAgCOgL.html" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">IT之家</div><h3>摩尔线程交付 2 万卡全功能 GPU 刷新单体纪录，集群点亮用于大模型训练</h3><p>IT之家 12 月 6 日消息，摩尔线程今日公告称，公司全功能 GPU 产品 MTT S5000 累计 20,000 卡 订单对应产品已全部完成交付，应用于终端客户主导建设的大型智算集群。 公告称，本次交付产品应用于终端客户主导建设的大型智算集群，公司为该项目的 GPU 产品供应方。终端客户通过 OEM 及经销渠道向公司下达订单，公司主要提供基于 MTTS5000 的全功能 GPU 产品。根据公司经营情况统计，公司就该项目累计订单对应的 GPU 产品数量已达 20,000 卡，相关订单涉及产品已全部完成交付。 IT之家从公告获悉，近期，该公司收到终端客户反馈，由上述产品搭建的 GPU 智算集群已 全部成功上架、点亮 ，后续将主要用于大模型训练，并可支持模型推理等任务，为相关行业客户提供算力支持。 公告提到，本次产品交付是公司智算 GPU 产品截至目前实现的单体智算集群层面 最大规模批量交付 ，相关集群上架、点亮标志着公司在规模化算力供给和商业化落地方面迈上新的台阶，更是公司技术研发、产品工程化、供应链协同及规模化交付能力的集中体现。 该公司表示将持续以自主全功能 GPU…</p><a href="https://www.ithome.com/1/037/721.htm" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">IT之家</div><h3>小鹏悠游 Robotaxi 本月正式对公众开放，获 L4 级自动驾驶示范运营资质</h3><p>IT之家 12 月 6 日消息，12 月 5 日，小鹏 12 周年司庆家年华在广州小鹏科技园举办，活动宣布「 小鹏悠游 」将于本月面向社会开放运营。 据介绍，活动当天，小鹏 Robotaxi 车队专程接送「十年 X」员工及家属来到司庆现场，让与企业长期同行的员工和家人共同体验小鹏自动驾驶的最新成果。依托量产辅助驾驶积累的模型、数据、端侧算力与整车工程能力，小鹏 Robotaxi 实现了快速突破： 从主驾有人道路测试到主驾无人道路测试用时仅 8 个月 ，从业务发布到获批 L4 示范运营资质用时仅 11 个月。 目前，小鹏已开启 L4 自动驾驶主驾无人载客测试，计划于 2026 年底在部分区域开启主驾无人示范运营。司庆现场，何小鹏特别感谢了「加速度」背后团队的努力，并宣布 小鹏 Robotaxi 将于本月正式对公众开放 ，让更多人体验自动驾驶技术带来的出行便利。 IT之家注意到，10 月 8 日， 小鹏集团 Robotaxi 正式定名“小鹏悠游 XPENG YOYO” 。根据介绍，中文名“小鹏悠游”，是悠然于心、畅游于行的出行体验；英文名“XPENG…</p><a href="https://www.ithome.com/1/037/713.htm" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">IT之家</div><h3>16+512G 7999 → 3899 元：华为 Pura 80 Pro+ 新低，配一英寸高动态主摄</h3><p>华为 Pura 80 系列手机 2025 年 6 月 11 日发布，Pro + 起售价 7999 元，支持天通卫星通信。 今日京东直降至 3899 元： 京东 HUAWEI Pura 80 Pro+ 16GB+512GB 折后 3899 元 直达链接 搭载 麒麟 9020 芯片 （与刚刚发布的 华为 Mate 90 Air 采用同一芯片，90 Air 现售 4999 元），其他亮点如下。 影像 5000 万 1 英寸高动态主摄，F1.6–F4.0 可变光圈 + OIS；搭配红枫原色多光谱镜头做色彩校准，明暗反差大、夜景色彩准。 4800 万超聚光微距长焦（4 倍光学、支持近距微距 + OIS），再加超广角，全焦段完整；XMAGE 升级，有个性色卡、AI 辅助构图、AI 去反光等创作功能。 双卫星通信 天通卫星通话 + 双向北斗卫星消息（可发图），带卫星寻呼、智能选星，无地面信号时也能联系外界。 屏幕、防护与续航 6.8 英寸 LTPO OLED，峰值 3000 nit、1–120 Hz、1440 Hz 高频 PWM 调光，第二代玄武钢化昆仑玻璃，IP68+IP69。 5700 mAh 大电池 + 100 W 有线 +…</p><a href="https://www.ithome.com/1/037/712.htm" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">IT之家</div><h3>Purism 确认 RISC-V 智能手机 Librem 5 v2 升级进迭时空 K3 芯片，价格不变</h3><p>IT之家 12 月 6 日消息，自由软硬件制造商 Purism 当地时间本月 3 日宣布，其开发中的 RISC-V + Linux 智能手机 Librem 5 v2 将采用进迭时空 (SpacemiT) K3 芯片 ，定价保持 1,599 美元 （IT之家注：现汇率约合 10,691 元人民币） 。 Purism 此前计划在 Librem 5 v2 上搭载进迭时空的 K1。 更新的 K3 SoC 拥有架构层面的提升 ， 大幅增强了高负载任务处理能力 。此外，K3 的 RVA23 合规也便利了软件开发工作。 Purism 还公布了 Librem 5 v2 的大致核心调度策略： 在电池供电模式下 ， 仅启用 8 个 X100 高性能计算大核中的 4 个以保障续航 ；而在连接底座进入桌面模式后，K3 芯片将用上全部 8 个 X100 核心。 相关阅读： 《 Purism 公布 RISC-V 智能手机项目 Librem 5 v2，基于进迭时空 K1 》</p><a href="https://www.ithome.com/1/037/705.htm" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">IT之家</div><h3>英伟达风波敲响警钟，SK 海力士与台积电谋求降低对其依赖</h3><p>IT之家 12 月 6 日消息，据英国《金融时报》报道，英伟达相关风波持续发酵，这件事也让 SK 海力士与台积电的风险浮出水面：两家芯片厂商很大一部分收入都仰仗这单一客户。 IT之家注意到，英伟达是 SK 海力士和台积电最大客户，分别占到两家营收近两成。依托 AI 热潮，两家为英伟达处理器代工、配套供货，从中获益良多。 上个月，有报道称英伟达首席执行官黄仁勋卷入婚外情，消息一度让黄仁勋短暂卸任，这件事也让外界聚焦两家芯片厂商对英伟达的依赖，以及客户多元化的必要性。 虽然黄仁勋在 11 天后复职，但英伟达仍面临诸多难题。黄仁勋短暂离岗这段时间，也引发市场对公司治理、继任人选的讨论。 首尔成均馆大学工程学教授权锡俊（Kwon Seok-joon）表示：“SK 海力士一直在推进客户多元化，但黄仁勋这件事给它上了重要一课。这说明英伟达的龙头地位随时可能动摇，这种高度依赖最终可能反噬 SK 海力士。” 这家韩国存储厂商受英伟达波动影响尤其大，SK 海力士是英伟达高带宽内存（HBM）最主要供应商，而 HBM 是训练、运行 AI 模型处理器的核心元件。 根据财报与估算，今年第三季度，英伟达贡献 SK 海力士约 15%…</p><a href="https://www.ithome.com/1/037/691.htm" target="_blank" rel="noreferrer">查看原文</a></article></div></section><section class="section-card" id="产业-投融资-活动"><div class="section-head"><h2>产业 / 投融资 / 活动</h2><span>9 条</span></div><p class="section-note">资本、合作与大会正在放大行业方向感</p><div class="stories-grid"><article class="story-card"><div class="story-card__source">雷锋网</div><h3>IFA聚焦实用型AI、机器人与互联生活，中国消费科技市场多品类实现增长</h3><p>中国品牌携AI创新成果亮相IFA 2026。2026年前三季度，中国科技及耐用消费品市场规模达2143亿美元。 2026年12月4日，深圳 全球领先的消费电子、家用电器及未来科技盛会——柏林国际电子消费品展览会（IFA Berlin）今日在深圳举行媒体沟通会，聚焦中国在推动全球消费科技创新中日益重要的作用。会上回顾了IFA 2026的主要成果与行业发展动态，并探讨了中国科技企业拓展国际市场的机遇。 发布会现场，亚洲数据集团与IFA续签战略协议，双方合作进一步深化。作为IFA在中国大陆及港澳地区的独家合作伙伴，集团将发挥资源整合与桥梁纽带作用，赋能中国企业出海和全球化品牌布局，推动中外消费科技产业双向交流。 今年9月，IFA 2026在柏林举行，共接待来自155个国家的24万名观众，以及来自51个国家的2000多家参展商。展会同期还吸引了5200多名记者、博主和内容创作者。 IFA管理公司首席执行官Leif Lindner 分享了当前正在重塑消费科技行业的三大趋势：创新步伐持续加快、机器人与物理AI技术不断进步，以及互联技术生态加速发展。…</p><a href="https://www.leiphone.com/category/industrynews/tD38xnj1fq2KTMom.html" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">雷锋网</div><h3>AI Coding狂飙，离企业生产力还有多远？</h3><p>“30多年前，谭浩强老师写了《C程序设计》，我打开DOS系统，从那个蓝色的工作界面开始了我的职业生涯。30多年过去，我做过软件行业，经历了多个时代的发展进化，一直走到今天——2026年，AI Coding真正爆发了。” 在12月2日阿里云“码上2027”大会上，阿里云智能集团资深副总裁、公共云事业部总裁刘伟光谈到了AI Coding对软件行业带来的“质的变化”：AI Coding可突破人力7×24小时工作上限、快速生成高复杂度代码、打破全栈工程师能力限制。 但AI Coding是否已经像过去的软件行业一样，100%渗透到企业生产、制造和管理的各类场景中？ “其实还没有。”在刘伟光看来，原因并不在于模型不够强大，而是要思考这三个问题：哪些更复杂的任务可以交给AI？AI如何进入企业内部？如何让AI生成的代码乃至系统级Agent真正在企业中落地？ AI Coding转化为生产力，卡在哪？ 对企业来讲，现有的研发体系、环境以及安全能力如何跟上AI Coding的发展速度，是一个系统性难题。 模型生成代码不代表项目完成交付，代码量的增长也不代表企业生产力的提升。在刘伟光看来，具备强编程能力的模型底座只是起点，工程化、Agent…</p><a href="https://www.leiphone.com/category/industrycloud/07ou3rKkY1WtBUZ1.html" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">雷锋网</div><h3>让大模型真正参与科研，阶跃推出 StepThesis 科研助力计划</h3><p>模型进入实验室的速度，正在追上它进入办公室的速度。 作者丨 周蕾 编辑丨岑 峰 12月4日，阶跃星辰宣布正式发起“阶跃科研助力计划”（StepThesis），即日起面向高校、科研院所及企业研究机构的科研人员开放申请，让前沿模型进入真实的实验场景、计算任务与科研课题，助力科研工作。入选者将获得包括阶跃专属模型 API 额度、阶跃开放生态合作资源、前沿能力优先内测等一系列资源支持，目前，该计划已在阶跃开放平台「阶跃科研助力计划」官网（https://platform.stepfun.com/stepthesis）正式上线并开放申请。 根据官方介绍，AI 正逐步进入科研工作的更多环节，从数据整理、仿真搭建、文献梳理，到参与实验计算和复杂科研任务等。 比如阶跃列举出的这四类场景，一定程度上代表了科研中那些最消耗时间和精力，但必不可少的基础工作： 一是构建科研数据分析系统。把模型接入课题组的数据平台或个人工作流，完成异构数据的清洗、整理、建模与可视化，沉淀为一套可复用、可传承的分析系统。…</p><a href="https://www.leiphone.com/category/aijuejinzhi/ebcmBIL9QOXbiBcK.html" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">雷锋网</div><h3>首批嘉宾公布：GAIR 全球人工智能与机器人大会</h3><p>2016 年，AlphaGo 落下第 37 手“神之一手”，深度神经网络从默默蓄力的实验室走向公众视野，也宣告了一个十年的开端。 而这条脉络背后的土壤离不开一群人的默默耕耘：图灵奖得主姚期智以“姚班”“智班”为中国 AI 培养了一代中坚力量，杨士强、俞勇们则以学科带头人与学术布道者的身份……在人才与生态层面为这场浪潮蓄好了水位。 这十年间，AI 从“下赢一盘棋”走到“看懂一张图”，从“说出一段话”走到“迈出一步、想出一个世界”，其间拥有狂热与幻灭的几次轮回，有寒冬与盛夏的交替。这条从感知到认知、从数字到物理、从模仿到理解的攀登之路上，每一处里程碑旁几乎都站着这批华人学者的身影，他们的青涩与成熟，每一次高光与成就，GAIR 全球人工智能与机器人大会都一一见证着。 GAIR 全球人工智能与机器人大会创办于 2016 年，由鹏城实验室主任高文院士、香港中文大学（深圳）校长徐扬生院士、GAIR 研究院院长朱晓蕊、雷峰网创始人林军联合发起。那年的夏天，时任 CCF 理事长高文站在台上，提醒在座各位，学术界和产业界之间的沟通太少了。 试图在学产之间架一座桥，这是第一届 GAIR 全球人工智能与机器人大会的底色。 到今天，GAIR…</p><a href="https://www.leiphone.com/category/industrynews/7mePMhvvl0QO4BL8.html" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">雷锋网</div><h3>MiniMax M4模型上架百度词元所</h3><p>12月4日，MiniMax新模型M4已正式上线百度词元所模型市场。据了解，百度词元所已与MiniMax开展深度合作，开发者在词元所上接入原厂供应资源，享受可信、可靠的模型服务。 据MiniMax官方介绍，M4是一个拥有 2.74 万亿参数、单 Token 激活 660 亿参数、支持百万 Token 上下文的原生多模态模型。其在包括编程、专业知识、RSI、芯片设计、金融和商业、设计（3D 建模、游戏、视频制作）以及 Computer Use 上，M4 都站在了国内模型和开源模型的智能前沿。</p><a href="https://www.leiphone.com/category/industrynews/dptdLMaMcUDv90dX.html" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">雷锋网</div><h3>亚马逊云科技年度技术合作伙伴奖揭晓，中美AI数据厂商OceanBase、Snowflake分获区域奖</h3><p>近日，在拉斯维加斯举行的亚马逊云科技re:Invent 2026 大会上，OceanBase 获得亚马逊云科技大中华区年度技术合作伙伴奖。该奖项旨在表彰合作伙伴依托亚马逊云科技降低成本、提升业务敏捷性以及加快业务创新的落地成果与商业化表现。奖项由亚马逊云科技专家小组基于严格的标准和第三方调研机构Canalys对申报数据进行审计评选而出。该奖项是对OceanBase 在亚马逊云科技Marketplace 上的业务进展和全球客户增长的进一步肯定和认可。 本届亚马逊云科技年度技术合作伙伴奖的六家得主中，有三家来自AI数据基础设施领域。MongoDB、Snowflake 和 OceanBase 分别获得拉美区、欧洲中东及非洲区和大中华区奖。全球奖由大模型公司 Anthropic 获得，北美区和亚太及日本区的得主则分别是可观测性厂商 Dynatrace 和身份管理厂商 Okta。 多云是 OB Cloud 拓展全球市场的重要路径。2022年，OceanBase 与亚马逊云科技开始合作，云数据库 OB Cloud 同年上架亚马逊云科技Marketplace。目前，OB Cloud…</p><a href="https://www.leiphone.com/category/industrynews/ZSSWtlt2l4WenC2M.html" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">雷锋网</div><h3>大湾区最大 AI 顶会十年回顾：大模型高歌猛进，机器人久久为功丨GAIR 2026</h3><p>2016 年的夏天，三百多人挤在一个会议厅里听 AI 方向的学者讲话。那一年，AlphaGo 刚刚击败李世石，整个行业都沉浸在“奇点要来了”的气氛里。 中国工程院院士、鹏城实验室主任高文站上台，提醒在座各位，学术界和产业界之间，沟通平台太少了。他是大会主席，也是 GAIR 的发起人之一。那届大会，200 多位演讲者，话题横跨机器人、计算机视觉、语音识别、金融科技。边界很宽，野心很大。 试图在学产之间架一座桥 ，这是第一届全球人工智能与机器人大会（GAIR）的底色。 此后，大会没有停下脚步。2017 年，主题转向产业落地；2018 年，拆分成十几个垂直专场；2019 年，以人工智能四十周年为节点，把历史感引入议程；2020 年，AI 新基建、联邦学习、城市大脑；2021 年，自主创新与数智转型；2023 年，出海新加坡，直面大模型时代；2025 年，回到深圳，世界模型、具身数据、国产算力全部上台。 今年，AI 的能力边界不断扩展，大模型开始尝试理解空间、预测环境，具身智能也从实验室走向产业，成为新的技术焦点。GAIR 2026 定于 12 月 18 日至 19 日在深圳召开，主题是 “AIR十年之约”。…</p><a href="https://www.leiphone.com/category/ai/IOrGSTvT3wAgCOgL.html" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">IT之家</div><h3>联想来酷科技品牌升级暨 AIoT 新品发布定档 12 月 8 日</h3><p>IT之家 12 月 6 日消息，来酷科技官宣将于 12 月 8 日举办品牌升级暨 AIoT 新品发布会。 预热海报显示，来酷科技将发布耳挂式 AI 耳机 FlowOpen 、耳夹式 AI 耳机 FlowClip 等新品。 公开信息显示，来酷科技有限公司是由联想集团投资的，专注于 3C+ 品质潮品的智慧零售连锁企业，同时也是联想集团 3S 战略中智能硬件、智能行业解决方案、智慧服务的代表企业，主营七大场景类产品，包含个人办公、游戏电竞、时尚家居、智能健康、益智教育、酷玩影音、运动旅行等。 IT之家从官网获悉，来酷科技有限公司成立于 2017 年 12 月 18 日，面向大众用户的 AI 硬件品牌“来酷 Lecoo”于 2018 年 4 月 16 日发布；面向年轻一代的高性能 AI 硬件品牌“斗战者 BELLATOR”于 2025 年 5 月 8 日发布。 相关阅读： 《 联想推出来酷挂耳式 AI 耳机 FlowOpen，599 元 》 《 联想来酷推出 FlowClip 耳夹式蓝牙耳机，499 元 》</p><a href="https://www.ithome.com/1/037/751.htm" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">IT之家</div><h3>滴滴自动驾驶宣布将获得 MUTUA 战略投资，推进自动驾驶服务在欧洲落地</h3><p>IT之家 12 月 6 日消息，12 月 4 日，滴滴自动驾驶宣布将获得 MUTUA 战略投资。在 MUTUA 的支持下， 滴滴自动驾驶将稳步推进自动驾驶服务在欧洲落地 。 据介绍，MUTUA 是欧洲领先的保险和金融服务集团之一，在保险、金融及出行服务等领域拥有丰富的行业经验和深厚的本地化运营积累。 ▲ 滴滴自动驾驶在国内示范应用区域开展无人载客服务 官方表示， 滴滴自动驾驶已连续安全运行超 2300 天 ，新一代自动驾驶车辆在国内示范应用区域开展无人载客服务，保持安全稳定的运行表现。 基于滴滴在国际业务上的积累，以及滴滴自动驾驶在 AI 技术、硬件和出行场景上的体系能力， 滴滴自动驾驶正在加快全球化布局 ，积极携手本地合作伙伴，推动中国自动驾驶技术和服务在全球应用。</p><a href="https://www.ithome.com/1/037/704.htm" target="_blank" rel="noreferrer">查看原文</a></article></div></section><section class="section-card" id="具身-机器人-智驾"><div class="section-head"><h2>具身 / 机器人 / 智驾</h2><span>7 条</span></div><p class="section-note">物理世界里的 AI 仍在拼落地速度</p><div class="stories-grid"><article class="story-card"><div class="story-card__source">量子位</div><h3>给机器人算时薪、给skill建工厂，逐际动力又爆非共识了</h3><a href="https://www.qbitai.com/2026/12/515122.html" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">雷锋网</div><h3>IFA聚焦实用型AI、机器人与互联生活，中国消费科技市场多品类实现增长</h3><p>中国品牌携AI创新成果亮相IFA 2026。2026年前三季度，中国科技及耐用消费品市场规模达2143亿美元。 2026年12月4日，深圳 全球领先的消费电子、家用电器及未来科技盛会——柏林国际电子消费品展览会（IFA Berlin）今日在深圳举行媒体沟通会，聚焦中国在推动全球消费科技创新中日益重要的作用。会上回顾了IFA 2026的主要成果与行业发展动态，并探讨了中国科技企业拓展国际市场的机遇。 发布会现场，亚洲数据集团与IFA续签战略协议，双方合作进一步深化。作为IFA在中国大陆及港澳地区的独家合作伙伴，集团将发挥资源整合与桥梁纽带作用，赋能中国企业出海和全球化品牌布局，推动中外消费科技产业双向交流。 今年9月，IFA 2026在柏林举行，共接待来自155个国家的24万名观众，以及来自51个国家的2000多家参展商。展会同期还吸引了5200多名记者、博主和内容创作者。 IFA管理公司首席执行官Leif Lindner 分享了当前正在重塑消费科技行业的三大趋势：创新步伐持续加快、机器人与物理AI技术不断进步，以及互联技术生态加速发展。…</p><a href="https://www.leiphone.com/category/industrynews/tD38xnj1fq2KTMom.html" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">雷锋网</div><h3>首批嘉宾公布：GAIR 全球人工智能与机器人大会</h3><p>2016 年，AlphaGo 落下第 37 手“神之一手”，深度神经网络从默默蓄力的实验室走向公众视野，也宣告了一个十年的开端。 而这条脉络背后的土壤离不开一群人的默默耕耘：图灵奖得主姚期智以“姚班”“智班”为中国 AI 培养了一代中坚力量，杨士强、俞勇们则以学科带头人与学术布道者的身份……在人才与生态层面为这场浪潮蓄好了水位。 这十年间，AI 从“下赢一盘棋”走到“看懂一张图”，从“说出一段话”走到“迈出一步、想出一个世界”，其间拥有狂热与幻灭的几次轮回，有寒冬与盛夏的交替。这条从感知到认知、从数字到物理、从模仿到理解的攀登之路上，每一处里程碑旁几乎都站着这批华人学者的身影，他们的青涩与成熟，每一次高光与成就，GAIR 全球人工智能与机器人大会都一一见证着。 GAIR 全球人工智能与机器人大会创办于 2016 年，由鹏城实验室主任高文院士、香港中文大学（深圳）校长徐扬生院士、GAIR 研究院院长朱晓蕊、雷峰网创始人林军联合发起。那年的夏天，时任 CCF 理事长高文站在台上，提醒在座各位，学术界和产业界之间的沟通太少了。 试图在学产之间架一座桥，这是第一届 GAIR 全球人工智能与机器人大会的底色。 到今天，GAIR…</p><a href="https://www.leiphone.com/category/industrynews/7mePMhvvl0QO4BL8.html" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">雷锋网</div><h3>大湾区最大 AI 顶会十年回顾：大模型高歌猛进，机器人久久为功丨GAIR 2026</h3><p>2016 年的夏天，三百多人挤在一个会议厅里听 AI 方向的学者讲话。那一年，AlphaGo 刚刚击败李世石，整个行业都沉浸在“奇点要来了”的气氛里。 中国工程院院士、鹏城实验室主任高文站上台，提醒在座各位，学术界和产业界之间，沟通平台太少了。他是大会主席，也是 GAIR 的发起人之一。那届大会，200 多位演讲者，话题横跨机器人、计算机视觉、语音识别、金融科技。边界很宽，野心很大。 试图在学产之间架一座桥 ，这是第一届全球人工智能与机器人大会（GAIR）的底色。 此后，大会没有停下脚步。2017 年，主题转向产业落地；2018 年，拆分成十几个垂直专场；2019 年，以人工智能四十周年为节点，把历史感引入议程；2020 年，AI 新基建、联邦学习、城市大脑；2021 年，自主创新与数智转型；2023 年，出海新加坡，直面大模型时代；2025 年，回到深圳，世界模型、具身数据、国产算力全部上台。 今年，AI 的能力边界不断扩展，大模型开始尝试理解空间、预测环境，具身智能也从实验室走向产业，成为新的技术焦点。GAIR 2026 定于 12 月 18 日至 19 日在深圳召开，主题是 “AIR十年之约”。…</p><a href="https://www.leiphone.com/category/ai/IOrGSTvT3wAgCOgL.html" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">IT之家</div><h3>小鹏悠游 Robotaxi 本月正式对公众开放，获 L4 级自动驾驶示范运营资质</h3><p>IT之家 12 月 6 日消息，12 月 5 日，小鹏 12 周年司庆家年华在广州小鹏科技园举办，活动宣布「 小鹏悠游 」将于本月面向社会开放运营。 据介绍，活动当天，小鹏 Robotaxi 车队专程接送「十年 X」员工及家属来到司庆现场，让与企业长期同行的员工和家人共同体验小鹏自动驾驶的最新成果。依托量产辅助驾驶积累的模型、数据、端侧算力与整车工程能力，小鹏 Robotaxi 实现了快速突破： 从主驾有人道路测试到主驾无人道路测试用时仅 8 个月 ，从业务发布到获批 L4 示范运营资质用时仅 11 个月。 目前，小鹏已开启 L4 自动驾驶主驾无人载客测试，计划于 2026 年底在部分区域开启主驾无人示范运营。司庆现场，何小鹏特别感谢了「加速度」背后团队的努力，并宣布 小鹏 Robotaxi 将于本月正式对公众开放 ，让更多人体验自动驾驶技术带来的出行便利。 IT之家注意到，10 月 8 日， 小鹏集团 Robotaxi 正式定名“小鹏悠游 XPENG YOYO” 。根据介绍，中文名“小鹏悠游”，是悠然于心、畅游于行的出行体验；英文名“XPENG…</p><a href="https://www.ithome.com/1/037/713.htm" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">IT之家</div><h3>滴滴自动驾驶宣布将获得 MUTUA 战略投资，推进自动驾驶服务在欧洲落地</h3><p>IT之家 12 月 6 日消息，12 月 4 日，滴滴自动驾驶宣布将获得 MUTUA 战略投资。在 MUTUA 的支持下， 滴滴自动驾驶将稳步推进自动驾驶服务在欧洲落地 。 据介绍，MUTUA 是欧洲领先的保险和金融服务集团之一，在保险、金融及出行服务等领域拥有丰富的行业经验和深厚的本地化运营积累。 ▲ 滴滴自动驾驶在国内示范应用区域开展无人载客服务 官方表示， 滴滴自动驾驶已连续安全运行超 2300 天 ，新一代自动驾驶车辆在国内示范应用区域开展无人载客服务，保持安全稳定的运行表现。 基于滴滴在国际业务上的积累，以及滴滴自动驾驶在 AI 技术、硬件和出行场景上的体系能力， 滴滴自动驾驶正在加快全球化布局 ，积极携手本地合作伙伴，推动中国自动驾驶技术和服务在全球应用。</p><a href="https://www.ithome.com/1/037/704.htm" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">Solidot</div><h3>工信部起草人形机器人人机关系伦理标准</h3><p>工信部发布了关于公开征求《人形机器人 电气安全要求》等 9 项强制性国家标准制修订计划项目意见的公示，其中一个标准是关于人形机器人的伦理设计要求，该标准旨在遏制人类与人形机器人之间的过度情感陪伴，机器人需定期提醒用户它并非人类，在与人类进行身体接触前征得用户同意。新标准还要求设置一键关闭情感模式的功能，要求基本的安全与陪伴功能保持免费，不设任何付费门槛。中国是全球最大的人形机器人生产国，预计今年产量将超过 10 万台。起草新标准的单位就包含了人形机器人公司如宇树科技。</p><a href="https://www.solidot.org/story?sid=86074" target="_blank" rel="noreferrer">查看原文</a></article></div></section><section class="section-card" id="其他-ai-科技动态"><div class="section-head"><h2>其他 AI 科技动态</h2><span>1 条</span></div><p class="section-note">零散动态中仍有值得继续跟踪的信号</p><div class="stories-grid"><article class="story-card"><div class="story-card__source">量子位</div><h3>刚刚，奥数金牌正式进入15B模型时代！国产开源，手机就能跑</h3><a href="https://www.qbitai.com/2026/12/515458.html" target="_blank" rel="noreferrer">查看原文</a></article></div></section>
+
+      <section class="section-card" id="timeline">
+        <div class="section-head"><h2>分源原文索引</h2><span>保留完整时间线，便于回查</span></div>
+        <p class="section-note">这里按媒体来源展开，方便从编辑部视角或来源可靠性视角回看当天信息流。</p>
+        <section class="section-card section-card--source" id="source-量子位"><div class="section-head"><h2>量子位</h2></div><div class="source-list"><article class="source-item"><div class="source-meta">Sun, 06 Dec 2026 04:13:24 +0000</div><h3>MSRA全新开源Agent框架，一个bash跑赢御三家官方Harness</h3><a href="https://www.qbitai.com/2026/12/515599.html" target="_blank" rel="noreferrer">原文链接</a></article><article class="source-item"><div class="source-meta">Sat, 05 Dec 2026 09:22:59 +0000</div><h3>DeepSeek爆改成循环Transformer！4张GPU就能循环8轮</h3><a href="https://www.qbitai.com/2026/12/515552.html" target="_blank" rel="noreferrer">原文链接</a></article><article class="source-item"><div class="source-meta">Sat, 05 Dec 2026 09:19:34 +0000</div><h3>Claude预训练loss曲线公开！烧掉的算力远低预期</h3><a href="https://www.qbitai.com/2026/12/515539.html" target="_blank" rel="noreferrer">原文链接</a></article><article class="source-item"><div class="source-meta">Sat, 05 Dec 2026 09:13:19 +0000</div><h3>上世纪国产Agent论文火了！满篇当今AI热词，武汉理工出品</h3><a href="https://www.qbitai.com/2026/12/515519.html" target="_blank" rel="noreferrer">原文链接</a></article><article class="source-item"><div class="source-meta">Sat, 05 Dec 2026 09:05:18 +0000</div><h3>刚刚，OpenAI宣称证伪四维光滑庞加莱猜想！</h3><a href="https://www.qbitai.com/2026/12/515507.html" target="_blank" rel="noreferrer">原文链接</a></article><article class="source-item"><div class="source-meta">Sat, 05 Dec 2026 07:43:14 +0000</div><h3>刚刚，奥数金牌正式进入15B模型时代！国产开源，手机就能跑</h3><a href="https://www.qbitai.com/2026/12/515458.html" target="_blank" rel="noreferrer">原文链接</a></article><article class="source-item"><div class="source-meta">Sat, 05 Dec 2026 05:16:43 +0000</div><h3>Claude之父：黄仁勋是个贪婪的人</h3><p>CEO顶着面包来开会，员工在Slack上跟他吵架，这就是Anthropic。</p><a href="https://www.qbitai.com/2026/12/515393.html" target="_blank" rel="noreferrer">原文链接</a></article><article class="source-item"><div class="source-meta">Sat, 05 Dec 2026 05:13:53 +0000</div><h3>给机器人算时薪、给skill建工厂，逐际动力又爆非共识了</h3><a href="https://www.qbitai.com/2026/12/515122.html" target="_blank" rel="noreferrer">原文链接</a></article></div></section><section class="section-card section-card--source" id="source-雷锋网"><div class="section-head"><h2>雷锋网</h2></div><div class="source-list"><article class="source-item"><div class="source-meta">Fri, 04 Dec 2026 23:08:00 +0800</div><h3>IFA聚焦实用型AI、机器人与互联生活，中国消费科技市场多品类实现增长</h3><p>中国品牌携AI创新成果亮相IFA 2026。2026年前三季度，中国科技及耐用消费品市场规模达2143亿美元。 2026年12月4日，深圳 全球领先的消费电子、家用电器及未来科技盛会——柏林国际电子消费品展览会（IFA Berlin）今日在深圳举行媒体沟通会，聚焦中国在推动全球消费科技创新中日益重要的作用。会上回顾了IFA 2026的主要成果与行业发展动态，并探讨了中国科技企业拓展国际市场的机遇。 发布会现场，亚洲数据集团与IFA续签战略协议，双方合作进一步深化。作为IFA在中国大陆及港澳地区的独家合作伙伴，集团将发挥资源整合与桥梁纽带作用，赋能中国企业出海和全球化品牌布局，推动中外消费科技产业双向交流。 今年9月，IFA 2026在柏林举行，共接待来自155个国家的24万名观众，以及来自51个国家的2000多家参展商。展会同期还吸引了5200多名记者、博主和内容创作者。 IFA管理公司首席执行官Leif Lindner 分享了当前正在重塑消费科技行业的三大趋势：创新步伐持续加快、机器人与物理AI技术不断进步，以及互联技术生态加速发展。…</p><a href="https://www.leiphone.com/category/industrynews/tD38xnj1fq2KTMom.html" target="_blank" rel="noreferrer">原文链接</a></article><article class="source-item"><div class="source-meta">Fri, 04 Dec 2026 18:43:00 +0800</div><h3>AI Coding狂飙，离企业生产力还有多远？</h3><p>“30多年前，谭浩强老师写了《C程序设计》，我打开DOS系统，从那个蓝色的工作界面开始了我的职业生涯。30多年过去，我做过软件行业，经历了多个时代的发展进化，一直走到今天——2026年，AI Coding真正爆发了。” 在12月2日阿里云“码上2027”大会上，阿里云智能集团资深副总裁、公共云事业部总裁刘伟光谈到了AI Coding对软件行业带来的“质的变化”：AI Coding可突破人力7×24小时工作上限、快速生成高复杂度代码、打破全栈工程师能力限制。 但AI Coding是否已经像过去的软件行业一样，100%渗透到企业生产、制造和管理的各类场景中？ “其实还没有。”在刘伟光看来，原因并不在于模型不够强大，而是要思考这三个问题：哪些更复杂的任务可以交给AI？AI如何进入企业内部？如何让AI生成的代码乃至系统级Agent真正在企业中落地？ AI Coding转化为生产力，卡在哪？ 对企业来讲，现有的研发体系、环境以及安全能力如何跟上AI Coding的发展速度，是一个系统性难题。 模型生成代码不代表项目完成交付，代码量的增长也不代表企业生产力的提升。在刘伟光看来，具备强编程能力的模型底座只是起点，工程化、Agent…</p><a href="https://www.leiphone.com/category/industrycloud/07ou3rKkY1WtBUZ1.html" target="_blank" rel="noreferrer">原文链接</a></article><article class="source-item"><div class="source-meta">Fri, 04 Dec 2026 17:35:00 +0800</div><h3>让大模型真正参与科研，阶跃推出 StepThesis 科研助力计划</h3><p>模型进入实验室的速度，正在追上它进入办公室的速度。 作者丨 周蕾 编辑丨岑 峰 12月4日，阶跃星辰宣布正式发起“阶跃科研助力计划”（StepThesis），即日起面向高校、科研院所及企业研究机构的科研人员开放申请，让前沿模型进入真实的实验场景、计算任务与科研课题，助力科研工作。入选者将获得包括阶跃专属模型 API 额度、阶跃开放生态合作资源、前沿能力优先内测等一系列资源支持，目前，该计划已在阶跃开放平台「阶跃科研助力计划」官网（https://platform.stepfun.com/stepthesis）正式上线并开放申请。 根据官方介绍，AI 正逐步进入科研工作的更多环节，从数据整理、仿真搭建、文献梳理，到参与实验计算和复杂科研任务等。 比如阶跃列举出的这四类场景，一定程度上代表了科研中那些最消耗时间和精力，但必不可少的基础工作： 一是构建科研数据分析系统。把模型接入课题组的数据平台或个人工作流，完成异构数据的清洗、整理、建模与可视化，沉淀为一套可复用、可传承的分析系统。…</p><a href="https://www.leiphone.com/category/aijuejinzhi/ebcmBIL9QOXbiBcK.html" target="_blank" rel="noreferrer">原文链接</a></article><article class="source-item"><div class="source-meta">Fri, 04 Dec 2026 16:47:00 +0800</div><h3>即梦上线全新桌面客户端，提供一站式 AI 创作体验</h3><p>12月3日，即梦AI正式上线全新桌面客户端，面向专业视频创作者，构建一站式AI创作工作台，提供大屏高清创作、工程化项目管理、多任务批量生成能力。 全新桌面端可联动飞书、百度网盘、ComfyUI、Blender等工具，支持操作电脑浏览器搜索灵感参考、批量执行任务，大幅降低复杂任务执行门槛。用户不仅可以一键导入本地素材，秒级呈现图片、视频和音频，也能将画布、生成流和工作室的新产物，以原始格式与质量，自动保存在本地。即使云端改名或删除，本地文件也不受影响。目前，即梦桌面端已可通过官网下载，支持macOS与Windows系统。 最近一段时间，即梦产品更新频繁，先后上线短剧工作室、动效工作室、营销工作室等功能，同步上线Seedream 5.5、Seed Audio1.5等最新创作模型，针对创作者在淡季积分消耗少、容易闲置过期的情况，还特别推出延期卡。即梦相关负责人表示，未来即梦会持续优化产品功能，针对广告、电商、影视等场景提供专业、好用的创作工具，更好满足创作者真实需求。 雷峰网 雷峰网</p><a href="https://www.leiphone.com/category/industrynews/w6xYSxHw91tx0Ixj.html" target="_blank" rel="noreferrer">原文链接</a></article><article class="source-item"><div class="source-meta">Fri, 04 Dec 2026 16:45:00 +0800</div><h3>首批嘉宾公布：GAIR 全球人工智能与机器人大会</h3><p>2016 年，AlphaGo 落下第 37 手“神之一手”，深度神经网络从默默蓄力的实验室走向公众视野，也宣告了一个十年的开端。 而这条脉络背后的土壤离不开一群人的默默耕耘：图灵奖得主姚期智以“姚班”“智班”为中国 AI 培养了一代中坚力量，杨士强、俞勇们则以学科带头人与学术布道者的身份……在人才与生态层面为这场浪潮蓄好了水位。 这十年间，AI 从“下赢一盘棋”走到“看懂一张图”，从“说出一段话”走到“迈出一步、想出一个世界”，其间拥有狂热与幻灭的几次轮回，有寒冬与盛夏的交替。这条从感知到认知、从数字到物理、从模仿到理解的攀登之路上，每一处里程碑旁几乎都站着这批华人学者的身影，他们的青涩与成熟，每一次高光与成就，GAIR 全球人工智能与机器人大会都一一见证着。 GAIR 全球人工智能与机器人大会创办于 2016 年，由鹏城实验室主任高文院士、香港中文大学（深圳）校长徐扬生院士、GAIR 研究院院长朱晓蕊、雷峰网创始人林军联合发起。那年的夏天，时任 CCF 理事长高文站在台上，提醒在座各位，学术界和产业界之间的沟通太少了。 试图在学产之间架一座桥，这是第一届 GAIR 全球人工智能与机器人大会的底色。 到今天，GAIR…</p><a href="https://www.leiphone.com/category/industrynews/7mePMhvvl0QO4BL8.html" target="_blank" rel="noreferrer">原文链接</a></article><article class="source-item"><div class="source-meta">Fri, 04 Dec 2026 15:57:00 +0800</div><h3>MiniMax M4模型上架百度词元所</h3><p>12月4日，MiniMax新模型M4已正式上线百度词元所模型市场。据了解，百度词元所已与MiniMax开展深度合作，开发者在词元所上接入原厂供应资源，享受可信、可靠的模型服务。 据MiniMax官方介绍，M4是一个拥有 2.74 万亿参数、单 Token 激活 660 亿参数、支持百万 Token 上下文的原生多模态模型。其在包括编程、专业知识、RSI、芯片设计、金融和商业、设计（3D 建模、游戏、视频制作）以及 Computer Use 上，M4 都站在了国内模型和开源模型的智能前沿。</p><a href="https://www.leiphone.com/category/industrynews/dptdLMaMcUDv90dX.html" target="_blank" rel="noreferrer">原文链接</a></article><article class="source-item"><div class="source-meta">Fri, 04 Dec 2026 15:49:00 +0800</div><h3>华为Mate X8开售即火爆，以全面进化诠释“华为史上最强大折叠”</h3><p>12月4日，全新一代大折叠华为Mate X8迎来首销。全渠道同步开售之后，线上平台迅速售罄，线下门店客流云集、购机队伍有序排起，市场热度远超预期。从预约阶段持续攀升的关注度，到首销当日集中释放的抢购热潮，华为Mate X8延续大折叠系列一贯强劲的市场号召力，以“眼前一亮，大不一样”的全方位焕新体验，回应消费者对“史上最强大折叠”的热切期待。 这份高涨的市场反响，首先来自消费者对华为Mate X8外观设计的认可。新机推出青云锦、紫金锦、丹霞锦、苍穹黑、雪域白五款焕新配色，并对背板、摄像头模组、腰线进行全面重构，辨识度与高级感同步拉满，是华为大折叠史上外观升级幅度最大的一次。其中，紫金锦沉稳大气而不失张力；青云锦清雅利落且富有科技感，既能在商务场合中尽显从容格调，又契合日常多样穿搭风格，让折叠机不再只是一款通讯工具，更成为承载审美品味的随身单品。 屏幕作为折叠手机的核心载体，华为Mate X8围绕 “大、亮、平”…</p><a href="https://www.leiphone.com/category/industrynews/kSA3EwyzOIoVrLlp.html" target="_blank" rel="noreferrer">原文链接</a></article><article class="source-item"><div class="source-meta">Fri, 04 Dec 2026 15:37:00 +0800</div><h3>亚马逊云科技年度技术合作伙伴奖揭晓，中美AI数据厂商OceanBase、Snowflake分获区域奖</h3><p>近日，在拉斯维加斯举行的亚马逊云科技re:Invent 2026 大会上，OceanBase 获得亚马逊云科技大中华区年度技术合作伙伴奖。该奖项旨在表彰合作伙伴依托亚马逊云科技降低成本、提升业务敏捷性以及加快业务创新的落地成果与商业化表现。奖项由亚马逊云科技专家小组基于严格的标准和第三方调研机构Canalys对申报数据进行审计评选而出。该奖项是对OceanBase 在亚马逊云科技Marketplace 上的业务进展和全球客户增长的进一步肯定和认可。 本届亚马逊云科技年度技术合作伙伴奖的六家得主中，有三家来自AI数据基础设施领域。MongoDB、Snowflake 和 OceanBase 分别获得拉美区、欧洲中东及非洲区和大中华区奖。全球奖由大模型公司 Anthropic 获得，北美区和亚太及日本区的得主则分别是可观测性厂商 Dynatrace 和身份管理厂商 Okta。 多云是 OB Cloud 拓展全球市场的重要路径。2022年，OceanBase 与亚马逊云科技开始合作，云数据库 OB Cloud 同年上架亚马逊云科技Marketplace。目前，OB Cloud…</p><a href="https://www.leiphone.com/category/industrynews/ZSSWtlt2l4WenC2M.html" target="_blank" rel="noreferrer">原文链接</a></article><article class="source-item"><div class="source-meta">Fri, 04 Dec 2026 11:30:00 +0800</div><h3>大湾区最大 AI 顶会十年回顾：大模型高歌猛进，机器人久久为功丨GAIR 2026</h3><p>2016 年的夏天，三百多人挤在一个会议厅里听 AI 方向的学者讲话。那一年，AlphaGo 刚刚击败李世石，整个行业都沉浸在“奇点要来了”的气氛里。 中国工程院院士、鹏城实验室主任高文站上台，提醒在座各位，学术界和产业界之间，沟通平台太少了。他是大会主席，也是 GAIR 的发起人之一。那届大会，200 多位演讲者，话题横跨机器人、计算机视觉、语音识别、金融科技。边界很宽，野心很大。 试图在学产之间架一座桥 ，这是第一届全球人工智能与机器人大会（GAIR）的底色。 此后，大会没有停下脚步。2017 年，主题转向产业落地；2018 年，拆分成十几个垂直专场；2019 年，以人工智能四十周年为节点，把历史感引入议程；2020 年，AI 新基建、联邦学习、城市大脑；2021 年，自主创新与数智转型；2023 年，出海新加坡，直面大模型时代；2025 年，回到深圳，世界模型、具身数据、国产算力全部上台。 今年，AI 的能力边界不断扩展，大模型开始尝试理解空间、预测环境，具身智能也从实验室走向产业，成为新的技术焦点。GAIR 2026 定于 12 月 18 日至 19 日在深圳召开，主题是 “AIR十年之约”。…</p><a href="https://www.leiphone.com/category/ai/IOrGSTvT3wAgCOgL.html" target="_blank" rel="noreferrer">原文链接</a></article><article class="source-item"><div class="source-meta">Fri, 04 Dec 2026 10:20:00 +0800</div><h3>碳硅道统｜Getty诉Stability AI案复盘：当“术”的狂奔撞上“道”的滞后</h3><p>2025年11月4日英国高等法院就Getty Images诉Stability-AI知识产权纠纷作出一审判决（基于英国高等法院2025年11月一审判决）。Getty Images在审判阶段主动放弃训练与开发、输出侵权及数据库权利侵权等多项主张；法院驳回了Getty“模型权重构成版权法意义上侵权复制品”的二次侵权主张。商标层面，法院认定v1.x、v2.x部分特定生成实例构成有限、历史性商标侵权，但未能证明SD XL、v1.6在英国真实用户场景下产生同类侵权水印。 截至2026-12-03，本案仍处于上诉阶段。Getty Images获得上诉许可，试图重新界定模型权重的法律属性；Stability-AI未获准就商标侵权认定提起上诉，但提交被上诉人通知（respondent’s notice），在应诉过程中挑战一审关于无形AI模型可以构成法律意义上“article”以及相关进口认定，意在从底层法律定义层面削弱现有法规对AI模型的适用基础。上诉法院已于2026年11月11-12日开庭审理并保留判决，尚未公布书面裁决。…</p><a href="https://www.leiphone.com/category/industrynews/46v8mlUJh2xUU6JG.html" target="_blank" rel="noreferrer">原文链接</a></article></div></section><section class="section-card section-card--source" id="source-36氪"><div class="section-head"><h2>36氪</h2></div><div class="source-list"><article class="source-item"><h3>[解析失败] https://36kr.com/feed</h3><p>not well-formed (invalid token): line 10, column 168</p></article></div></section><section class="section-card section-card--source" id="source-it之家"><div class="section-head"><h2>IT之家</h2></div><div class="source-list"><article class="source-item"><div class="source-meta">Sun, 06 Dec 2026 10:23:24 GMT</div><h3>联想来酷科技品牌升级暨 AIoT 新品发布定档 12 月 8 日</h3><p>IT之家 12 月 6 日消息，来酷科技官宣将于 12 月 8 日举办品牌升级暨 AIoT 新品发布会。 预热海报显示，来酷科技将发布耳挂式 AI 耳机 FlowOpen 、耳夹式 AI 耳机 FlowClip 等新品。 公开信息显示，来酷科技有限公司是由联想集团投资的，专注于 3C+ 品质潮品的智慧零售连锁企业，同时也是联想集团 3S 战略中智能硬件、智能行业解决方案、智慧服务的代表企业，主营七大场景类产品，包含个人办公、游戏电竞、时尚家居、智能健康、益智教育、酷玩影音、运动旅行等。 IT之家从官网获悉，来酷科技有限公司成立于 2017 年 12 月 18 日，面向大众用户的 AI 硬件品牌“来酷 Lecoo”于 2018 年 4 月 16 日发布；面向年轻一代的高性能 AI 硬件品牌“斗战者 BELLATOR”于 2025 年 5 月 8 日发布。 相关阅读： 《 联想推出来酷挂耳式 AI 耳机 FlowOpen，599 元 》 《 联想来酷推出 FlowClip 耳夹式蓝牙耳机，499 元 》</p><a href="https://www.ithome.com/1/037/751.htm" target="_blank" rel="noreferrer">原文链接</a></article><article class="source-item"><div class="source-meta">Sun, 06 Dec 2026 09:48:22 GMT</div><h3>摩尔线程交付 2 万卡全功能 GPU 刷新单体纪录，集群点亮用于大模型训练</h3><p>IT之家 12 月 6 日消息，摩尔线程今日公告称，公司全功能 GPU 产品 MTT S5000 累计 20,000 卡 订单对应产品已全部完成交付，应用于终端客户主导建设的大型智算集群。 公告称，本次交付产品应用于终端客户主导建设的大型智算集群，公司为该项目的 GPU 产品供应方。终端客户通过 OEM 及经销渠道向公司下达订单，公司主要提供基于 MTTS5000 的全功能 GPU 产品。根据公司经营情况统计，公司就该项目累计订单对应的 GPU 产品数量已达 20,000 卡，相关订单涉及产品已全部完成交付。 IT之家从公告获悉，近期，该公司收到终端客户反馈，由上述产品搭建的 GPU 智算集群已 全部成功上架、点亮 ，后续将主要用于大模型训练，并可支持模型推理等任务，为相关行业客户提供算力支持。 公告提到，本次产品交付是公司智算 GPU 产品截至目前实现的单体智算集群层面 最大规模批量交付 ，相关集群上架、点亮标志着公司在规模化算力供给和商业化落地方面迈上新的台阶，更是公司技术研发、产品工程化、供应链协同及规模化交付能力的集中体现。 该公司表示将持续以自主全功能 GPU…</p><a href="https://www.ithome.com/1/037/721.htm" target="_blank" rel="noreferrer">原文链接</a></article><article class="source-item"><div class="source-meta">Sun, 06 Dec 2026 09:37:08 GMT</div><h3>MiniMax 创始人闫俊杰：下一代视频模型，是智能的视觉表达层</h3><p>IT之家 12 月 6 日消息，据证券时报今日报道，MiniMax 伙伴日 12 月 6 日在沪举行。MiniMax 创始人闫俊杰表示，公司的开源视频模型 H3 开放权重仅 4 个月，累计下载量已突破 2 亿次。 下一代视频模型，是智能的视觉表达层 。 他认为，可以将 DiT（Diffusion Transformer）架构想象成一种可视化工具， 能够与语言模型交互 。模型生成能力会越来越强，生成将变得实时、可交互，并对文化娱乐产业产生巨大影响。 IT之家注意到，闫俊杰此前透露，H3 在过去两个月内下载量呈爆发式增长。近 30 天内， 该模型平均下载速度高达约 26 次 / 秒 。在生态建设方面，H3 已衍生出 1893 个衍生仓库，并被全球超过 100 家高校和实验室采纳，作为底层基础进行前沿科研与运营创新。 今年 8 月，MiniMax 正式开源新一代 通用视频模型 MiniMax H3 。据介绍，MiniMax H3 是一个通用型全模态生成系统。它能够统一理解由文本、图像、视频和音频构成的多模态上下文，并可生成最高 2K 分辨率、最长 15 秒、带有原生立体声音频的视频。得益于以任务泛化为导向的系统设计，H3…</p><a href="https://www.ithome.com/1/037/719.htm" target="_blank" rel="noreferrer">原文链接</a></article><article class="source-item"><div class="source-meta">Sun, 06 Dec 2026 09:00:38 GMT</div><h3>小鹏悠游 Robotaxi 本月正式对公众开放，获 L4 级自动驾驶示范运营资质</h3><p>IT之家 12 月 6 日消息，12 月 5 日，小鹏 12 周年司庆家年华在广州小鹏科技园举办，活动宣布「 小鹏悠游 」将于本月面向社会开放运营。 据介绍，活动当天，小鹏 Robotaxi 车队专程接送「十年 X」员工及家属来到司庆现场，让与企业长期同行的员工和家人共同体验小鹏自动驾驶的最新成果。依托量产辅助驾驶积累的模型、数据、端侧算力与整车工程能力，小鹏 Robotaxi 实现了快速突破： 从主驾有人道路测试到主驾无人道路测试用时仅 8 个月 ，从业务发布到获批 L4 示范运营资质用时仅 11 个月。 目前，小鹏已开启 L4 自动驾驶主驾无人载客测试，计划于 2026 年底在部分区域开启主驾无人示范运营。司庆现场，何小鹏特别感谢了「加速度」背后团队的努力，并宣布 小鹏 Robotaxi 将于本月正式对公众开放 ，让更多人体验自动驾驶技术带来的出行便利。 IT之家注意到，10 月 8 日， 小鹏集团 Robotaxi 正式定名“小鹏悠游 XPENG YOYO” 。根据介绍，中文名“小鹏悠游”，是悠然于心、畅游于行的出行体验；英文名“XPENG…</p><a href="https://www.ithome.com/1/037/713.htm" target="_blank" rel="noreferrer">原文链接</a></article><article class="source-item"><div class="source-meta">Sun, 06 Dec 2026 08:57:50 GMT</div><h3>16+512G 7999 → 3899 元：华为 Pura 80 Pro+ 新低，配一英寸高动态主摄</h3><p>华为 Pura 80 系列手机 2025 年 6 月 11 日发布，Pro + 起售价 7999 元，支持天通卫星通信。 今日京东直降至 3899 元： 京东 HUAWEI Pura 80 Pro+ 16GB+512GB 折后 3899 元 直达链接 搭载 麒麟 9020 芯片 （与刚刚发布的 华为 Mate 90 Air 采用同一芯片，90 Air 现售 4999 元），其他亮点如下。 影像 5000 万 1 英寸高动态主摄，F1.6–F4.0 可变光圈 + OIS；搭配红枫原色多光谱镜头做色彩校准，明暗反差大、夜景色彩准。 4800 万超聚光微距长焦（4 倍光学、支持近距微距 + OIS），再加超广角，全焦段完整；XMAGE 升级，有个性色卡、AI 辅助构图、AI 去反光等创作功能。 双卫星通信 天通卫星通话 + 双向北斗卫星消息（可发图），带卫星寻呼、智能选星，无地面信号时也能联系外界。 屏幕、防护与续航 6.8 英寸 LTPO OLED，峰值 3000 nit、1–120 Hz、1440 Hz 高频 PWM 调光，第二代玄武钢化昆仑玻璃，IP68+IP69。 5700 mAh 大电池 + 100 W 有线 +…</p><a href="https://www.ithome.com/1/037/712.htm" target="_blank" rel="noreferrer">原文链接</a></article><article class="source-item"><div class="source-meta">Sun, 06 Dec 2026 08:39:56 GMT</div><h3>微软宣布加快 Edge 浏览器向后量子密码学过渡进程，2027 年 3 月 15 日起停止信任 ECDSA P-256 CA 密钥</h3><p>IT之家 12 月 6 日消息，当地时间 12 月 4 日，微软宣布加快 Edge 浏览器的后量子密码学（post-quantum cryptography，PQC）过渡时间表。 自 2027 年 3 月 15 日起，Edge 计划停止信任证书颁发机构（CA）证书中的 ECDSA P-256 (secp256r1) 密钥。 IT之家注意到，这一时间点与谷歌此前为 Chrome 浏览器设定的截止日期相同。 Edge 也在积极推进，计划于 2027 年初支持用于后量子身份验证的默克尔树证书（Merkle Tree Certificates，MTC）。上述变更也适用于使用 Microsoft WebView2 的应用程序。 自 2027 年 3 月 15 日起，Edge 将停止信任任何证书链中包含 ECDSA P-256 CA 密钥的网站证书， 网站的访问者将看到一个全屏警告 。 官方表示，为了保持受信任状态，网站需要更换为证书链中不含 ECDSA P-256 CA 密钥的新证书。 相关阅读： 《 美国国家安全局警告后，谷歌、Mozilla 将弃用 P-256 椭圆曲线加密标准 》</p><a href="https://www.ithome.com/1/037/709.htm" target="_blank" rel="noreferrer">原文链接</a></article><article class="source-item"><div class="source-meta">Sun, 06 Dec 2026 08:27:35 GMT</div><h3>腾讯云：12 月 8 日 0 点对混元 3D 3.6&amp;Texture 积分档位调整，标准、高清、8K 超清三档计费</h3><p>IT之家 12 月 6 日消息，12 月 6 日，腾讯云宣布，将在 2026 年 12 月 8 日 0 点对混元 3D 3.6（Hy3D 3.6）及混元 3D Texture（Hy3D Texture 3.6）相关接口的积分计费方式进行了梳理与优化。 IT之家从公告获悉，优化后，接口将支持按 标准、高清、8K 超清 三档分辨率分别计费，用户可根据业务场景按需选择。计费按用户所选档位执行，用量与档位一一对应。同时，腾讯云对各档位的积分档位做了动态的调整，标准与高清档位所需积分相应优化，整体更贴合实际用量。 本次调整仅涉及积分档位划分，不涉及积分单价，用户已享有的折扣与所购资源均按原规则继续生效，现有权益不受影响。 型 功能 版本（具体参数对应） 调整前扣减积分 调整后积分 ﻿ Hy3D 3.6 ﻿ 单图生几何（image_base64/image_url） generate_type=Geometry 25 25 多图生几何（multi_view_images） generate_type=Geometry 45 25 文生高模几何（prompt） generate_type=Geometry 45 30…</p><a href="https://www.ithome.com/1/037/707.htm" target="_blank" rel="noreferrer">原文链接</a></article><article class="source-item"><div class="source-meta">Sun, 06 Dec 2026 08:19:44 GMT</div><h3>Purism 确认 RISC-V 智能手机 Librem 5 v2 升级进迭时空 K3 芯片，价格不变</h3><p>IT之家 12 月 6 日消息，自由软硬件制造商 Purism 当地时间本月 3 日宣布，其开发中的 RISC-V + Linux 智能手机 Librem 5 v2 将采用进迭时空 (SpacemiT) K3 芯片 ，定价保持 1,599 美元 （IT之家注：现汇率约合 10,691 元人民币） 。 Purism 此前计划在 Librem 5 v2 上搭载进迭时空的 K1。 更新的 K3 SoC 拥有架构层面的提升 ， 大幅增强了高负载任务处理能力 。此外，K3 的 RVA23 合规也便利了软件开发工作。 Purism 还公布了 Librem 5 v2 的大致核心调度策略： 在电池供电模式下 ， 仅启用 8 个 X100 高性能计算大核中的 4 个以保障续航 ；而在连接底座进入桌面模式后，K3 芯片将用上全部 8 个 X100 核心。 相关阅读： 《 Purism 公布 RISC-V 智能手机项目 Librem 5 v2，基于进迭时空 K1 》</p><a href="https://www.ithome.com/1/037/705.htm" target="_blank" rel="noreferrer">原文链接</a></article><article class="source-item"><div class="source-meta">Sun, 06 Dec 2026 08:16:30 GMT</div><h3>滴滴自动驾驶宣布将获得 MUTUA 战略投资，推进自动驾驶服务在欧洲落地</h3><p>IT之家 12 月 6 日消息，12 月 4 日，滴滴自动驾驶宣布将获得 MUTUA 战略投资。在 MUTUA 的支持下， 滴滴自动驾驶将稳步推进自动驾驶服务在欧洲落地 。 据介绍，MUTUA 是欧洲领先的保险和金融服务集团之一，在保险、金融及出行服务等领域拥有丰富的行业经验和深厚的本地化运营积累。 ▲ 滴滴自动驾驶在国内示范应用区域开展无人载客服务 官方表示， 滴滴自动驾驶已连续安全运行超 2300 天 ，新一代自动驾驶车辆在国内示范应用区域开展无人载客服务，保持安全稳定的运行表现。 基于滴滴在国际业务上的积累，以及滴滴自动驾驶在 AI 技术、硬件和出行场景上的体系能力， 滴滴自动驾驶正在加快全球化布局 ，积极携手本地合作伙伴，推动中国自动驾驶技术和服务在全球应用。</p><a href="https://www.ithome.com/1/037/704.htm" target="_blank" rel="noreferrer">原文链接</a></article><article class="source-item"><div class="source-meta">Sun, 06 Dec 2026 07:52:18 GMT</div><h3>第十六届中国航展明天开幕，太空人工智能系统航展首秀</h3><p>IT之家 12 月 6 日消息，据央视新闻今日报道，第十六届中国航展将于 12 月 7 日在珠海开幕，一套首秀的太空人工智能核心信息底座亮相航空航天馆。 报道称，这套系统犹如给卫星装上了 AI 计算机，具备智联、智算、智控三大核心能力，为各类卫星应用提供统一的连接、计算与管控底座。 据航天科技集团工作人员苏本哲介绍， 智算单机相当于卫星的大脑 ，可以支撑星载大模型和智能体稳定运行；智联单机相当于卫星的神经，负责星间和星内的高速数据传输；智控单机相当于卫星的小脑，负责姿态控制以及任务规划。 整套系统部署到卫星之后，从观测到反馈结果的时效将从小时级压缩到秒级 ，服务于智慧交通、智慧海洋、应急救援等各类应用场景。 延伸阅读 中国航展全称为中国国际航空航天博览会，创办于 1996 年，此后逢双年在广东珠海举办，2026 年恰逢其创办 30 周年，本届为第十六届。 本届航展于 2026 年 12 月 7 日至 13 日在珠海举办，并首次采用“一展三区”模式，除珠海国际航展中心主展区外，另设莲洲无人装备展示区和高栏海上装备展示区；三大展区相互独立、门票不通用，其中高栏海上展区免费但需提前线上预约。 上一届即第十五届中国航展于…</p><a href="https://www.ithome.com/1/037/697.htm" target="_blank" rel="noreferrer">原文链接</a></article><article class="source-item"><div class="source-meta">Sun, 06 Dec 2026 07:39:29 GMT</div><h3>公安部网安局通报 2026 年 AI 大模型监督检查情况：超六成企业训练数据环节存在问题</h3><p>IT之家 12 月 6 日消息，公安部网安局今日发文称，公安机关依照《公安机关网络空间安全监督检查办法》（公安部令第 176 号）的工作要求，以“全链打击、类案打击、生态治理”为导向，坚持打管衔接，对网络运营者、数据处理者、个人信息处理者等履行法律法规规定的网络安全、数据安全、信息安全义务情况开展监督检查，以防范、治理网络违法犯罪。 IT之家从文章获悉，2026 年，公安部网安局组织各地公安网安部门， 针对已备案登记的人工智能大模型、服务开展监督检查工作 。从情况分析来看，信息安全、网络安全、数据安全三条线上暴露的短板，呈现出一种共同的底层特征：多数运营主体的防护资源 仍然集中在“让模型少说错话”的层面 ，而对模型输出内容、数据的流转、使用，缺乏可验证的管控能力。 信息安全 文章提到，信息安全的风险隐患，在生成式人工智能场景下呈现明显的“内容驱动”特征。模型本身不能直接实施犯罪，但 滥用其生成能力实施违法犯罪 的情况正日益增多。 谣言生成：低成本、批量化，干扰公共秩序 谣言生成是当前执法介入密集的风险类型。这类行为生成门槛低，内容仿真度高，传播速度快，一条虚假灾情视频在算法推荐下可在短时间内触达大量本地用户。…</p><a href="https://www.ithome.com/1/037/692.htm" target="_blank" rel="noreferrer">原文链接</a></article><article class="source-item"><div class="source-meta">Sun, 06 Dec 2026 07:24:18 GMT</div><h3>英伟达风波敲响警钟，SK 海力士与台积电谋求降低对其依赖</h3><p>IT之家 12 月 6 日消息，据英国《金融时报》报道，英伟达相关风波持续发酵，这件事也让 SK 海力士与台积电的风险浮出水面：两家芯片厂商很大一部分收入都仰仗这单一客户。 IT之家注意到，英伟达是 SK 海力士和台积电最大客户，分别占到两家营收近两成。依托 AI 热潮，两家为英伟达处理器代工、配套供货，从中获益良多。 上个月，有报道称英伟达首席执行官黄仁勋卷入婚外情，消息一度让黄仁勋短暂卸任，这件事也让外界聚焦两家芯片厂商对英伟达的依赖，以及客户多元化的必要性。 虽然黄仁勋在 11 天后复职，但英伟达仍面临诸多难题。黄仁勋短暂离岗这段时间，也引发市场对公司治理、继任人选的讨论。 首尔成均馆大学工程学教授权锡俊（Kwon Seok-joon）表示：“SK 海力士一直在推进客户多元化，但黄仁勋这件事给它上了重要一课。这说明英伟达的龙头地位随时可能动摇，这种高度依赖最终可能反噬 SK 海力士。” 这家韩国存储厂商受英伟达波动影响尤其大，SK 海力士是英伟达高带宽内存（HBM）最主要供应商，而 HBM 是训练、运行 AI 模型处理器的核心元件。 根据财报与估算，今年第三季度，英伟达贡献 SK 海力士约 15%…</p><a href="https://www.ithome.com/1/037/691.htm" target="_blank" rel="noreferrer">原文链接</a></article></div></section><section class="section-card section-card--source" id="source-solidot"><div class="section-head"><h2>Solidot</h2></div><div class="source-list"><article class="source-item"><div class="source-meta">Sat, 05 Dec 2026 19:21:36 +0800</div><h3>Meta 允许美国青少年退出 Instagram 算法推荐信息流</h3><p>作为 Meta 与美国各州总检察长就青少年安全问题达成的和解协议的一部分，美国大多数州 13-17 岁 Instagram 用户可以选择退出算法推荐内容，他们可将默认的主页（Home）和 Reels 信息流设置为仅显示所关注账号发布的内容，并按时间倒序排列。虽然很多成年用户也想要退出算法推荐信息流，但该功能目前不会向他们开放。Meta 表示，青少年用户仍可浏览算法推荐的 for you 信息流。Meta 也在 Facebook 上为美国青少年用户推出了类似的调整。Meta 还同意对青少年用户实施多项其它调整，包括设置夜间停用时段以及更严格的屏幕使用时间限制。和解协议还包含一项不同寻常的条款：如果 TikTok、YouTube 和 Snap 也同意采取相同的限制措施，Meta 将进一步收紧部分限制。目前其它社交平台尚未采取类似行动。</p><a href="https://www.solidot.org/story?sid=86084" target="_blank" rel="noreferrer">原文链接</a></article><article class="source-item"><div class="source-meta">Fri, 04 Dec 2026 22:17:16 +0800</div><h3>英国 AI 大臣建议英国人开设两个银行账号</h3><p>英国 AI 大臣 Kanishka Narayan 建议英国民众开设第二个银行账号以应对 AI 辅助的网络攻击或由此导致的 IT 故障，避免出问题后无法取款。Narayan 称他自己就有两个银行账号去增强应对风险的能力，建议其他人也这么做。问题是如果两个银行使用相同的 IT 系统，那么一家银行发生问题，显然另一家银行也会出现相同问题。如果一个人持有的两个账号所属银行有关联关系，他们应对风险的能力并未因此增强。居民应尽量选择不同的银行卡支付网络，如果一个账号属于 Visa 卡，那么另一个账号不妨考虑选择万事达卡。</p><a href="https://www.solidot.org/story?sid=86080" target="_blank" rel="noreferrer">原文链接</a></article><article class="source-item"><div class="source-meta">Fri, 04 Dec 2026 17:31:26 +0800</div><h3>亚马逊限制销售 AI 玩具</h3><p>在多项调查发现 AI 玩具会向儿童提供危险或性暗示信息之后，亚马逊宣布 AI 儿童玩具在其平台上架前需通过 一个旨在增强安全性的预审批要求。AI 玩具商家必须先提供证据证明该玩具：(1)符合相关隐私保护法律和适合儿童年龄的设计规范，（2）具备儿童安全与隐私保护功能，如专为儿童设计的内容过滤机制、允许对儿童的活动、限制及内容进行管控的家长控制功能，以及允许家长审核和删除其子女个人数据的功能。亚马逊表示新政策适用于面向 14 岁以下儿童、利用生成式 AI 根据儿童的语音、文字、绘画、照片或手势，生成全新的、非重复性响应或内容的产品。</p><a href="https://www.solidot.org/story?sid=86077" target="_blank" rel="noreferrer">原文链接</a></article><article class="source-item"><div class="source-meta">Fri, 04 Dec 2026 15:33:24 +0800</div><h3>工信部起草人形机器人人机关系伦理标准</h3><p>工信部发布了关于公开征求《人形机器人 电气安全要求》等 9 项强制性国家标准制修订计划项目意见的公示，其中一个标准是关于人形机器人的伦理设计要求，该标准旨在遏制人类与人形机器人之间的过度情感陪伴，机器人需定期提醒用户它并非人类，在与人类进行身体接触前征得用户同意。新标准还要求设置一键关闭情感模式的功能，要求基本的安全与陪伴功能保持免费，不设任何付费门槛。中国是全球最大的人形机器人生产国，预计今年产量将超过 10 万台。起草新标准的单位就包含了人形机器人公司如宇树科技。</p><a href="https://www.solidot.org/story?sid=86074" target="_blank" rel="noreferrer">原文链接</a></article></div></section>
+      </section>
+
+      <section class="section-card" id="errors"><div class="section-head"><h2>抓取异常</h2><span>不影响当期页面生成</span></div><ul class="error-list"><li class="error-item"><strong>36氪</strong><span>[解析失败] https://36kr.com/feed</span><em>not well-formed (invalid token): line 10, column 168</em></li></ul></section>
+      <div class="footer-note">本页由本地脚本自动生成，可配合 launchd 每日运行；纯文本备份与归档页同目录可用。</div>
+    </main>
+  </div>
+</body>
+</html>
