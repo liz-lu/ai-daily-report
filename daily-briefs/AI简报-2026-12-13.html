@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>中文 AI 资讯简报 · 2026-12-13</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f5f4f1;
+      --bg-soft: #eeece7;
+      --paper: #fffdfa;
+      --paper-2: #f8f5ef;
+      --text: #28312d;
+      --muted: #6f7771;
+      --line: rgba(56, 68, 62, 0.10);
+      --accent: #7a9b86;
+      --accent-2: #c7b293;
+      --shadow: 0 16px 45px rgba(60, 72, 66, 0.08);
+      --radius: 22px;
+      --radius-sm: 14px;
+      --font: "DM Sans", "Noto Sans SC", system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font);
+      background:
+        radial-gradient(circle at top left, rgba(122, 155, 134, 0.12), transparent 32%),
+        radial-gradient(circle at top right, rgba(199, 178, 147, 0.14), transparent 28%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    a { color: #6d8878; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .app-shell {
+      width: min(1360px, calc(100vw - 32px));
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 220px minmax(0, 1fr);
+      gap: 24px;
+      padding: 24px 0 40px;
+    }
+    .toc {
+      position: sticky;
+      top: 18px;
+      height: calc(100vh - 36px);
+      overflow: auto;
+      background: rgba(255, 253, 250, 0.76);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 18px 14px 20px;
+      box-shadow: var(--shadow);
+    }
+    .toc h1 {
+      font-size: 0.95rem;
+      margin: 0 0 10px;
+      letter-spacing: 0.06em;
+    }
+    .toc p {
+      margin: 0 0 14px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .toc-link {
+      display: block;
+      margin: 6px 0;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: transparent;
+      color: #49524d;
+      border: 1px solid transparent;
+      font-size: 0.9rem;
+    }
+    .toc-link:hover {
+      text-decoration: none;
+      background: rgba(122, 155, 134, 0.08);
+      border-color: rgba(122, 155, 134, 0.16);
+    }
+    .main {
+      min-width: 0;
+    }
+    .hero {
+      background: linear-gradient(145deg, rgba(255, 253, 250, 0.96), rgba(248, 245, 239, 0.96));
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      padding: 34px 34px 28px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      position: relative;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -80px;
+      top: -80px;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(122, 155, 134, 0.16), transparent 68%);
+      pointer-events: none;
+    }
+    .eyebrow {
+      font-size: 0.8rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+    .hero h2 {
+      margin: 0;
+      font-size: clamp(2rem, 4vw, 3.4rem);
+      line-height: 1.08;
+      letter-spacing: -0.04em;
+      max-width: 10em;
+    }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 14px;
+      margin-top: 18px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    .hero-copy {
+      max-width: 820px;
+      margin-top: 20px;
+      font-size: 1.02rem;
+      color: #39423d;
+    }
+    .hero-copy--muted {
+      color: var(--muted);
+    }
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 28px;
+    }
+    .stat-card {
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 16px 16px 14px;
+    }
+    .stat-card strong {
+      display: block;
+      font-size: 1.45rem;
+      margin-bottom: 4px;
+    }
+    .stat-card span {
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .section-card {
+      margin-top: 22px;
+      background: rgba(255, 253, 250, 0.94);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 24px;
+    }
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .section-head h2 {
+      margin: 0;
+      font-size: 1.2rem;
+      letter-spacing: -0.02em;
+    }
+    .section-head span {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .section-note {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .theme-grid,
+    .insight-grid,
+    .stories-grid {
+      display: grid;
+      gap: 14px;
+    }
+    .theme-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .insight-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .stories-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .theme-pill,
+    .insight-card,
+    .story-card,
+    .source-item {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 16px;
+    }
+    .theme-pill {
+      border-top: 3px solid var(--accent);
+    }
+    .theme-pill__top {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+    .theme-pill p,
+    .insight-card p,
+    .story-card p,
+    .source-item p {
+      margin: 0;
+      color: #44504a;
+      font-size: 0.95rem;
+    }
+    .theme-pill small {
+      display: block;
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+    .insight-columns {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 18px;
+      align-items: start;
+    }
+    .insight-side {
+      display: grid;
+      gap: 14px;
+    }
+    .insight-side ul {
+      margin: 10px 0 0 18px;
+      padding: 0;
+      color: #425049;
+    }
+    .insight-side li + li {
+      margin-top: 8px;
+    }
+    .story-card__source,
+    .source-meta {
+      color: var(--muted);
+      font-size: 0.82rem;
+      letter-spacing: 0.04em;
+      margin-bottom: 8px;
+    }
+    .story-card h3,
+    .source-item h3,
+    .insight-card h3 {
+      margin: 0 0 10px;
+      font-size: 1rem;
+      line-height: 1.4;
+    }
+    .story-card a,
+    .source-item a {
+      display: inline-block;
+      margin-top: 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .source-list {
+      display: grid;
+      gap: 12px;
+    }
+    .error-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 12px;
+    }
+    .error-item {
+      display: grid;
+      gap: 4px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: #fff;
+      border: 1px solid rgba(182, 123, 114, 0.18);
+    }
+    .error-item strong {
+      color: #8f5a53;
+    }
+    .footer-note {
+      color: var(--muted);
+      text-align: center;
+      font-size: 0.86rem;
+      padding: 18px 0 8px;
+    }
+    @media (max-width: 1100px) {
+      .app-shell {
+        grid-template-columns: 1fr;
+      }
+      .toc {
+        position: relative;
+        top: 0;
+        height: auto;
+      }
+    }
+    @media (max-width: 860px) {
+      .hero,
+      .section-card {
+        padding: 18px;
+      }
+      .hero-stats,
+      .theme-grid,
+      .insight-grid,
+      .stories-grid,
+      .insight-columns {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="toc">
+      <h1>AI Brief</h1>
+      <p>每日聚合 + 主题整理 + 模型导语</p>
+      <a class="toc-link" href="#hero">封面摘要</a>
+      <a class="toc-link" href="#overview">主题地图</a>
+      <a class="toc-link" href="#insights">模型总结</a>
+      <a class="toc-link" href="#云-大厂-生态">云 / 大厂 / 生态</a><a class="toc-link" href="#大模型-应用-智能体">大模型 / 应用 / 智能体</a><a class="toc-link" href="#其他-ai-科技动态">其他 AI 科技动态</a><a class="toc-link" href="#产业-投融资-活动">产业 / 投融资 / 活动</a><a class="toc-link" href="#数据-安全-合规-社会议题">数据 / 安全 / 合规 / 社会议题</a><a class="toc-link" href="#具身-机器人-智驾">具身 / 机器人 / 智驾</a><a class="toc-link" href="#芯片-算力-推理">芯片 / 算力 / 推理</a>
+      <a class="toc-link" href="#timeline">分源时间线</a>
+      <a class="toc-link" href="#errors">抓取异常</a>
+    </aside>
+    <main class="main">
+      <section class="hero" id="hero">
+        <div class="eyebrow">Chinese AI Daily Brief</div>
+        <h2>中文 AI 资讯简报</h2>
+        <div class="hero-meta">
+          <span>2026-12-13</span>
+          <span>01:11（北京时间）</span>
+          <span>IT之家、Solidot、量子位、雷锋网</span>
+        </div>
+        <p class="hero-copy">12月13日，AI新闻集中在模型能力、端侧落地与生态合作三条主线：谷歌发布新版AlphaFold模型，但与DeepMind仍保持独立；OpenAI被曝解散数学团队，Claude Duet全量上线并原生搭载Opus 5.5；国内方面，智源与北大联合发布首个基于扩散语言的实时流式视频理解模型StreamDLM，小米AI眼镜Pro接入蚂蚁灵影支持虹膜支付，WPS Comate推进企业级AI办公。</p>
+        <div class="hero-stats">
+          <div class="stat-card"><strong>35</strong><span>有效条目</span></div>
+          <div class="stat-card"><strong>4</strong><span>来源栏目</span></div>
+          <div class="stat-card"><strong>7</strong><span>主题分组</span></div>
+          <div class="stat-card"><strong>1</strong><span>抓取异常</span></div>
+        </div>
+      </section>
+
+      <section class="section-card" id="overview">
+        <div class="section-head"><h2>本期概览与主题地图</h2><span>帮助先看懂今天在发生什么</span></div>
+        <p class="section-note">页面优先把信息压成可扫读的卡片，再保留完整时间线与原始链接，避免文本连在一起造成阅读疲劳。</p>
+        <div class="theme-grid"><article class="theme-pill" style="--accent:#8f9bb8;"><div class="theme-pill__top"><span>云 / 大厂 / 生态</span><strong>13</strong></div><p>平台与生态的整合能力决定扩散半径</p><small>IT之家、Solidot、量子位、雷锋网</small></article><article class="theme-pill" style="--accent:#7a9b86;"><div class="theme-pill__top"><span>大模型 / 应用 / 智能体</span><strong>13</strong></div><p>模型与应用正快速向真实工作流收敛</p><small>IT之家、Solidot、量子位、雷锋网</small></article><article class="theme-pill" style="--accent:#97a19a;"><div class="theme-pill__top"><span>其他 AI 科技动态</span><strong>8</strong></div><p>零散动态中仍有值得继续跟踪的信号</p><small>IT之家、量子位</small></article><article class="theme-pill" style="--accent:#bea06d;"><div class="theme-pill__top"><span>产业 / 投融资 / 活动</span><strong>7</strong></div><p>资本、合作与大会正在放大行业方向感</p><small>IT之家、雷锋网</small></article><article class="theme-pill" style="--accent:#b67b72;"><div class="theme-pill__top"><span>数据 / 安全 / 合规 / 社会议题</span><strong>6</strong></div><p>效率之外，治理与边界问题变得更紧迫</p><small>IT之家、Solidot、雷锋网</small></article><article class="theme-pill" style="--accent:#8aa4b1;"><div class="theme-pill__top"><span>具身 / 机器人 / 智驾</span><strong>4</strong></div><p>物理世界里的 AI 仍在拼落地速度</p><small>IT之家、雷锋网</small></article><article class="theme-pill" style="--accent:#9f8a68;"><div class="theme-pill__top"><span>芯片 / 算力 / 推理</span><strong>4</strong></div><p>基础设施的效率叙事持续升温</p><small>IT之家、雷锋网</small></article></div>
+      </section>
+
+      <section class="section-card" id="insights">
+        <div class="section-head"><h2>模型总结</h2><span>作为导读，不替代原始新闻</span></div>
+        <div class="insight-columns">
+          <div>
+            <div class="insight-grid"><article class="insight-card"><h3>模型能力与产品节奏</h3><p>海外方面，谷歌新版AlphaFold模型发布，但与DeepMind仍各自推进；OpenAI被曝解散数学团队；Claude Duet全量上线，原生搭载Opus 5.5，并支持云电脑与指挥Claude Code。国内方面，智源与北大联合发布StreamDLM，称其为首个基于扩散语言的实时流式视频理解模型，在多项流式视频基准取得第一；MiniMax内部模型MIM向科研机构分级开放；国产AI视频模型实现24小时直播，并强调成本优势。</p></article><article class="insight-card"><h3>端侧与具身智能落地</h3><p>蚂蚁ATEC2026在香港麦理浩径附近设置山地环线考场，机器人需在60分钟内连续完成越野行进、垃圾拾取分类投放与复杂地形越障。小米AI眼镜Pro接入蚂蚁灵影，支持虹膜核验的“看一下支付”，城市伴游覆盖全国5A景区。无问芯穹中标广东联通产互AI+PC项目，推进端云协同的端侧智能落地。</p></article><article class="insight-card"><h3>企业级AI办公与生态合作</h3><p>WPS Comate面向组织级场景推进To B生意，金山办公依托政企与民企客户基本盘，在AI办公竞争转向企业上下文的背景下展开布局。超聚变在GITEX Global 2026上围绕智能体时代展示企业侧方案。扩散智能创始人孔令鹏提出扩散模型有望成为具身智能的统一多模态底座，贯通语言、视觉与动作。</p></article><article class="insight-card"><h3>平台政策与合规议题</h3><p>微软停止向Win10用户推送Microsoft 365新功能，并计划将部分设备回滚至2608版，此后仅提供安全更新。Docker首席产品官、纳德拉前顾问维洛索公开指责微软借AI安全计划打压开放权重模型。另有消息称华为鸿蒙电脑侧载能力已开放，用户可在系统设置中允许非应用市场应用安装。</p></article></div>
+          </div>
+          <div class="insight-side">
+            <article class="insight-card">
+              <h3>影响观察</h3>
+              <ul><li>Claude Duet全量上线并原生搭载Opus 5.5，同时具备云电脑与指挥Claude Code能力，智能体产品形态进一步向可执行任务方向演进。</li><li>StreamDLM以扩散语言路线切入实时流式视频理解，若其低首字延迟在原生BF16单卡条件下可复现，将对流式多模态应用的成本结构产生影响。</li><li>小米AI眼镜Pro接入虹膜支付，将生物核身与可穿戴设备结合，支付合规与用户授权机制成为后续观察重点。</li><li>微软对Win10等旧系统停止Microsoft 365功能更新并回滚至2608版，企业IT需评估旧终端的功能冻结与安全更新衔接。</li></ul>
+            </article>
+            <article class="insight-card">
+              <h3>持续关注</h3>
+              <ul><li>OpenAI解散数学团队后的研究组织调整与后续动作</li><li>Claude Duet及Opus 5.5在实际任务中的可用性与生态接入进展</li><li>StreamDLM在公开流式视频基准上的复现与第三方评测</li><li>蚂蚁ATEC2026机器人越野赛事的完整结果与技术方案披露</li></ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-card" id="云-大厂-生态"><div class="section-head"><h2>云 / 大厂 / 生态</h2><span>13 条</span></div><p class="section-note">平台与生态的整合能力决定扩散半径</p><div class="stories-grid"><article class="story-card"><div class="story-card__source">量子位</div><h3>谷歌新版AlphaFold模型发布，但和DeepMind还是各玩各玩的</h3><a href="https://www.qbitai.com/2026/12/516661.html" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">雷锋网</div><h3>打造具身智能的“图灵测试”，蚂蚁ATEC2026让机器人上山“越野”</h3><p>香港麦理浩径起点附近，一条约1公里的山地环线成为机器人的考场。越野行进、垃圾拾取与分类投放、复杂地形越障，三项任务连续完成，限时60分钟。 12月12日，2026年度ATEC科技精英赛（以下简称“ATEC2026”）线下决赛在中国香港开幕。本届大赛以“AI and Robotics Real-World Extreme Challenge”为主题，经过线上赛和线下预选赛选拔，共有来自全球的20支赛队、131位选手入围，分别来自清华大学、北京大学、中国科学技术大学、香港大学、加州大学伯克利分校、伽利略等高校及具身企业。 开幕式上，香港中文大学副校长金国庆，香港特别行政区政府创新科技及工业局局长孙东教授，蚂蚁集团董事长井贤栋出席并发表致辞，ATEC2026大赛主席、香港中文大学机械与自动化工程学卓敏教授刘云辉宣布决赛开幕。 （图：ATEC2026开幕仪式） 蚂蚁集团CEO韩歆毅，香港中文大学机械与自动化工程学系系主任、卓敏教授、新加坡工程院院士、IEEE…</p><a href="https://www.leiphone.com/category/industrynews/kM16be2KGkCaqXrP.html" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">雷锋网</div><h3>小米AI眼镜Pro接入蚂蚁灵影，支持虹膜支付，城市伴游覆盖全国5A景区</h3><p>12月10日，小米AI眼镜Pro全新发布，搭载与蚂蚁集团共建的虹膜支付及城市伴游服务。 小米与蚂蚁集团围绕虹膜核身场景展开深度合作。用户在主动开通并授权后，可使用支持虹膜核验的“看一下支付”功能。在商家发起支付后，用户通过眼镜查看商家收款码、浏览商户与付款信息，并进行按键确认，系统完成虹膜核验后即可完成付款。 技术层面，蚂蚁集团提供泛终端虹膜AI核身解决方案，依托虹膜的唯一性、稳定性和防伪性，构建面向 AI 眼镜支付场景的安全核身能力。 AI伴游也是时下文旅场景的流行功能。小米AI眼镜Pro联合蚂蚁灵影和支付宝共同打造了“城市伴游”功能，共同探索AI出行伴游新体验：用户佩戴以后，开启城市伴游服务，即可获得AI实时讲解、互动问答等沉浸式城市探索体验。 城市伴游服务支持全国5A景区及重点博物馆的智能讲解。用户在游览途中看到感兴趣的建筑或展品，通过语音交互就能开启伴游，随时获得讲解。…</p><a href="https://www.leiphone.com/category/industrynews/RvaJVqi8h7oycfG0.html" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">雷锋网</div><h3>智源、北大联合发布 StreamDLM：首个基于扩散语言的实时流式视频理解模型</h3><p>StreamDLM（4B/8B）是业内首个基于扩散语言的流式视频理解模型。模型在统一骨干网络内解耦「观测历史」与「回答历史」，通过预回答门控、块级上下文管理、共享上下文打包三项协同机制，打通主动响应、实时打断与长程记忆，在五大公开流式视频基准取得多项第一。在未做任何量化的原生 BF16 单卡实测中，StreamDLM-4B 首字延迟压进 97.5 ms、吞吐达 194.4 tokens/s、峰值显存 19.0 GB；8B 首字延迟 100.9 ms、吞吐 139.1 tokens/s、峰值显存 28.3 GB。通过FlagOS技术栈的优化，进一步在华为昇腾910B、910C、沐曦C550、平头哥及英伟达A100的单卡上实现视频输入到首字节输出时延压缩到百毫秒以内，并完成了该模型在9款芯片上的适配。 机械臂刚把一件物体放进袋里，旁边的人随口问一句“桌上还剩什么”；戴上 AI 眼镜在陌生商场穿行，边走边随时打断追问路线与刚才路过的地标；让助手安静盯着画面变化，只在关键节点出现时开口提醒。这些在人眼看来再自然不过的实时视觉交互，却是物理AI的关键核心能力之一，也是当前多模态模型走向物理世界最难跨过的一道门槛。…</p><a href="https://www.leiphone.com/category/industrynews/KQJfVNKO4tbigD84.html" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">雷锋网</div><h3>出口大涨！阿里国际站面向中小商家推出海三重利好</h3><p>B2B外贸好消息频传！记者获悉，阿里国际站面向中小商家出海推三重利好：商机保效翻倍、1688商家一盘货做内外贸、AI搜工厂更精准。 而据海关总署最新消息，2026年前11个月，我国货物贸易出口增长18.1%，11月份更是增长23.4%。乘势而上，今年以来，阿里国际站GMV持续保持双位数增长，已成为欧美B2B买家的首选采购入口。 第一重利好：新手全年保效商机翻倍，从360条增至600条 AI时代，出海门槛大幅降低，“有货就能做外贸”成为一种共识。但是难熬的新手期，客从何处来？ 阿里国际站升级“AI保效计划”，在消费行业先行先试，保效商机数量直接翻倍：前2-3个月保障新手商家获得的商机数量，从50条提升到90条；全年保障商机数量，从360条提升到600条。 第二重利好：1688商家一套货盘做两门生意，上国际站“双店经营”有优惠 内贸转外贸，最怕重新选品、重新拍图、重新攒口碑。现在，内外贸系统打通了。阿里国际站面向1688商家出海推出的“双店经营”举措，直接开启B2B“一套货盘，做两门生意”的全新出海通路。 总结一下，有四大利好： 第一，1688的店可以自动搬到国际站，开店不用从零搭；…</p><a href="https://www.leiphone.com/category/industrynews/JaGWXr3JJSXiC0rM.html" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">IT之家</div><h3>微软停止向 Win10 用户推送 Microsoft 365 新功能，并计划回滚至 2608 版</h3><p>IT之家 12 月 12 日消息，微软计划将部分运行 Windows 10、Windows Server 2019 和 Windows Server 2022 的设备上的 Microsoft 365 Apps 回滚至 2608 版。 该版本是微软针对上述操作系统提供功能更新的最后一个版本，此后将不再获得新功能，但仍会继续接收安全更新。 根据微软发布的 Microsoft 365 管理中心通知，部分设备上的 Microsoft 365 Apps 已经更新至高于 2608 的版本，可能因此出现性能和可靠性问题。为解决这一问题，微软将从 2026 年 12 月开始，将符合条件的设备回滚至包含最新安全更新的 2608 版。 此次调整涉及 Microsoft 365 Apps 版本高于 2608，且通过云更新、Microsoft Intune、Windows Autopatch、组策略、第三方工具或脚本，以及 Office CDN 等方式管理更新的设备。微软预计于 2026 年 12 月上旬启动回滚，并在 2027 年 1 月下旬前完成。 微软表示，此次回滚将作为常规计划更新执行，并遵循设备现有的更新策略。已经运行 2608…</p><a href="https://www.ithome.com/1/041/048.htm" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">IT之家</div><h3>华为张熙伟：明年国内大模型加速迈向 10T 级规模，昇腾会进一步提升软件生态易用性、支撑下一代模型预训练</h3><p>IT之家 12 月 12 日现场消息，以“AI 新时代共建新生态”为主题的 2026 昇腾开源软件大会，今日在北京中关村国际创新中心举办。 大会现场，华为副总裁、计算产品线总裁张熙伟发表致辞。他表示，AI 产业的发展充满想象和机遇，向上的高度源于向下的积累，昇腾将进一步与产业界深入实践交流，为开发者带来成就、为伙伴带来增长、为客户带来价值。 IT之家在现场获悉，过去一年，越来越多客户和伙伴基于昇腾原生合作，推出有竞争力的模型和能力并开源反哺产业，如 DeepSeek、MiniMax、Kimi、GLM、讯飞星火、电信星辰等。 明年，国内大模型参数规模从 T 级加速迈向 10T 级规模 ，昇腾超节点也已逐步成为国内大模型训练与推理部署的共同选择。 昇腾会进一步提升软件生态易用性 ，围绕融合算子、并行加速、系统稳定性等方面持续构筑能力， 支撑下一代模型的预训练 ，构建完整的昇腾原生生态。 IT之家附致辞全文： 很高兴跟大家再次相聚在中关村这片创新汇聚地，分享昇腾的最新进展，共同探讨 AI 演进的方向。去年年初，产业界对于昇腾的开放性和易用性仍有顾虑，为此，去年 8 月 5…</p><a href="https://www.ithome.com/1/041/040.htm" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">IT之家</div><h3>井贤栋：蚂蚁集团将在 AI 时代加大在港战略投入</h3><p>IT之家 12 月 12 日消息，据新华社报道，12 月 12 日，蚂蚁集团董事长井贤栋在香港举行的 ATEC2026 科技精英赛总决赛上致辞表示， 蚂蚁集团将在 AI 时代加大在港战略投入 ，围绕 AI 科研、AI 应用等领域开展探索，参与香港人工智能产业生态建设。 井贤栋表示，香港拥有全球领先的金融体系、一流的科创氛围和具有全球视野的人才，又与大湾区深度联动。科研成果有机会在丰富的产业场景中接受检验，也有机会更好地迈向全球市场。“这是香港对全球科技创新的独特价值。” “香港一直是蚂蚁迈向全球市场的重要支点。”井贤栋说，近年来蚂蚁持续投入 AI 基础研究与应用探索，希望让 AI 走进真实世界、惠及每一个人。接下来将进一步发挥香港的区位优势，在 AI 科研、AI 应用等领域“既做好探索者，也做好共建者”，为香港人工智能产业生态建设贡献力量。 IT之家注：ATEC 前沿科技探索社区由清华大学、香港中文大学、浙江大学等高校与蚂蚁集团共同发起，已组织六届 ATEC 科技精英赛。…</p><a href="https://www.ithome.com/1/041/034.htm" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">IT之家</div><h3>Docker 首席产品官、纳德拉前顾问维洛索指责微软借 AI 安全计划打压开放权重模型</h3><p>IT之家 12 月 12 日消息，据 Windows Latest 报道，曾在微软工作 15 年、并担任过 CEO 萨提亚 · 纳德拉（Satya Nadella）顾问的马特 · 维洛索（Mat Velloso）近日公开指责微软， 称其正借“AI 安全计划”之名打压开放权重模型 。维洛索直言，微软之所以欢迎这类模型，前提仅仅是它们“永远强不到能与闭源模型竞争”。 IT之家注意到，这场风波的导火索，源于微软近期力推的 AI 安全议程及美国国会正在审议的一项相关法案。该法案要求像 Hugging Face 和微软旗下的 GitHub 等平台，必须对下载特定“开放权重”模型的人员进行登记注册； 而微软自身的新计划则进一步要求云服务提供商核实强大 AI 模型的具体使用者 。 12 月 8 日，微软总裁布拉德 · 史密斯（Brad Smith）发表了题为《AI 安全刻不容缓（AI safety can’t wait）》的文章，呼吁美国国会在 2027 年上半年通过 AI 安全立法。引爆开源开发者愤怒的主要是以下表态： 至少在目前阶段，规模较小的开放模型将不受此要求限制。…</p><a href="https://www.ithome.com/1/041/022.htm" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">IT之家</div><h3>消息称华为鸿蒙电脑侧载能力已开放</h3><p>IT之家 12 月 12 日消息，据博主 @Adak封狼居胥 分享， 鸿蒙电脑侧载能力已开放 。 鸿蒙电脑已升级至 HarmonyOS 7.0.0.130 SP9 及以上版本，同时确保应用市场 App 版本已升级至最新版本后，在系统设置 &gt; 隐私和安全 &gt; 高级 &gt; 打开“允许来自非应用市场的应用”开关 ， 便可使用应用包本地安装能力 。 博主称，目前仅支持安装在开发者联盟完成认证并使用 DeveloperID 证书进行开发的“鸿蒙电脑应用”（.app 格式），Developer ID 证书目前为受限开放， 如需体验可向 HarmonyOS 开发者中心公邮申请 。 据IT之家此前报道，11 月 5 日，在 2026 鸿蒙办公产业峰会上，华为终端 BG 平板与 PC 产品线总裁朱懂东官宣， 华为鸿蒙电脑将在今年内支持侧载，开放本地安装应用 。 朱懂东表示，开放侧载并不是简单地去做一个安装入口， 而是在安全可控的前提下，让用户拥有更加灵活的应用安装选择 ，让开发者们也可以实现多场景的高效分发，持续地激活鸿蒙办公生态。 相关阅读： 《 华为鸿蒙电脑官宣年内支持侧载，开放本地安装应用 》</p><a href="https://www.ithome.com/1/041/010.htm" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">IT之家</div><h3>微软 Win11 获本月第二次带外更新：修复蓝牙免提通话故障，版本号升至 26x00.10253 等</h3><p>IT之家 12 月 12 日消息，微软今日向 Windows 11 24H2、25H2 和 26H2 受支持版本用户推送了最新的非安全带外（OOB）更新 KB5143899，这是微软本月发布的第二个带外更新。 安装该更新后，24H2、25H2 和 26H2 三个版本的系统版本号分别提升至 26100.10253、26200.10253 和 26300.10253。 微软支持页面显示，此次更新修复了蓝牙呼叫相关的已知问题。安装 2026 年 12 月 Windows 安全更新 KB5135566 后，部分设备可能无法通过使用蓝牙 Hands-Free 配置文件 Hands-Free 角色（HFP-HF）的应用程序拨打或接听电话。 受影响设备可能仍能配对并连接到移动电话，但免提通话功能可能不可用。微软已将上述问题标记为已修复。 除此之外，微软目前还有另一个 Bug 未提供修复： 通过 Autodesk Desktop Connector 同步的 Files 安装此更新后，某些使用 Autodesk Desktop Connector 的设备在从云同步更新的文件时可能会遇到问题。…</p><a href="https://www.ithome.com/1/040/995.htm" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">IT之家</div><h3>Meta 与英伟达把 Muse Spark Open 模型预训练提速 4 倍，其中一半来自软件优化</h3><p>IT之家 12 月 12 日消息，据 PyTorch 官方博客昨日更新，Meta 的 PyTorch 团队与英伟达联合优化 TorchTitan 训练栈后，在 NVIDIA Vera Rubin NVL72 上，将基于 Muse Spark Open 预训练建模的工作负载相比最初的 NVIDIA GB300 NVL72 基线加速了 4 倍。 团队的测试规模是配备 64 个 GPU 的单个机架、32000 序列长度、每步约 210 万个 token、8160 亿参数的混合专家（MoE）模型，在优化后的运行中使用强制平衡专家路由，在初始基线中使用学习路由，通过短时间基准运行测量稳态吞吐量，最终得到了如下的测试数据。 Meta 与英伟达先在 GB300 硬件上的初始 MXFP8 基线做软件协同优化，就在原设备上获得了翻倍的吞吐量，11 月 19 日在 MXFP8 性能测试中测得每 GPU 每秒 5166 个 token，在 BF16 测试中测得每 GPU 每秒 3869 个 token；此后又在 Vera Rubin NVL72 上做进一步优化，最终让吞吐量再次翻倍，11 月 19 日在 MXFP8 性能测试中测得每 GPU…</p><a href="https://www.ithome.com/1/040/991.htm" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">Solidot</div><h3>Google 称 13 台量子计算机能在 21 秒内破解一个比特币私钥</h3><p>Google Quantum AI 和瑞典皇家理工学院的研究人员发表论文估计，13 台联网量子计算机可在 21 秒内破解比特币私钥；将在交易确认前恢复私钥的理论概率从 61.4% 提高至 96.6%。当然目前量子计算机还不存在，而比特币开发者也在探索转向后量子加密技术。研究人员估计，使用单台预准备好的量子计算机恢复私钥需要 292 秒，通过将工作负载分配给多台量子机器破解时间可缩短至 21 秒。比特币平均每 10 分钟产生一个区块，研究人员的数学模型显示，在交易确认前恢复私钥的概率将从 61.4% 跃升至 96.6%。比特币安全联盟（Bitcoin Security Consortium）周三在 X 上发表声明称，这纯粹是理论估算，对比特币目前毫无影响。</p><a href="https://www.solidot.org/story?sid=86133" target="_blank" rel="noreferrer">查看原文</a></article></div></section><section class="section-card" id="大模型-应用-智能体"><div class="section-head"><h2>大模型 / 应用 / 智能体</h2><span>13 条</span></div><p class="section-note">模型与应用正快速向真实工作流收敛</p><div class="stories-grid"><article class="story-card"><div class="story-card__source">量子位</div><h3>刚刚，OpenAI被曝解散了数学团队</h3><a href="https://www.qbitai.com/2026/12/516523.html" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">量子位</div><h3>刚刚，Claude Duet全量上线！Opus 5.5原生，自带云电脑还能指挥Claude Code</h3><a href="https://www.qbitai.com/2026/12/516515.html" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">量子位</div><h3>超聚变亮相GITEX Global 2026：共建智能体时代，让智企走进全球企业现场</h3><a href="https://www.qbitai.com/2026/12/516501.html" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">雷锋网</div><h3>AI办公进企业，WPS Comate的To B生意怎么做？</h3><p>过去半年，AI办公赛道持续升温。雷峰网与多位业内人士交流市场竞争态势时，有一个玩家常被视为有力竞争者——金山办公。 今年7月，金山办公正式推出面向组织级场景的AI办公智能体WPS Comate。金山办公何以被视为有力竞争者？ 一方面，金山办公在办公领域已积累了政企与民企的客户基本盘；另一方面，在AI办公竞争逐渐转向企业上下文的过程中，WPS 365也有自己的优势：几乎每家企业都离不开文字处理、电子表格和演示文稿。 但从整个赛道看，热度之下，AI办公落地仍是难题。 企业AI和上一代SaaS、信息化、数字化建设有着明显不同：企业不再只是采购一套标准化软件，而是希望AI进入具体业务场景，帮助员工提效，甚至把原本依赖个人经验的工作沉淀下来。 在12月9日WPS Comate先锋先行年终峰会上，金山办公CEO章庆元也谈到AI落地时指出，企业真正关心的不是AI会写多少PPT、文档， 而是能否帮助公司降本增收、提升运营效率。 金山办公副总裁黄志军则从一线客户的实践中观察到，企业正从局部场景开始尝试AI，采购方式、付费逻辑和服务模式也在发生变化。…</p><a href="https://www.leiphone.com/category/industrynews/J5rGIiYgmY53kRig.html" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">雷锋网</div><h3>颜水成新作：当模型匹配最完美的 Harness，9B 小模型或能超过 DeepSeek、GLM</h3><p>RSI 的关键，在于找到模型与 Harness 最优配对 作者丨 高允毅 编辑丨岑 峰 大家都在追求更强的模型，更强的 Harness，但当两者各自迭代升级却不匹配，这正是 Agent 进化史上的最大“内耗”。 比如，模型习惯调用工具时，输出 XML 格式，但进化后的 Harness 却只接受 JSON 格式，那会导致任务失败；或者 Harness 新增了“上下文管理工具”，大模型还没学会，效率反而低下。 颜水成团队的最新研究，想要解决的就是“如何让模型与 Harness 在每轮迭代中匹配”的问题。 10 月 18 日，颜水成团队联合新加坡科技研究局（A*STAR）、商汤科技发表了 递归自我改进框架 CoEvo-RSI ，让模型与 Harness 完美匹配后，即使一个 9B 的小模型，也可以在特别任务中超越 DeepSeek-V4-Pro 和 GLM-5.3 这样的超大模型。 自 2025 年 1 月，颜水成回归学术界、担任新加坡国立大学计算机学院教授以来，他一直深耕e-AGI，探索如何“以小博大”，走一条高效的 AGI 之路。这篇论文，正是其在“可演化智能体（Evolving Agent）”方向最新成果。 01…</p><a href="https://www.leiphone.com/category/yanxishe/G5qKd028bpLX9CMI.html" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">雷锋网</div><h3>27B掀翻2.74万亿参数！百望自研垂直模型在CTA五模型同题评测中综合第一</h3><p>当通用大模型的参数竞赛还在以&quot;万亿&quot;为单位刷新纪录时，一个只有27B参数的税务垂类模型，在CTA五科同题评测中拿到了综合第一。 具体来看，百望股份TAX Mind以647.25分、92.46%的得分率，领先Qwen4-Max、MiniMax-M4、DeepSeek-v4.1与GLM-5.4四款通用大模型，再次把&quot;参数规模≠专业能力&quot;这一命题摆到了台面上。 一场&quot;以小博大&quot;的同题评测 本次评测采用CTA五科（税法一、税法二、涉税服务相关法律、财务与会计、涉税服务实务）模拟试卷同题测试，五科总分700分。 结果显示，百望TAX Mind以647.25分位列第一，领先第二名Qwen4-Max（638.25分）9分；MiniMax-M4、DeepSeek-v4.1、GLM-5.4分别以635.66分、632.5分、631.98分排在第三至第五位。五款模型总得分率均超过90%，但排名的分野并不来自&quot;会不会&quot;，而来自&quot;精不精&quot;。 参数规模的对比极具戏剧性：百望TAX…</p><a href="https://www.leiphone.com/category/ai/E9VM3wWfxqXhLVW9.html" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">雷锋网</div><h3>智源、北大联合发布 StreamDLM：首个基于扩散语言的实时流式视频理解模型</h3><p>StreamDLM（4B/8B）是业内首个基于扩散语言的流式视频理解模型。模型在统一骨干网络内解耦「观测历史」与「回答历史」，通过预回答门控、块级上下文管理、共享上下文打包三项协同机制，打通主动响应、实时打断与长程记忆，在五大公开流式视频基准取得多项第一。在未做任何量化的原生 BF16 单卡实测中，StreamDLM-4B 首字延迟压进 97.5 ms、吞吐达 194.4 tokens/s、峰值显存 19.0 GB；8B 首字延迟 100.9 ms、吞吐 139.1 tokens/s、峰值显存 28.3 GB。通过FlagOS技术栈的优化，进一步在华为昇腾910B、910C、沐曦C550、平头哥及英伟达A100的单卡上实现视频输入到首字节输出时延压缩到百毫秒以内，并完成了该模型在9款芯片上的适配。 机械臂刚把一件物体放进袋里，旁边的人随口问一句“桌上还剩什么”；戴上 AI 眼镜在陌生商场穿行，边走边随时打断追问路线与刚才路过的地标；让助手安静盯着画面变化，只在关键节点出现时开口提醒。这些在人眼看来再自然不过的实时视觉交互，却是物理AI的关键核心能力之一，也是当前多模态模型走向物理世界最难跨过的一道门槛。…</p><a href="https://www.leiphone.com/category/industrynews/KQJfVNKO4tbigD84.html" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">雷锋网</div><h3>扩散智能创始人孔令鹏：扩散模型的价值不止于提速，更在于贯通语言、视觉与动作</h3><p>12月11日，在 XAIR 2026 大会上，香港大学教授、扩散智能创始人孔令鹏提出，扩散模型有望成为具身智能的统一多模态底座。机器人要完成复杂任务，需要把眼前的场景、任务目标和后续动作一起考虑。扩散模型能够从整体入手，并行生成、逐步调整动作。 孔令鹏以团队研究为例，在扩散语言模型Dream 7B 的基础上，训练出具备视觉能力的 Dream-VL，再用约 97 万条机器人操作轨迹继续训练，即可得到动作模型Dream-VLA。测试显示，Dream-VL 在未经机器人数据预训练、仅用仿真任务数据微调的情况下，LIBERO-Long 长程任务成功率比同规模自回归模型高出 25 个百分点。 据介绍，扩散智能成立于深圳，核心团队自 2022 年起研究扩散语言模型。今年 10 月，公司发布并开源 Clover-35B，并计划继续推出多模态模型。目前，扩散智能自主研发并开源的扩散语言模型累计下载量已接近300万。 雷峰网</p><a href="https://www.leiphone.com/category/industrynews/IZqRCmpRHQPOnOmK.html" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">雷锋网</div><h3>工具派失灵，三元课堂兴起：AI 教育走到新的分水岭</h3><p>2026 年秋天，AI 教育硬件的高速增长踩下了一脚急刹，根据洛图科技统计，第三季度学习平板全渠道销量同比下滑 30.8%。连“暑假 + 开学季”的传统旺季，也没能托住这条下滑的曲线。 孩子们的提问场景，正快速流向豆包爱学、小猿 AI 这类可以对话追问的免费应用。无论是几千块的专用硬件，还是手机里的免费 App，本质都只是更聪明的“答案机”。这些“工具派”产品擅长输出标准答案与解题思路，却很难判断学生是否真正听懂，更触碰不到学习动力这类深层问题。 前大厂 AI 商业化负责人李牧青认为，要打破这一僵局，就要将 AI 从“学生手里的外挂”，变成“长在真实教育里的 AI”。这就是他所说的三元课堂派。它跳出学生 + AI、老师 + AI 的二元模式，让 AI 成为嵌入课堂的协作角色。 随堂练习时，它不只判对错，还能捕捉学生演算的停顿时长、涂改的答题轨迹，把看不见的思考过程沉淀成实时“认知画像”同步给老师。它不替代人，而是把老师从重复性的工作中解放出来，让他们能把更多的精力放回学生的思维引导和个性化沟通上。而支撑这套模式落地的，是一家名叫启鸣达人的教育 AI 科技公司。 百模大战三年，AI 教育仍未走出工具时代 1993…</p><a href="https://www.leiphone.com/category/yanxishe/KXZ8lk5nY3m7rOhL.html" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">IT之家</div><h3>华为张熙伟：明年国内大模型加速迈向 10T 级规模，昇腾会进一步提升软件生态易用性、支撑下一代模型预训练</h3><p>IT之家 12 月 12 日现场消息，以“AI 新时代共建新生态”为主题的 2026 昇腾开源软件大会，今日在北京中关村国际创新中心举办。 大会现场，华为副总裁、计算产品线总裁张熙伟发表致辞。他表示，AI 产业的发展充满想象和机遇，向上的高度源于向下的积累，昇腾将进一步与产业界深入实践交流，为开发者带来成就、为伙伴带来增长、为客户带来价值。 IT之家在现场获悉，过去一年，越来越多客户和伙伴基于昇腾原生合作，推出有竞争力的模型和能力并开源反哺产业，如 DeepSeek、MiniMax、Kimi、GLM、讯飞星火、电信星辰等。 明年，国内大模型参数规模从 T 级加速迈向 10T 级规模 ，昇腾超节点也已逐步成为国内大模型训练与推理部署的共同选择。 昇腾会进一步提升软件生态易用性 ，围绕融合算子、并行加速、系统稳定性等方面持续构筑能力， 支撑下一代模型的预训练 ，构建完整的昇腾原生生态。 IT之家附致辞全文： 很高兴跟大家再次相聚在中关村这片创新汇聚地，分享昇腾的最新进展，共同探讨 AI 演进的方向。去年年初，产业界对于昇腾的开放性和易用性仍有顾虑，为此，去年 8 月 5…</p><a href="https://www.ithome.com/1/041/040.htm" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">IT之家</div><h3>工程师让 AI 接管账号 48 小时：交友匹配 49 次，仅两名女性识破</h3><p>IT之家 12 月 12 日消息，据《商业内幕》今日报道，爱尔兰都柏林一名科技公司软件工程师 Maahir Sharma 让 AI 智能体接管自己的 Hinge 交友软件账号连续 48 小时，期间由 AI 自动浏览用户资料、选择匹配对象并发送消息，最终成功获得 49 次匹配，向 20 多名女性发出约会邀请，其中 6 人同意赴约。 不过，这场实验也暴露出 AI 代聊的问题：有两名女性直接指出其聊天方式像 ChatGPT，还有一次 AI 搞混了两名匹配对象的聊天记录。 Sharma 表示，自己过去每天需要花费两到三个小时浏览交友软件资料、判断是否右滑，而他认为这类重复性工作适合交给 AI 处理。在他看来，AI 已经越来越擅长理解用户的性格和择偶偏好。 他使用 Claude Opus 5.5 和 Cursor 开发了配套软件，将笔记本电脑连接到一部备用 Android 手机，让 AI 智能体能够直接查看和操作手机中的 Hinge 应用（实际负责执行任务的模型为 GLM-5.3-Flash）。 在正式运行前，Sharma 向 AI…</p><a href="https://www.ithome.com/1/041/023.htm" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">Solidot</div><h3>Dario Amodei 想要杀死开放权重模型</h3><p>美国两党议员提出了新法案 TRACE Act，明确要求 Hugging Face 和 GitHub 等平台必须对其托管的特定模型及工具的用户进行注册登记。该法案显然针对开放权重模型。提出法案的两名议员——新泽西民主党众议员 Josh Gottheimer 以及密歇根州共和党众议员 John Moolenaar——都接受过 Anthropic 公司的巨额资助。名叫 Public First Action 的组织也是 Gottheimer 的支持者，而 Anthropic 向该组织捐赠了至少 4000 万美元。</p><a href="https://www.solidot.org/story?sid=86148" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">Solidot</div><h3>Anthropic CEO Dario Amodei 亲自批准从影子图书馆 BT 下载盗版电子书</h3><p>Dario Amodei 在任职 OpenAI 以及联合创办 Anthropic 期间亲自批准了从影子图书馆如 LibGen 下载盗版电子书。根据最新解密法庭文件和诉状：Dario Amodei 在 OpenAI 任职期间直接访问了 LibGen，通过 BT 下载方式获取和使用了盗版内容，然后向储存了 LibGen 内容的 OpenAI GitHub 库递交了标记为 register libgen 的变更。在创办 Anthropic 期间他直接参与了公司的 AI 数据获取工作，亲自批准和直接参与了从 LibGen 等影子图书馆下载盗版内容。图书出版商认为，Amodei 的行为直接导致了非法的 BT 下载，如果没有他的指示与授权，这些侵权行为本不会发生。出版商寻求针对每部作品处以最高 15 万美元的赔偿；诉状共列出了 714 部 BT 下载的作品，意味着仅此一项索赔总金额最高达到 1.07 亿美元以上。</p><a href="https://www.solidot.org/story?sid=86134" target="_blank" rel="noreferrer">查看原文</a></article></div></section><section class="section-card" id="其他-ai-科技动态"><div class="section-head"><h2>其他 AI 科技动态</h2><span>8 条</span></div><p class="section-note">零散动态中仍有值得继续跟踪的信号</p><div class="stories-grid"><article class="story-card"><div class="story-card__source">量子位</div><h3>刚刚，国产AI视频模型实现24小时直播！1分钟比离线生成1秒还便宜</h3><a href="https://www.qbitai.com/2026/12/516571.html" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">量子位</div><h3>MiniMax还有高手！内部模型MIM，今起向科研机构分级开放</h3><a href="https://www.qbitai.com/2026/12/516558.html" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">量子位</div><h3>网易有道CEO周枫：2026 年终观察——生产力 AI 的起点</h3><a href="https://www.qbitai.com/2026/12/516554.html" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">量子位</div><h3>无问芯穹中标广东联通产互AI+PC项目，以端云协同全栈技术加速端侧智能落地</h3><a href="https://www.qbitai.com/2026/12/516549.html" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">量子位</div><h3>智己压轴旗舰33.98万开卖，后轮转向也能交给AI了</h3><a href="https://www.qbitai.com/2026/12/516470.html" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">量子位</div><h3>OmAI联汇赵天成：从云端深度思考到端侧毫秒级响应，物理AI需要重构大脑架构｜MEET2027</h3><a href="https://www.qbitai.com/2026/12/516452.html" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">IT之家</div><h3>消息称荣耀 2027 年 15000mAh± 电池已启动量产可行性评估</h3><p>IT之家 12 月 12 日消息，据博主 @数码闲聊站 今日爆料，荣耀 Power3 搭载 14000mAh 电池并非终点，2027 年 15000mAh± 已启动量产可行性评估。 据其透露，春节前预计有四家推出 6 台万级大电池，其中性能最强是天玑 9500S 增强版，电池最大是 14000mAh±。 IT之家注意到，此前爆料显示荣耀 Power3 手机疑似备案，新机代号 Krupp，搭载天玑 8500 系增强芯、拥有 14000mAh± 超大电池，暂定 1 月登场。 博主 @数码闲聊站 还透露， 荣耀正试产 13300mAh 新电池 。他认为，这块电池有可能在接下来的 7 英寸大屏中端机采用。同时，2027 年还有更大的电池方案。目前，荣耀已推出多款万级容量电池手机，包括 WIN / WIN RT / WIN Turbo（以及二代新机）、Power2、X80 Pro Max 等。</p><a href="https://www.ithome.com/1/041/047.htm" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">IT之家</div><h3>神牛推出糖果闪光灯 Rainbow Candy：重约 37g、单触点设计，168 元</h3><p>IT之家 12 月 12 日消息，神牛现已推出糖果闪光灯 Rainbow Candy， 售价 168 元 。 这款产品采用通透糖果配色外壳，有活力粉、元气黄两种颜色可选；机身尺寸为 40.7 × 40.7 × 33mm，净重约 37g；采用单触点设计，适配大多数相机；提供五档功率调节（1/1、1/2、1/4、1/8、1/16）。 这款产品内置锂电池，支持 Type-C 充电，全功率闪光次数可达 500 次；回电时间约 2 秒，充电时间约 1 小时 10 分钟。 IT之家附这款新品主要参数： 京东 神牛糖果闪光灯 Rainbow Candy 168 元 直达链接</p><a href="https://www.ithome.com/1/040/988.htm" target="_blank" rel="noreferrer">查看原文</a></article></div></section><section class="section-card" id="产业-投融资-活动"><div class="section-head"><h2>产业 / 投融资 / 活动</h2><span>7 条</span></div><p class="section-note">资本、合作与大会正在放大行业方向感</p><div class="stories-grid"><article class="story-card"><div class="story-card__source">雷锋网</div><h3>AI办公进企业，WPS Comate的To B生意怎么做？</h3><p>过去半年，AI办公赛道持续升温。雷峰网与多位业内人士交流市场竞争态势时，有一个玩家常被视为有力竞争者——金山办公。 今年7月，金山办公正式推出面向组织级场景的AI办公智能体WPS Comate。金山办公何以被视为有力竞争者？ 一方面，金山办公在办公领域已积累了政企与民企的客户基本盘；另一方面，在AI办公竞争逐渐转向企业上下文的过程中，WPS 365也有自己的优势：几乎每家企业都离不开文字处理、电子表格和演示文稿。 但从整个赛道看，热度之下，AI办公落地仍是难题。 企业AI和上一代SaaS、信息化、数字化建设有着明显不同：企业不再只是采购一套标准化软件，而是希望AI进入具体业务场景，帮助员工提效，甚至把原本依赖个人经验的工作沉淀下来。 在12月9日WPS Comate先锋先行年终峰会上，金山办公CEO章庆元也谈到AI落地时指出，企业真正关心的不是AI会写多少PPT、文档， 而是能否帮助公司降本增收、提升运营效率。 金山办公副总裁黄志军则从一线客户的实践中观察到，企业正从局部场景开始尝试AI，采购方式、付费逻辑和服务模式也在发生变化。…</p><a href="https://www.leiphone.com/category/industrynews/J5rGIiYgmY53kRig.html" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">雷锋网</div><h3>小米AI眼镜Pro接入蚂蚁灵影，支持虹膜支付，城市伴游覆盖全国5A景区</h3><p>12月10日，小米AI眼镜Pro全新发布，搭载与蚂蚁集团共建的虹膜支付及城市伴游服务。 小米与蚂蚁集团围绕虹膜核身场景展开深度合作。用户在主动开通并授权后，可使用支持虹膜核验的“看一下支付”功能。在商家发起支付后，用户通过眼镜查看商家收款码、浏览商户与付款信息，并进行按键确认，系统完成虹膜核验后即可完成付款。 技术层面，蚂蚁集团提供泛终端虹膜AI核身解决方案，依托虹膜的唯一性、稳定性和防伪性，构建面向 AI 眼镜支付场景的安全核身能力。 AI伴游也是时下文旅场景的流行功能。小米AI眼镜Pro联合蚂蚁灵影和支付宝共同打造了“城市伴游”功能，共同探索AI出行伴游新体验：用户佩戴以后，开启城市伴游服务，即可获得AI实时讲解、互动问答等沉浸式城市探索体验。 城市伴游服务支持全国5A景区及重点博物馆的智能讲解。用户在游览途中看到感兴趣的建筑或展品，通过语音交互就能开启伴游，随时获得讲解。…</p><a href="https://www.leiphone.com/category/industrynews/RvaJVqi8h7oycfG0.html" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">雷锋网</div><h3>扩散智能创始人孔令鹏：扩散模型的价值不止于提速，更在于贯通语言、视觉与动作</h3><p>12月11日，在 XAIR 2026 大会上，香港大学教授、扩散智能创始人孔令鹏提出，扩散模型有望成为具身智能的统一多模态底座。机器人要完成复杂任务，需要把眼前的场景、任务目标和后续动作一起考虑。扩散模型能够从整体入手，并行生成、逐步调整动作。 孔令鹏以团队研究为例，在扩散语言模型Dream 7B 的基础上，训练出具备视觉能力的 Dream-VL，再用约 97 万条机器人操作轨迹继续训练，即可得到动作模型Dream-VLA。测试显示，Dream-VL 在未经机器人数据预训练、仅用仿真任务数据微调的情况下，LIBERO-Long 长程任务成功率比同规模自回归模型高出 25 个百分点。 据介绍，扩散智能成立于深圳，核心团队自 2022 年起研究扩散语言模型。今年 10 月，公司发布并开源 Clover-35B，并计划继续推出多模态模型。目前，扩散智能自主研发并开源的扩散语言模型累计下载量已接近300万。 雷峰网</p><a href="https://www.leiphone.com/category/industrynews/IZqRCmpRHQPOnOmK.html" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">雷锋网</div><h3>独家丨AI 服装平台 CREABRA 启动新一轮融资，目标估值 1 亿</h3><p>公司 2026 年成立即获奇绩首轮投资，意欲将一件衣服的开发周期缩短至 3 天。 作者丨黄艳冰 编辑丨董子博 GAIR 第九届 GAIR 大会即将召开，AIR 十年之约，集结 AI 与机器人顶尖学者、产业领军者，共探世界模型、具身智能、空间智能前沿方向。添加微信 zhangxian2021 一键链接会场嘉宾。点击文末 “阅读原文”，即可报名参会。 雷峰网·鲸犀独家获悉， AI 服装设计平台 CREABRA 已获奇绩创坛独家首轮投资。 目前公司已启动新一轮融资， 拟募资 1500 万元人民币或等值美金，投后估值 1 亿元 。 CREABRA 成立于 2026 年，目前主要通过利用 AI 辅助服装设计与产品开发，并结合功能面料和制造资源开发服装。 目前，CREABRA 已布局包括面向欧洲通勤骑行人群的导湿凉感服装、针对英国夏季居住场景的凉感服装，以及轻量保暖的滑雪服饰等多个功能服装方向。 创始人 Serena 毕业于伦敦政治经济学院，在服装行业拥有 7 年经验。曾操盘硅谷独角兽旗下全球 DTC 品牌，后在达利国际主导 AI 数字化转型。 接触过 CREABRA…</p><a href="https://www.leiphone.com/category/weiwu/Qayp1QGGG5GqGjQs.html" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">IT之家</div><h3>华为张熙伟：明年国内大模型加速迈向 10T 级规模，昇腾会进一步提升软件生态易用性、支撑下一代模型预训练</h3><p>IT之家 12 月 12 日现场消息，以“AI 新时代共建新生态”为主题的 2026 昇腾开源软件大会，今日在北京中关村国际创新中心举办。 大会现场，华为副总裁、计算产品线总裁张熙伟发表致辞。他表示，AI 产业的发展充满想象和机遇，向上的高度源于向下的积累，昇腾将进一步与产业界深入实践交流，为开发者带来成就、为伙伴带来增长、为客户带来价值。 IT之家在现场获悉，过去一年，越来越多客户和伙伴基于昇腾原生合作，推出有竞争力的模型和能力并开源反哺产业，如 DeepSeek、MiniMax、Kimi、GLM、讯飞星火、电信星辰等。 明年，国内大模型参数规模从 T 级加速迈向 10T 级规模 ，昇腾超节点也已逐步成为国内大模型训练与推理部署的共同选择。 昇腾会进一步提升软件生态易用性 ，围绕融合算子、并行加速、系统稳定性等方面持续构筑能力， 支撑下一代模型的预训练 ，构建完整的昇腾原生生态。 IT之家附致辞全文： 很高兴跟大家再次相聚在中关村这片创新汇聚地，分享昇腾的最新进展，共同探讨 AI 演进的方向。去年年初，产业界对于昇腾的开放性和易用性仍有顾虑，为此，去年 8 月 5…</p><a href="https://www.ithome.com/1/041/040.htm" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">IT之家</div><h3>海康威视：终止分拆控股子公司海康机器人上市</h3><p>IT之家 12 月 12 日消息，海康威视 12 月 11 日晚间公告称，公司董事会审议通过议案， 同意终止分拆所属控股子公司杭州海康机器人股份有限公司至深交所创业板上市并撤回相关上市申请文件 。 公司承诺自公告披露之日起一个月内，不再筹划重大资产重组事项 (含分拆上市)。 IT之家注意到， 海康威视筹划海康机器人分拆上市已久 。公告显示，2021 年 12 月， 海康威视董事会同意授权公司经营层启动分拆海康机器人至境内上市的前期筹备工作 。2022 年， 海康威视董事会、股东大会审议通过相关分拆上市议案 。2023 年 3 月， 海康机器人向深交所创业板递交申请材料并获受理 。 公开资料显示，海康机器人是面向全球的机器视觉和移动机器人产品及解决方案提供商，业务聚焦工业物联网、智慧物流和智能制造，前身为海康威视机器视觉业务部，2016 年独立成立。 2026 年 7 月 6 日，海康机器人宣布 其移动机器人全品类累计下线突破 20 万台 。 相关阅读： 《 海康威视：海康机器人已完成股份制改制及上市辅导备案 》</p><a href="https://www.ithome.com/1/041/035.htm" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">IT之家</div><h3>消息称华为鸿蒙电脑侧载能力已开放</h3><p>IT之家 12 月 12 日消息，据博主 @Adak封狼居胥 分享， 鸿蒙电脑侧载能力已开放 。 鸿蒙电脑已升级至 HarmonyOS 7.0.0.130 SP9 及以上版本，同时确保应用市场 App 版本已升级至最新版本后，在系统设置 &gt; 隐私和安全 &gt; 高级 &gt; 打开“允许来自非应用市场的应用”开关 ， 便可使用应用包本地安装能力 。 博主称，目前仅支持安装在开发者联盟完成认证并使用 DeveloperID 证书进行开发的“鸿蒙电脑应用”（.app 格式），Developer ID 证书目前为受限开放， 如需体验可向 HarmonyOS 开发者中心公邮申请 。 据IT之家此前报道，11 月 5 日，在 2026 鸿蒙办公产业峰会上，华为终端 BG 平板与 PC 产品线总裁朱懂东官宣， 华为鸿蒙电脑将在今年内支持侧载，开放本地安装应用 。 朱懂东表示，开放侧载并不是简单地去做一个安装入口， 而是在安全可控的前提下，让用户拥有更加灵活的应用安装选择 ，让开发者们也可以实现多场景的高效分发，持续地激活鸿蒙办公生态。 相关阅读： 《 华为鸿蒙电脑官宣年内支持侧载，开放本地安装应用 》</p><a href="https://www.ithome.com/1/041/010.htm" target="_blank" rel="noreferrer">查看原文</a></article></div></section><section class="section-card" id="数据-安全-合规-社会议题"><div class="section-head"><h2>数据 / 安全 / 合规 / 社会议题</h2><span>6 条</span></div><p class="section-note">效率之外，治理与边界问题变得更紧迫</p><div class="stories-grid"><article class="story-card"><div class="story-card__source">雷锋网</div><h3>小米AI眼镜Pro接入蚂蚁灵影，支持虹膜支付，城市伴游覆盖全国5A景区</h3><p>12月10日，小米AI眼镜Pro全新发布，搭载与蚂蚁集团共建的虹膜支付及城市伴游服务。 小米与蚂蚁集团围绕虹膜核身场景展开深度合作。用户在主动开通并授权后，可使用支持虹膜核验的“看一下支付”功能。在商家发起支付后，用户通过眼镜查看商家收款码、浏览商户与付款信息，并进行按键确认，系统完成虹膜核验后即可完成付款。 技术层面，蚂蚁集团提供泛终端虹膜AI核身解决方案，依托虹膜的唯一性、稳定性和防伪性，构建面向 AI 眼镜支付场景的安全核身能力。 AI伴游也是时下文旅场景的流行功能。小米AI眼镜Pro联合蚂蚁灵影和支付宝共同打造了“城市伴游”功能，共同探索AI出行伴游新体验：用户佩戴以后，开启城市伴游服务，即可获得AI实时讲解、互动问答等沉浸式城市探索体验。 城市伴游服务支持全国5A景区及重点博物馆的智能讲解。用户在游览途中看到感兴趣的建筑或展品，通过语音交互就能开启伴游，随时获得讲解。…</p><a href="https://www.leiphone.com/category/industrynews/RvaJVqi8h7oycfG0.html" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">IT之家</div><h3>微软停止向 Win10 用户推送 Microsoft 365 新功能，并计划回滚至 2608 版</h3><p>IT之家 12 月 12 日消息，微软计划将部分运行 Windows 10、Windows Server 2019 和 Windows Server 2022 的设备上的 Microsoft 365 Apps 回滚至 2608 版。 该版本是微软针对上述操作系统提供功能更新的最后一个版本，此后将不再获得新功能，但仍会继续接收安全更新。 根据微软发布的 Microsoft 365 管理中心通知，部分设备上的 Microsoft 365 Apps 已经更新至高于 2608 的版本，可能因此出现性能和可靠性问题。为解决这一问题，微软将从 2026 年 12 月开始，将符合条件的设备回滚至包含最新安全更新的 2608 版。 此次调整涉及 Microsoft 365 Apps 版本高于 2608，且通过云更新、Microsoft Intune、Windows Autopatch、组策略、第三方工具或脚本，以及 Office CDN 等方式管理更新的设备。微软预计于 2026 年 12 月上旬启动回滚，并在 2027 年 1 月下旬前完成。 微软表示，此次回滚将作为常规计划更新执行，并遵循设备现有的更新策略。已经运行 2608…</p><a href="https://www.ithome.com/1/041/048.htm" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">IT之家</div><h3>Docker 首席产品官、纳德拉前顾问维洛索指责微软借 AI 安全计划打压开放权重模型</h3><p>IT之家 12 月 12 日消息，据 Windows Latest 报道，曾在微软工作 15 年、并担任过 CEO 萨提亚 · 纳德拉（Satya Nadella）顾问的马特 · 维洛索（Mat Velloso）近日公开指责微软， 称其正借“AI 安全计划”之名打压开放权重模型 。维洛索直言，微软之所以欢迎这类模型，前提仅仅是它们“永远强不到能与闭源模型竞争”。 IT之家注意到，这场风波的导火索，源于微软近期力推的 AI 安全议程及美国国会正在审议的一项相关法案。该法案要求像 Hugging Face 和微软旗下的 GitHub 等平台，必须对下载特定“开放权重”模型的人员进行登记注册； 而微软自身的新计划则进一步要求云服务提供商核实强大 AI 模型的具体使用者 。 12 月 8 日，微软总裁布拉德 · 史密斯（Brad Smith）发表了题为《AI 安全刻不容缓（AI safety can’t wait）》的文章，呼吁美国国会在 2027 年上半年通过 AI 安全立法。引爆开源开发者愤怒的主要是以下表态： 至少在目前阶段，规模较小的开放模型将不受此要求限制。…</p><a href="https://www.ithome.com/1/041/022.htm" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">IT之家</div><h3>消息称华为鸿蒙电脑侧载能力已开放</h3><p>IT之家 12 月 12 日消息，据博主 @Adak封狼居胥 分享， 鸿蒙电脑侧载能力已开放 。 鸿蒙电脑已升级至 HarmonyOS 7.0.0.130 SP9 及以上版本，同时确保应用市场 App 版本已升级至最新版本后，在系统设置 &gt; 隐私和安全 &gt; 高级 &gt; 打开“允许来自非应用市场的应用”开关 ， 便可使用应用包本地安装能力 。 博主称，目前仅支持安装在开发者联盟完成认证并使用 DeveloperID 证书进行开发的“鸿蒙电脑应用”（.app 格式），Developer ID 证书目前为受限开放， 如需体验可向 HarmonyOS 开发者中心公邮申请 。 据IT之家此前报道，11 月 5 日，在 2026 鸿蒙办公产业峰会上，华为终端 BG 平板与 PC 产品线总裁朱懂东官宣， 华为鸿蒙电脑将在今年内支持侧载，开放本地安装应用 。 朱懂东表示，开放侧载并不是简单地去做一个安装入口， 而是在安全可控的前提下，让用户拥有更加灵活的应用安装选择 ，让开发者们也可以实现多场景的高效分发，持续地激活鸿蒙办公生态。 相关阅读： 《 华为鸿蒙电脑官宣年内支持侧载，开放本地安装应用 》</p><a href="https://www.ithome.com/1/041/010.htm" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">IT之家</div><h3>微软 Win11 获本月第二次带外更新：修复蓝牙免提通话故障，版本号升至 26x00.10253 等</h3><p>IT之家 12 月 12 日消息，微软今日向 Windows 11 24H2、25H2 和 26H2 受支持版本用户推送了最新的非安全带外（OOB）更新 KB5143899，这是微软本月发布的第二个带外更新。 安装该更新后，24H2、25H2 和 26H2 三个版本的系统版本号分别提升至 26100.10253、26200.10253 和 26300.10253。 微软支持页面显示，此次更新修复了蓝牙呼叫相关的已知问题。安装 2026 年 12 月 Windows 安全更新 KB5135566 后，部分设备可能无法通过使用蓝牙 Hands-Free 配置文件 Hands-Free 角色（HFP-HF）的应用程序拨打或接听电话。 受影响设备可能仍能配对并连接到移动电话，但免提通话功能可能不可用。微软已将上述问题标记为已修复。 除此之外，微软目前还有另一个 Bug 未提供修复： 通过 Autodesk Desktop Connector 同步的 Files 安装此更新后，某些使用 Autodesk Desktop Connector 的设备在从云同步更新的文件时可能会遇到问题。…</p><a href="https://www.ithome.com/1/040/995.htm" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">Solidot</div><h3>Google 称 13 台量子计算机能在 21 秒内破解一个比特币私钥</h3><p>Google Quantum AI 和瑞典皇家理工学院的研究人员发表论文估计，13 台联网量子计算机可在 21 秒内破解比特币私钥；将在交易确认前恢复私钥的理论概率从 61.4% 提高至 96.6%。当然目前量子计算机还不存在，而比特币开发者也在探索转向后量子加密技术。研究人员估计，使用单台预准备好的量子计算机恢复私钥需要 292 秒，通过将工作负载分配给多台量子机器破解时间可缩短至 21 秒。比特币平均每 10 分钟产生一个区块，研究人员的数学模型显示，在交易确认前恢复私钥的概率将从 61.4% 跃升至 96.6%。比特币安全联盟（Bitcoin Security Consortium）周三在 X 上发表声明称，这纯粹是理论估算，对比特币目前毫无影响。</p><a href="https://www.solidot.org/story?sid=86133" target="_blank" rel="noreferrer">查看原文</a></article></div></section><section class="section-card" id="具身-机器人-智驾"><div class="section-head"><h2>具身 / 机器人 / 智驾</h2><span>4 条</span></div><p class="section-note">物理世界里的 AI 仍在拼落地速度</p><div class="stories-grid"><article class="story-card"><div class="story-card__source">雷锋网</div><h3>打造具身智能的“图灵测试”，蚂蚁ATEC2026让机器人上山“越野”</h3><p>香港麦理浩径起点附近，一条约1公里的山地环线成为机器人的考场。越野行进、垃圾拾取与分类投放、复杂地形越障，三项任务连续完成，限时60分钟。 12月12日，2026年度ATEC科技精英赛（以下简称“ATEC2026”）线下决赛在中国香港开幕。本届大赛以“AI and Robotics Real-World Extreme Challenge”为主题，经过线上赛和线下预选赛选拔，共有来自全球的20支赛队、131位选手入围，分别来自清华大学、北京大学、中国科学技术大学、香港大学、加州大学伯克利分校、伽利略等高校及具身企业。 开幕式上，香港中文大学副校长金国庆，香港特别行政区政府创新科技及工业局局长孙东教授，蚂蚁集团董事长井贤栋出席并发表致辞，ATEC2026大赛主席、香港中文大学机械与自动化工程学卓敏教授刘云辉宣布决赛开幕。 （图：ATEC2026开幕仪式） 蚂蚁集团CEO韩歆毅，香港中文大学机械与自动化工程学系系主任、卓敏教授、新加坡工程院院士、IEEE…</p><a href="https://www.leiphone.com/category/industrynews/kM16be2KGkCaqXrP.html" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">雷锋网</div><h3>扩散智能创始人孔令鹏：扩散模型的价值不止于提速，更在于贯通语言、视觉与动作</h3><p>12月11日，在 XAIR 2026 大会上，香港大学教授、扩散智能创始人孔令鹏提出，扩散模型有望成为具身智能的统一多模态底座。机器人要完成复杂任务，需要把眼前的场景、任务目标和后续动作一起考虑。扩散模型能够从整体入手，并行生成、逐步调整动作。 孔令鹏以团队研究为例，在扩散语言模型Dream 7B 的基础上，训练出具备视觉能力的 Dream-VL，再用约 97 万条机器人操作轨迹继续训练，即可得到动作模型Dream-VLA。测试显示，Dream-VL 在未经机器人数据预训练、仅用仿真任务数据微调的情况下，LIBERO-Long 长程任务成功率比同规模自回归模型高出 25 个百分点。 据介绍，扩散智能成立于深圳，核心团队自 2022 年起研究扩散语言模型。今年 10 月，公司发布并开源 Clover-35B，并计划继续推出多模态模型。目前，扩散智能自主研发并开源的扩散语言模型累计下载量已接近300万。 雷峰网</p><a href="https://www.leiphone.com/category/industrynews/IZqRCmpRHQPOnOmK.html" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">雷锋网</div><h3>独家丨AI 服装平台 CREABRA 启动新一轮融资，目标估值 1 亿</h3><p>公司 2026 年成立即获奇绩首轮投资，意欲将一件衣服的开发周期缩短至 3 天。 作者丨黄艳冰 编辑丨董子博 GAIR 第九届 GAIR 大会即将召开，AIR 十年之约，集结 AI 与机器人顶尖学者、产业领军者，共探世界模型、具身智能、空间智能前沿方向。添加微信 zhangxian2021 一键链接会场嘉宾。点击文末 “阅读原文”，即可报名参会。 雷峰网·鲸犀独家获悉， AI 服装设计平台 CREABRA 已获奇绩创坛独家首轮投资。 目前公司已启动新一轮融资， 拟募资 1500 万元人民币或等值美金，投后估值 1 亿元 。 CREABRA 成立于 2026 年，目前主要通过利用 AI 辅助服装设计与产品开发，并结合功能面料和制造资源开发服装。 目前，CREABRA 已布局包括面向欧洲通勤骑行人群的导湿凉感服装、针对英国夏季居住场景的凉感服装，以及轻量保暖的滑雪服饰等多个功能服装方向。 创始人 Serena 毕业于伦敦政治经济学院，在服装行业拥有 7 年经验。曾操盘硅谷独角兽旗下全球 DTC 品牌，后在达利国际主导 AI 数字化转型。 接触过 CREABRA…</p><a href="https://www.leiphone.com/category/weiwu/Qayp1QGGG5GqGjQs.html" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">IT之家</div><h3>海康威视：终止分拆控股子公司海康机器人上市</h3><p>IT之家 12 月 12 日消息，海康威视 12 月 11 日晚间公告称，公司董事会审议通过议案， 同意终止分拆所属控股子公司杭州海康机器人股份有限公司至深交所创业板上市并撤回相关上市申请文件 。 公司承诺自公告披露之日起一个月内，不再筹划重大资产重组事项 (含分拆上市)。 IT之家注意到， 海康威视筹划海康机器人分拆上市已久 。公告显示，2021 年 12 月， 海康威视董事会同意授权公司经营层启动分拆海康机器人至境内上市的前期筹备工作 。2022 年， 海康威视董事会、股东大会审议通过相关分拆上市议案 。2023 年 3 月， 海康机器人向深交所创业板递交申请材料并获受理 。 公开资料显示，海康机器人是面向全球的机器视觉和移动机器人产品及解决方案提供商，业务聚焦工业物联网、智慧物流和智能制造，前身为海康威视机器视觉业务部，2016 年独立成立。 2026 年 7 月 6 日，海康机器人宣布 其移动机器人全品类累计下线突破 20 万台 。 相关阅读： 《 海康威视：海康机器人已完成股份制改制及上市辅导备案 》</p><a href="https://www.ithome.com/1/041/035.htm" target="_blank" rel="noreferrer">查看原文</a></article></div></section><section class="section-card" id="芯片-算力-推理"><div class="section-head"><h2>芯片 / 算力 / 推理</h2><span>4 条</span></div><p class="section-note">基础设施的效率叙事持续升温</p><div class="stories-grid"><article class="story-card"><div class="story-card__source">雷锋网</div><h3>智源、北大联合发布 StreamDLM：首个基于扩散语言的实时流式视频理解模型</h3><p>StreamDLM（4B/8B）是业内首个基于扩散语言的流式视频理解模型。模型在统一骨干网络内解耦「观测历史」与「回答历史」，通过预回答门控、块级上下文管理、共享上下文打包三项协同机制，打通主动响应、实时打断与长程记忆，在五大公开流式视频基准取得多项第一。在未做任何量化的原生 BF16 单卡实测中，StreamDLM-4B 首字延迟压进 97.5 ms、吞吐达 194.4 tokens/s、峰值显存 19.0 GB；8B 首字延迟 100.9 ms、吞吐 139.1 tokens/s、峰值显存 28.3 GB。通过FlagOS技术栈的优化，进一步在华为昇腾910B、910C、沐曦C550、平头哥及英伟达A100的单卡上实现视频输入到首字节输出时延压缩到百毫秒以内，并完成了该模型在9款芯片上的适配。 机械臂刚把一件物体放进袋里，旁边的人随口问一句“桌上还剩什么”；戴上 AI 眼镜在陌生商场穿行，边走边随时打断追问路线与刚才路过的地标；让助手安静盯着画面变化，只在关键节点出现时开口提醒。这些在人眼看来再自然不过的实时视觉交互，却是物理AI的关键核心能力之一，也是当前多模态模型走向物理世界最难跨过的一道门槛。…</p><a href="https://www.leiphone.com/category/industrynews/KQJfVNKO4tbigD84.html" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">IT之家</div><h3>华为张熙伟：明年国内大模型加速迈向 10T 级规模，昇腾会进一步提升软件生态易用性、支撑下一代模型预训练</h3><p>IT之家 12 月 12 日现场消息，以“AI 新时代共建新生态”为主题的 2026 昇腾开源软件大会，今日在北京中关村国际创新中心举办。 大会现场，华为副总裁、计算产品线总裁张熙伟发表致辞。他表示，AI 产业的发展充满想象和机遇，向上的高度源于向下的积累，昇腾将进一步与产业界深入实践交流，为开发者带来成就、为伙伴带来增长、为客户带来价值。 IT之家在现场获悉，过去一年，越来越多客户和伙伴基于昇腾原生合作，推出有竞争力的模型和能力并开源反哺产业，如 DeepSeek、MiniMax、Kimi、GLM、讯飞星火、电信星辰等。 明年，国内大模型参数规模从 T 级加速迈向 10T 级规模 ，昇腾超节点也已逐步成为国内大模型训练与推理部署的共同选择。 昇腾会进一步提升软件生态易用性 ，围绕融合算子、并行加速、系统稳定性等方面持续构筑能力， 支撑下一代模型的预训练 ，构建完整的昇腾原生生态。 IT之家附致辞全文： 很高兴跟大家再次相聚在中关村这片创新汇聚地，分享昇腾的最新进展，共同探讨 AI 演进的方向。去年年初，产业界对于昇腾的开放性和易用性仍有顾虑，为此，去年 8 月 5…</p><a href="https://www.ithome.com/1/041/040.htm" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">IT之家</div><h3>惠普发布 Z2 Mini G3a 迷你工作站：最高搭载 AMD 锐龙 AI Max+ PRO 495、192GB 内存</h3><p>IT之家 12 月 12 日消息，惠普本周新推出了一款 Z2 Mini G3a 迷你工作站，采用 AMD 锐龙 AI Max PRO 400 系列处理器平台，最高可选锐龙 AI Max+ PRO 495 处理器，并提供最高 192GB LPDDR5X 统一内存，面向专业 3D 设计、渲染以及本地 AI 模型运行等工作负载。 这款新机预计将于 2027 年 2 月在惠普官网开售，目前官方尚未公布具体售价。 据惠普官方介绍，Z2 Mini G3a 机身尺寸为 8.55 × 16.8 × 20cm，体积约 2.87L，重约 2.3kg 起；内置 300W 电源，最高能效为 92%，支持有源功率因数校正（PFC）。 其机身采用网状进气设计，并搭载 HP Smart Sense 智能管理技术，可根据使用负载调整散热和功耗表现，同时提供高性能、静音及机架等工作模式。 处理器方面，Z2 Mini G3a 最高可选 AMD 锐龙 AI Max+ PRO 495，拥有 16 核心 32 线程，最高加速频率为 5.2GHz，配备 16MB 二级缓存和 64MB 三级缓存；集成 Radeon 8065S 显卡，采用 RDNA 3.5…</p><a href="https://www.ithome.com/1/041/033.htm" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">IT之家</div><h3>Meta 与英伟达把 Muse Spark Open 模型预训练提速 4 倍，其中一半来自软件优化</h3><p>IT之家 12 月 12 日消息，据 PyTorch 官方博客昨日更新，Meta 的 PyTorch 团队与英伟达联合优化 TorchTitan 训练栈后，在 NVIDIA Vera Rubin NVL72 上，将基于 Muse Spark Open 预训练建模的工作负载相比最初的 NVIDIA GB300 NVL72 基线加速了 4 倍。 团队的测试规模是配备 64 个 GPU 的单个机架、32000 序列长度、每步约 210 万个 token、8160 亿参数的混合专家（MoE）模型，在优化后的运行中使用强制平衡专家路由，在初始基线中使用学习路由，通过短时间基准运行测量稳态吞吐量，最终得到了如下的测试数据。 Meta 与英伟达先在 GB300 硬件上的初始 MXFP8 基线做软件协同优化，就在原设备上获得了翻倍的吞吐量，11 月 19 日在 MXFP8 性能测试中测得每 GPU 每秒 5166 个 token，在 BF16 测试中测得每 GPU 每秒 3869 个 token；此后又在 Vera Rubin NVL72 上做进一步优化，最终让吞吐量再次翻倍，11 月 19 日在 MXFP8 性能测试中测得每 GPU…</p><a href="https://www.ithome.com/1/040/991.htm" target="_blank" rel="noreferrer">查看原文</a></article></div></section>
+
+      <section class="section-card" id="timeline">
+        <div class="section-head"><h2>分源原文索引</h2><span>保留完整时间线，便于回查</span></div>
+        <p class="section-note">这里按媒体来源展开，方便从编辑部视角或来源可靠性视角回看当天信息流。</p>
+        <section class="section-card section-card--source" id="source-量子位"><div class="section-head"><h2>量子位</h2></div><div class="source-list"><article class="source-item"><div class="source-meta">Fri, 11 Dec 2026 14:12:47 +0000</div><h3>谷歌新版AlphaFold模型发布，但和DeepMind还是各玩各玩的</h3><a href="https://www.qbitai.com/2026/12/516661.html" target="_blank" rel="noreferrer">原文链接</a></article><article class="source-item"><div class="source-meta">Fri, 11 Dec 2026 13:53:48 +0000</div><h3>刚刚，国产AI视频模型实现24小时直播！1分钟比离线生成1秒还便宜</h3><a href="https://www.qbitai.com/2026/12/516571.html" target="_blank" rel="noreferrer">原文链接</a></article><article class="source-item"><div class="source-meta">Fri, 11 Dec 2026 10:59:39 +0000</div><h3>MiniMax还有高手！内部模型MIM，今起向科研机构分级开放</h3><a href="https://www.qbitai.com/2026/12/516558.html" target="_blank" rel="noreferrer">原文链接</a></article><article class="source-item"><div class="source-meta">Fri, 11 Dec 2026 08:36:54 +0000</div><h3>网易有道CEO周枫：2026 年终观察——生产力 AI 的起点</h3><a href="https://www.qbitai.com/2026/12/516554.html" target="_blank" rel="noreferrer">原文链接</a></article><article class="source-item"><div class="source-meta">Fri, 11 Dec 2026 08:31:46 +0000</div><h3>无问芯穹中标广东联通产互AI+PC项目，以端云协同全栈技术加速端侧智能落地</h3><a href="https://www.qbitai.com/2026/12/516549.html" target="_blank" rel="noreferrer">原文链接</a></article><article class="source-item"><div class="source-meta">Fri, 11 Dec 2026 05:29:48 +0000</div><h3>刚刚，OpenAI被曝解散了数学团队</h3><a href="https://www.qbitai.com/2026/12/516523.html" target="_blank" rel="noreferrer">原文链接</a></article><article class="source-item"><div class="source-meta">Fri, 11 Dec 2026 02:50:22 +0000</div><h3>刚刚，Claude Duet全量上线！Opus 5.5原生，自带云电脑还能指挥Claude Code</h3><a href="https://www.qbitai.com/2026/12/516515.html" target="_blank" rel="noreferrer">原文链接</a></article><article class="source-item"><div class="source-meta">Fri, 11 Dec 2026 02:35:21 +0000</div><h3>超聚变亮相GITEX Global 2026：共建智能体时代，让智企走进全球企业现场</h3><a href="https://www.qbitai.com/2026/12/516501.html" target="_blank" rel="noreferrer">原文链接</a></article><article class="source-item"><div class="source-meta">Fri, 11 Dec 2026 01:44:17 +0000</div><h3>智己压轴旗舰33.98万开卖，后轮转向也能交给AI了</h3><a href="https://www.qbitai.com/2026/12/516470.html" target="_blank" rel="noreferrer">原文链接</a></article><article class="source-item"><div class="source-meta">Fri, 11 Dec 2026 01:35:42 +0000</div><h3>OmAI联汇赵天成：从云端深度思考到端侧毫秒级响应，物理AI需要重构大脑架构｜MEET2027</h3><a href="https://www.qbitai.com/2026/12/516452.html" target="_blank" rel="noreferrer">原文链接</a></article></div></section><section class="section-card section-card--source" id="source-雷锋网"><div class="section-head"><h2>雷锋网</h2></div><div class="source-list"><article class="source-item"><div class="source-meta">Sat, 12 Dec 2026 21:49:00 +0800</div><h3>AI办公进企业，WPS Comate的To B生意怎么做？</h3><p>过去半年，AI办公赛道持续升温。雷峰网与多位业内人士交流市场竞争态势时，有一个玩家常被视为有力竞争者——金山办公。 今年7月，金山办公正式推出面向组织级场景的AI办公智能体WPS Comate。金山办公何以被视为有力竞争者？ 一方面，金山办公在办公领域已积累了政企与民企的客户基本盘；另一方面，在AI办公竞争逐渐转向企业上下文的过程中，WPS 365也有自己的优势：几乎每家企业都离不开文字处理、电子表格和演示文稿。 但从整个赛道看，热度之下，AI办公落地仍是难题。 企业AI和上一代SaaS、信息化、数字化建设有着明显不同：企业不再只是采购一套标准化软件，而是希望AI进入具体业务场景，帮助员工提效，甚至把原本依赖个人经验的工作沉淀下来。 在12月9日WPS Comate先锋先行年终峰会上，金山办公CEO章庆元也谈到AI落地时指出，企业真正关心的不是AI会写多少PPT、文档， 而是能否帮助公司降本增收、提升运营效率。 金山办公副总裁黄志军则从一线客户的实践中观察到，企业正从局部场景开始尝试AI，采购方式、付费逻辑和服务模式也在发生变化。…</p><a href="https://www.leiphone.com/category/industrynews/J5rGIiYgmY53kRig.html" target="_blank" rel="noreferrer">原文链接</a></article><article class="source-item"><div class="source-meta">Sat, 12 Dec 2026 14:02:00 +0800</div><h3>打造具身智能的“图灵测试”，蚂蚁ATEC2026让机器人上山“越野”</h3><p>香港麦理浩径起点附近，一条约1公里的山地环线成为机器人的考场。越野行进、垃圾拾取与分类投放、复杂地形越障，三项任务连续完成，限时60分钟。 12月12日，2026年度ATEC科技精英赛（以下简称“ATEC2026”）线下决赛在中国香港开幕。本届大赛以“AI and Robotics Real-World Extreme Challenge”为主题，经过线上赛和线下预选赛选拔，共有来自全球的20支赛队、131位选手入围，分别来自清华大学、北京大学、中国科学技术大学、香港大学、加州大学伯克利分校、伽利略等高校及具身企业。 开幕式上，香港中文大学副校长金国庆，香港特别行政区政府创新科技及工业局局长孙东教授，蚂蚁集团董事长井贤栋出席并发表致辞，ATEC2026大赛主席、香港中文大学机械与自动化工程学卓敏教授刘云辉宣布决赛开幕。 （图：ATEC2026开幕仪式） 蚂蚁集团CEO韩歆毅，香港中文大学机械与自动化工程学系系主任、卓敏教授、新加坡工程院院士、IEEE…</p><a href="https://www.leiphone.com/category/industrynews/kM16be2KGkCaqXrP.html" target="_blank" rel="noreferrer">原文链接</a></article><article class="source-item"><div class="source-meta">Fri, 11 Dec 2026 19:29:00 +0800</div><h3>小米AI眼镜Pro接入蚂蚁灵影，支持虹膜支付，城市伴游覆盖全国5A景区</h3><p>12月10日，小米AI眼镜Pro全新发布，搭载与蚂蚁集团共建的虹膜支付及城市伴游服务。 小米与蚂蚁集团围绕虹膜核身场景展开深度合作。用户在主动开通并授权后，可使用支持虹膜核验的“看一下支付”功能。在商家发起支付后，用户通过眼镜查看商家收款码、浏览商户与付款信息，并进行按键确认，系统完成虹膜核验后即可完成付款。 技术层面，蚂蚁集团提供泛终端虹膜AI核身解决方案，依托虹膜的唯一性、稳定性和防伪性，构建面向 AI 眼镜支付场景的安全核身能力。 AI伴游也是时下文旅场景的流行功能。小米AI眼镜Pro联合蚂蚁灵影和支付宝共同打造了“城市伴游”功能，共同探索AI出行伴游新体验：用户佩戴以后，开启城市伴游服务，即可获得AI实时讲解、互动问答等沉浸式城市探索体验。 城市伴游服务支持全国5A景区及重点博物馆的智能讲解。用户在游览途中看到感兴趣的建筑或展品，通过语音交互就能开启伴游，随时获得讲解。…</p><a href="https://www.leiphone.com/category/industrynews/RvaJVqi8h7oycfG0.html" target="_blank" rel="noreferrer">原文链接</a></article><article class="source-item"><div class="source-meta">Fri, 11 Dec 2026 18:42:00 +0800</div><h3>颜水成新作：当模型匹配最完美的 Harness，9B 小模型或能超过 DeepSeek、GLM</h3><p>RSI 的关键，在于找到模型与 Harness 最优配对 作者丨 高允毅 编辑丨岑 峰 大家都在追求更强的模型，更强的 Harness，但当两者各自迭代升级却不匹配，这正是 Agent 进化史上的最大“内耗”。 比如，模型习惯调用工具时，输出 XML 格式，但进化后的 Harness 却只接受 JSON 格式，那会导致任务失败；或者 Harness 新增了“上下文管理工具”，大模型还没学会，效率反而低下。 颜水成团队的最新研究，想要解决的就是“如何让模型与 Harness 在每轮迭代中匹配”的问题。 10 月 18 日，颜水成团队联合新加坡科技研究局（A*STAR）、商汤科技发表了 递归自我改进框架 CoEvo-RSI ，让模型与 Harness 完美匹配后，即使一个 9B 的小模型，也可以在特别任务中超越 DeepSeek-V4-Pro 和 GLM-5.3 这样的超大模型。 自 2025 年 1 月，颜水成回归学术界、担任新加坡国立大学计算机学院教授以来，他一直深耕e-AGI，探索如何“以小博大”，走一条高效的 AGI 之路。这篇论文，正是其在“可演化智能体（Evolving Agent）”方向最新成果。 01…</p><a href="https://www.leiphone.com/category/yanxishe/G5qKd028bpLX9CMI.html" target="_blank" rel="noreferrer">原文链接</a></article><article class="source-item"><div class="source-meta">Fri, 11 Dec 2026 16:56:00 +0800</div><h3>27B掀翻2.74万亿参数！百望自研垂直模型在CTA五模型同题评测中综合第一</h3><p>当通用大模型的参数竞赛还在以&quot;万亿&quot;为单位刷新纪录时，一个只有27B参数的税务垂类模型，在CTA五科同题评测中拿到了综合第一。 具体来看，百望股份TAX Mind以647.25分、92.46%的得分率，领先Qwen4-Max、MiniMax-M4、DeepSeek-v4.1与GLM-5.4四款通用大模型，再次把&quot;参数规模≠专业能力&quot;这一命题摆到了台面上。 一场&quot;以小博大&quot;的同题评测 本次评测采用CTA五科（税法一、税法二、涉税服务相关法律、财务与会计、涉税服务实务）模拟试卷同题测试，五科总分700分。 结果显示，百望TAX Mind以647.25分位列第一，领先第二名Qwen4-Max（638.25分）9分；MiniMax-M4、DeepSeek-v4.1、GLM-5.4分别以635.66分、632.5分、631.98分排在第三至第五位。五款模型总得分率均超过90%，但排名的分野并不来自&quot;会不会&quot;，而来自&quot;精不精&quot;。 参数规模的对比极具戏剧性：百望TAX…</p><a href="https://www.leiphone.com/category/ai/E9VM3wWfxqXhLVW9.html" target="_blank" rel="noreferrer">原文链接</a></article><article class="source-item"><div class="source-meta">Fri, 11 Dec 2026 15:24:00 +0800</div><h3>智源、北大联合发布 StreamDLM：首个基于扩散语言的实时流式视频理解模型</h3><p>StreamDLM（4B/8B）是业内首个基于扩散语言的流式视频理解模型。模型在统一骨干网络内解耦「观测历史」与「回答历史」，通过预回答门控、块级上下文管理、共享上下文打包三项协同机制，打通主动响应、实时打断与长程记忆，在五大公开流式视频基准取得多项第一。在未做任何量化的原生 BF16 单卡实测中，StreamDLM-4B 首字延迟压进 97.5 ms、吞吐达 194.4 tokens/s、峰值显存 19.0 GB；8B 首字延迟 100.9 ms、吞吐 139.1 tokens/s、峰值显存 28.3 GB。通过FlagOS技术栈的优化，进一步在华为昇腾910B、910C、沐曦C550、平头哥及英伟达A100的单卡上实现视频输入到首字节输出时延压缩到百毫秒以内，并完成了该模型在9款芯片上的适配。 机械臂刚把一件物体放进袋里，旁边的人随口问一句“桌上还剩什么”；戴上 AI 眼镜在陌生商场穿行，边走边随时打断追问路线与刚才路过的地标；让助手安静盯着画面变化，只在关键节点出现时开口提醒。这些在人眼看来再自然不过的实时视觉交互，却是物理AI的关键核心能力之一，也是当前多模态模型走向物理世界最难跨过的一道门槛。…</p><a href="https://www.leiphone.com/category/industrynews/KQJfVNKO4tbigD84.html" target="_blank" rel="noreferrer">原文链接</a></article><article class="source-item"><div class="source-meta">Fri, 11 Dec 2026 13:48:00 +0800</div><h3>扩散智能创始人孔令鹏：扩散模型的价值不止于提速，更在于贯通语言、视觉与动作</h3><p>12月11日，在 XAIR 2026 大会上，香港大学教授、扩散智能创始人孔令鹏提出，扩散模型有望成为具身智能的统一多模态底座。机器人要完成复杂任务，需要把眼前的场景、任务目标和后续动作一起考虑。扩散模型能够从整体入手，并行生成、逐步调整动作。 孔令鹏以团队研究为例，在扩散语言模型Dream 7B 的基础上，训练出具备视觉能力的 Dream-VL，再用约 97 万条机器人操作轨迹继续训练，即可得到动作模型Dream-VLA。测试显示，Dream-VL 在未经机器人数据预训练、仅用仿真任务数据微调的情况下，LIBERO-Long 长程任务成功率比同规模自回归模型高出 25 个百分点。 据介绍，扩散智能成立于深圳，核心团队自 2022 年起研究扩散语言模型。今年 10 月，公司发布并开源 Clover-35B，并计划继续推出多模态模型。目前，扩散智能自主研发并开源的扩散语言模型累计下载量已接近300万。 雷峰网</p><a href="https://www.leiphone.com/category/industrynews/IZqRCmpRHQPOnOmK.html" target="_blank" rel="noreferrer">原文链接</a></article><article class="source-item"><div class="source-meta">Fri, 11 Dec 2026 13:28:00 +0800</div><h3>工具派失灵，三元课堂兴起：AI 教育走到新的分水岭</h3><p>2026 年秋天，AI 教育硬件的高速增长踩下了一脚急刹，根据洛图科技统计，第三季度学习平板全渠道销量同比下滑 30.8%。连“暑假 + 开学季”的传统旺季，也没能托住这条下滑的曲线。 孩子们的提问场景，正快速流向豆包爱学、小猿 AI 这类可以对话追问的免费应用。无论是几千块的专用硬件，还是手机里的免费 App，本质都只是更聪明的“答案机”。这些“工具派”产品擅长输出标准答案与解题思路，却很难判断学生是否真正听懂，更触碰不到学习动力这类深层问题。 前大厂 AI 商业化负责人李牧青认为，要打破这一僵局，就要将 AI 从“学生手里的外挂”，变成“长在真实教育里的 AI”。这就是他所说的三元课堂派。它跳出学生 + AI、老师 + AI 的二元模式，让 AI 成为嵌入课堂的协作角色。 随堂练习时，它不只判对错，还能捕捉学生演算的停顿时长、涂改的答题轨迹，把看不见的思考过程沉淀成实时“认知画像”同步给老师。它不替代人，而是把老师从重复性的工作中解放出来，让他们能把更多的精力放回学生的思维引导和个性化沟通上。而支撑这套模式落地的，是一家名叫启鸣达人的教育 AI 科技公司。 百模大战三年，AI 教育仍未走出工具时代 1993…</p><a href="https://www.leiphone.com/category/yanxishe/KXZ8lk5nY3m7rOhL.html" target="_blank" rel="noreferrer">原文链接</a></article><article class="source-item"><div class="source-meta">Fri, 11 Dec 2026 11:18:00 +0800</div><h3>独家丨AI 服装平台 CREABRA 启动新一轮融资，目标估值 1 亿</h3><p>公司 2026 年成立即获奇绩首轮投资，意欲将一件衣服的开发周期缩短至 3 天。 作者丨黄艳冰 编辑丨董子博 GAIR 第九届 GAIR 大会即将召开，AIR 十年之约，集结 AI 与机器人顶尖学者、产业领军者，共探世界模型、具身智能、空间智能前沿方向。添加微信 zhangxian2021 一键链接会场嘉宾。点击文末 “阅读原文”，即可报名参会。 雷峰网·鲸犀独家获悉， AI 服装设计平台 CREABRA 已获奇绩创坛独家首轮投资。 目前公司已启动新一轮融资， 拟募资 1500 万元人民币或等值美金，投后估值 1 亿元 。 CREABRA 成立于 2026 年，目前主要通过利用 AI 辅助服装设计与产品开发，并结合功能面料和制造资源开发服装。 目前，CREABRA 已布局包括面向欧洲通勤骑行人群的导湿凉感服装、针对英国夏季居住场景的凉感服装，以及轻量保暖的滑雪服饰等多个功能服装方向。 创始人 Serena 毕业于伦敦政治经济学院，在服装行业拥有 7 年经验。曾操盘硅谷独角兽旗下全球 DTC 品牌，后在达利国际主导 AI 数字化转型。 接触过 CREABRA…</p><a href="https://www.leiphone.com/category/weiwu/Qayp1QGGG5GqGjQs.html" target="_blank" rel="noreferrer">原文链接</a></article><article class="source-item"><div class="source-meta">Fri, 11 Dec 2026 11:16:00 +0800</div><h3>出口大涨！阿里国际站面向中小商家推出海三重利好</h3><p>B2B外贸好消息频传！记者获悉，阿里国际站面向中小商家出海推三重利好：商机保效翻倍、1688商家一盘货做内外贸、AI搜工厂更精准。 而据海关总署最新消息，2026年前11个月，我国货物贸易出口增长18.1%，11月份更是增长23.4%。乘势而上，今年以来，阿里国际站GMV持续保持双位数增长，已成为欧美B2B买家的首选采购入口。 第一重利好：新手全年保效商机翻倍，从360条增至600条 AI时代，出海门槛大幅降低，“有货就能做外贸”成为一种共识。但是难熬的新手期，客从何处来？ 阿里国际站升级“AI保效计划”，在消费行业先行先试，保效商机数量直接翻倍：前2-3个月保障新手商家获得的商机数量，从50条提升到90条；全年保障商机数量，从360条提升到600条。 第二重利好：1688商家一套货盘做两门生意，上国际站“双店经营”有优惠 内贸转外贸，最怕重新选品、重新拍图、重新攒口碑。现在，内外贸系统打通了。阿里国际站面向1688商家出海推出的“双店经营”举措，直接开启B2B“一套货盘，做两门生意”的全新出海通路。 总结一下，有四大利好： 第一，1688的店可以自动搬到国际站，开店不用从零搭；…</p><a href="https://www.leiphone.com/category/industrynews/JaGWXr3JJSXiC0rM.html" target="_blank" rel="noreferrer">原文链接</a></article></div></section><section class="section-card section-card--source" id="source-36氪"><div class="section-head"><h2>36氪</h2></div><div class="source-list"><article class="source-item"><h3>[解析失败] https://36kr.com/feed</h3><p>not well-formed (invalid token): line 10, column 168</p></article></div></section><section class="section-card section-card--source" id="source-it之家"><div class="section-head"><h2>IT之家</h2></div><div class="source-list"><article class="source-item"><div class="source-meta">Sat, 12 Dec 2026 14:40:06 GMT</div><h3>微软停止向 Win10 用户推送 Microsoft 365 新功能，并计划回滚至 2608 版</h3><p>IT之家 12 月 12 日消息，微软计划将部分运行 Windows 10、Windows Server 2019 和 Windows Server 2022 的设备上的 Microsoft 365 Apps 回滚至 2608 版。 该版本是微软针对上述操作系统提供功能更新的最后一个版本，此后将不再获得新功能，但仍会继续接收安全更新。 根据微软发布的 Microsoft 365 管理中心通知，部分设备上的 Microsoft 365 Apps 已经更新至高于 2608 的版本，可能因此出现性能和可靠性问题。为解决这一问题，微软将从 2026 年 12 月开始，将符合条件的设备回滚至包含最新安全更新的 2608 版。 此次调整涉及 Microsoft 365 Apps 版本高于 2608，且通过云更新、Microsoft Intune、Windows Autopatch、组策略、第三方工具或脚本，以及 Office CDN 等方式管理更新的设备。微软预计于 2026 年 12 月上旬启动回滚，并在 2027 年 1 月下旬前完成。 微软表示，此次回滚将作为常规计划更新执行，并遵循设备现有的更新策略。已经运行 2608…</p><a href="https://www.ithome.com/1/041/048.htm" target="_blank" rel="noreferrer">原文链接</a></article><article class="source-item"><div class="source-meta">Sat, 12 Dec 2026 14:06:58 GMT</div><h3>消息称荣耀 2027 年 15000mAh± 电池已启动量产可行性评估</h3><p>IT之家 12 月 12 日消息，据博主 @数码闲聊站 今日爆料，荣耀 Power3 搭载 14000mAh 电池并非终点，2027 年 15000mAh± 已启动量产可行性评估。 据其透露，春节前预计有四家推出 6 台万级大电池，其中性能最强是天玑 9500S 增强版，电池最大是 14000mAh±。 IT之家注意到，此前爆料显示荣耀 Power3 手机疑似备案，新机代号 Krupp，搭载天玑 8500 系增强芯、拥有 14000mAh± 超大电池，暂定 1 月登场。 博主 @数码闲聊站 还透露， 荣耀正试产 13300mAh 新电池 。他认为，这块电池有可能在接下来的 7 英寸大屏中端机采用。同时，2027 年还有更大的电池方案。目前，荣耀已推出多款万级容量电池手机，包括 WIN / WIN RT / WIN Turbo（以及二代新机）、Power2、X80 Pro Max 等。</p><a href="https://www.ithome.com/1/041/047.htm" target="_blank" rel="noreferrer">原文链接</a></article><article class="source-item"><div class="source-meta">Sat, 12 Dec 2026 12:51:41 GMT</div><h3>华为张熙伟：明年国内大模型加速迈向 10T 级规模，昇腾会进一步提升软件生态易用性、支撑下一代模型预训练</h3><p>IT之家 12 月 12 日现场消息，以“AI 新时代共建新生态”为主题的 2026 昇腾开源软件大会，今日在北京中关村国际创新中心举办。 大会现场，华为副总裁、计算产品线总裁张熙伟发表致辞。他表示，AI 产业的发展充满想象和机遇，向上的高度源于向下的积累，昇腾将进一步与产业界深入实践交流，为开发者带来成就、为伙伴带来增长、为客户带来价值。 IT之家在现场获悉，过去一年，越来越多客户和伙伴基于昇腾原生合作，推出有竞争力的模型和能力并开源反哺产业，如 DeepSeek、MiniMax、Kimi、GLM、讯飞星火、电信星辰等。 明年，国内大模型参数规模从 T 级加速迈向 10T 级规模 ，昇腾超节点也已逐步成为国内大模型训练与推理部署的共同选择。 昇腾会进一步提升软件生态易用性 ，围绕融合算子、并行加速、系统稳定性等方面持续构筑能力， 支撑下一代模型的预训练 ，构建完整的昇腾原生生态。 IT之家附致辞全文： 很高兴跟大家再次相聚在中关村这片创新汇聚地，分享昇腾的最新进展，共同探讨 AI 演进的方向。去年年初，产业界对于昇腾的开放性和易用性仍有顾虑，为此，去年 8 月 5…</p><a href="https://www.ithome.com/1/041/040.htm" target="_blank" rel="noreferrer">原文链接</a></article><article class="source-item"><div class="source-meta">Sat, 12 Dec 2026 12:26:56 GMT</div><h3>海康威视：终止分拆控股子公司海康机器人上市</h3><p>IT之家 12 月 12 日消息，海康威视 12 月 11 日晚间公告称，公司董事会审议通过议案， 同意终止分拆所属控股子公司杭州海康机器人股份有限公司至深交所创业板上市并撤回相关上市申请文件 。 公司承诺自公告披露之日起一个月内，不再筹划重大资产重组事项 (含分拆上市)。 IT之家注意到， 海康威视筹划海康机器人分拆上市已久 。公告显示，2021 年 12 月， 海康威视董事会同意授权公司经营层启动分拆海康机器人至境内上市的前期筹备工作 。2022 年， 海康威视董事会、股东大会审议通过相关分拆上市议案 。2023 年 3 月， 海康机器人向深交所创业板递交申请材料并获受理 。 公开资料显示，海康机器人是面向全球的机器视觉和移动机器人产品及解决方案提供商，业务聚焦工业物联网、智慧物流和智能制造，前身为海康威视机器视觉业务部，2016 年独立成立。 2026 年 7 月 6 日，海康机器人宣布 其移动机器人全品类累计下线突破 20 万台 。 相关阅读： 《 海康威视：海康机器人已完成股份制改制及上市辅导备案 》</p><a href="https://www.ithome.com/1/041/035.htm" target="_blank" rel="noreferrer">原文链接</a></article><article class="source-item"><div class="source-meta">Sat, 12 Dec 2026 12:20:26 GMT</div><h3>井贤栋：蚂蚁集团将在 AI 时代加大在港战略投入</h3><p>IT之家 12 月 12 日消息，据新华社报道，12 月 12 日，蚂蚁集团董事长井贤栋在香港举行的 ATEC2026 科技精英赛总决赛上致辞表示， 蚂蚁集团将在 AI 时代加大在港战略投入 ，围绕 AI 科研、AI 应用等领域开展探索，参与香港人工智能产业生态建设。 井贤栋表示，香港拥有全球领先的金融体系、一流的科创氛围和具有全球视野的人才，又与大湾区深度联动。科研成果有机会在丰富的产业场景中接受检验，也有机会更好地迈向全球市场。“这是香港对全球科技创新的独特价值。” “香港一直是蚂蚁迈向全球市场的重要支点。”井贤栋说，近年来蚂蚁持续投入 AI 基础研究与应用探索，希望让 AI 走进真实世界、惠及每一个人。接下来将进一步发挥香港的区位优势，在 AI 科研、AI 应用等领域“既做好探索者，也做好共建者”，为香港人工智能产业生态建设贡献力量。 IT之家注：ATEC 前沿科技探索社区由清华大学、香港中文大学、浙江大学等高校与蚂蚁集团共同发起，已组织六届 ATEC 科技精英赛。…</p><a href="https://www.ithome.com/1/041/034.htm" target="_blank" rel="noreferrer">原文链接</a></article><article class="source-item"><div class="source-meta">Sat, 12 Dec 2026 12:15:12 GMT</div><h3>惠普发布 Z2 Mini G3a 迷你工作站：最高搭载 AMD 锐龙 AI Max+ PRO 495、192GB 内存</h3><p>IT之家 12 月 12 日消息，惠普本周新推出了一款 Z2 Mini G3a 迷你工作站，采用 AMD 锐龙 AI Max PRO 400 系列处理器平台，最高可选锐龙 AI Max+ PRO 495 处理器，并提供最高 192GB LPDDR5X 统一内存，面向专业 3D 设计、渲染以及本地 AI 模型运行等工作负载。 这款新机预计将于 2027 年 2 月在惠普官网开售，目前官方尚未公布具体售价。 据惠普官方介绍，Z2 Mini G3a 机身尺寸为 8.55 × 16.8 × 20cm，体积约 2.87L，重约 2.3kg 起；内置 300W 电源，最高能效为 92%，支持有源功率因数校正（PFC）。 其机身采用网状进气设计，并搭载 HP Smart Sense 智能管理技术，可根据使用负载调整散热和功耗表现，同时提供高性能、静音及机架等工作模式。 处理器方面，Z2 Mini G3a 最高可选 AMD 锐龙 AI Max+ PRO 495，拥有 16 核心 32 线程，最高加速频率为 5.2GHz，配备 16MB 二级缓存和 64MB 三级缓存；集成 Radeon 8065S 显卡，采用 RDNA 3.5…</p><a href="https://www.ithome.com/1/041/033.htm" target="_blank" rel="noreferrer">原文链接</a></article><article class="source-item"><div class="source-meta">Sat, 12 Dec 2026 11:01:08 GMT</div><h3>工程师让 AI 接管账号 48 小时：交友匹配 49 次，仅两名女性识破</h3><p>IT之家 12 月 12 日消息，据《商业内幕》今日报道，爱尔兰都柏林一名科技公司软件工程师 Maahir Sharma 让 AI 智能体接管自己的 Hinge 交友软件账号连续 48 小时，期间由 AI 自动浏览用户资料、选择匹配对象并发送消息，最终成功获得 49 次匹配，向 20 多名女性发出约会邀请，其中 6 人同意赴约。 不过，这场实验也暴露出 AI 代聊的问题：有两名女性直接指出其聊天方式像 ChatGPT，还有一次 AI 搞混了两名匹配对象的聊天记录。 Sharma 表示，自己过去每天需要花费两到三个小时浏览交友软件资料、判断是否右滑，而他认为这类重复性工作适合交给 AI 处理。在他看来，AI 已经越来越擅长理解用户的性格和择偶偏好。 他使用 Claude Opus 5.5 和 Cursor 开发了配套软件，将笔记本电脑连接到一部备用 Android 手机，让 AI 智能体能够直接查看和操作手机中的 Hinge 应用（实际负责执行任务的模型为 GLM-5.3-Flash）。 在正式运行前，Sharma 向 AI…</p><a href="https://www.ithome.com/1/041/023.htm" target="_blank" rel="noreferrer">原文链接</a></article><article class="source-item"><div class="source-meta">Sat, 12 Dec 2026 10:56:31 GMT</div><h3>Docker 首席产品官、纳德拉前顾问维洛索指责微软借 AI 安全计划打压开放权重模型</h3><p>IT之家 12 月 12 日消息，据 Windows Latest 报道，曾在微软工作 15 年、并担任过 CEO 萨提亚 · 纳德拉（Satya Nadella）顾问的马特 · 维洛索（Mat Velloso）近日公开指责微软， 称其正借“AI 安全计划”之名打压开放权重模型 。维洛索直言，微软之所以欢迎这类模型，前提仅仅是它们“永远强不到能与闭源模型竞争”。 IT之家注意到，这场风波的导火索，源于微软近期力推的 AI 安全议程及美国国会正在审议的一项相关法案。该法案要求像 Hugging Face 和微软旗下的 GitHub 等平台，必须对下载特定“开放权重”模型的人员进行登记注册； 而微软自身的新计划则进一步要求云服务提供商核实强大 AI 模型的具体使用者 。 12 月 8 日，微软总裁布拉德 · 史密斯（Brad Smith）发表了题为《AI 安全刻不容缓（AI safety can’t wait）》的文章，呼吁美国国会在 2027 年上半年通过 AI 安全立法。引爆开源开发者愤怒的主要是以下表态： 至少在目前阶段，规模较小的开放模型将不受此要求限制。…</p><a href="https://www.ithome.com/1/041/022.htm" target="_blank" rel="noreferrer">原文链接</a></article><article class="source-item"><div class="source-meta">Sat, 12 Dec 2026 10:18:02 GMT</div><h3>消息称华为鸿蒙电脑侧载能力已开放</h3><p>IT之家 12 月 12 日消息，据博主 @Adak封狼居胥 分享， 鸿蒙电脑侧载能力已开放 。 鸿蒙电脑已升级至 HarmonyOS 7.0.0.130 SP9 及以上版本，同时确保应用市场 App 版本已升级至最新版本后，在系统设置 &gt; 隐私和安全 &gt; 高级 &gt; 打开“允许来自非应用市场的应用”开关 ， 便可使用应用包本地安装能力 。 博主称，目前仅支持安装在开发者联盟完成认证并使用 DeveloperID 证书进行开发的“鸿蒙电脑应用”（.app 格式），Developer ID 证书目前为受限开放， 如需体验可向 HarmonyOS 开发者中心公邮申请 。 据IT之家此前报道，11 月 5 日，在 2026 鸿蒙办公产业峰会上，华为终端 BG 平板与 PC 产品线总裁朱懂东官宣， 华为鸿蒙电脑将在今年内支持侧载，开放本地安装应用 。 朱懂东表示，开放侧载并不是简单地去做一个安装入口， 而是在安全可控的前提下，让用户拥有更加灵活的应用安装选择 ，让开发者们也可以实现多场景的高效分发，持续地激活鸿蒙办公生态。 相关阅读： 《 华为鸿蒙电脑官宣年内支持侧载，开放本地安装应用 》</p><a href="https://www.ithome.com/1/041/010.htm" target="_blank" rel="noreferrer">原文链接</a></article><article class="source-item"><div class="source-meta">Sat, 12 Dec 2026 10:04:36 GMT</div><h3>微软 Win11 获本月第二次带外更新：修复蓝牙免提通话故障，版本号升至 26x00.10253 等</h3><p>IT之家 12 月 12 日消息，微软今日向 Windows 11 24H2、25H2 和 26H2 受支持版本用户推送了最新的非安全带外（OOB）更新 KB5143899，这是微软本月发布的第二个带外更新。 安装该更新后，24H2、25H2 和 26H2 三个版本的系统版本号分别提升至 26100.10253、26200.10253 和 26300.10253。 微软支持页面显示，此次更新修复了蓝牙呼叫相关的已知问题。安装 2026 年 12 月 Windows 安全更新 KB5135566 后，部分设备可能无法通过使用蓝牙 Hands-Free 配置文件 Hands-Free 角色（HFP-HF）的应用程序拨打或接听电话。 受影响设备可能仍能配对并连接到移动电话，但免提通话功能可能不可用。微软已将上述问题标记为已修复。 除此之外，微软目前还有另一个 Bug 未提供修复： 通过 Autodesk Desktop Connector 同步的 Files 安装此更新后，某些使用 Autodesk Desktop Connector 的设备在从云同步更新的文件时可能会遇到问题。…</p><a href="https://www.ithome.com/1/040/995.htm" target="_blank" rel="noreferrer">原文链接</a></article><article class="source-item"><div class="source-meta">Sat, 12 Dec 2026 09:53:33 GMT</div><h3>Meta 与英伟达把 Muse Spark Open 模型预训练提速 4 倍，其中一半来自软件优化</h3><p>IT之家 12 月 12 日消息，据 PyTorch 官方博客昨日更新，Meta 的 PyTorch 团队与英伟达联合优化 TorchTitan 训练栈后，在 NVIDIA Vera Rubin NVL72 上，将基于 Muse Spark Open 预训练建模的工作负载相比最初的 NVIDIA GB300 NVL72 基线加速了 4 倍。 团队的测试规模是配备 64 个 GPU 的单个机架、32000 序列长度、每步约 210 万个 token、8160 亿参数的混合专家（MoE）模型，在优化后的运行中使用强制平衡专家路由，在初始基线中使用学习路由，通过短时间基准运行测量稳态吞吐量，最终得到了如下的测试数据。 Meta 与英伟达先在 GB300 硬件上的初始 MXFP8 基线做软件协同优化，就在原设备上获得了翻倍的吞吐量，11 月 19 日在 MXFP8 性能测试中测得每 GPU 每秒 5166 个 token，在 BF16 测试中测得每 GPU 每秒 3869 个 token；此后又在 Vera Rubin NVL72 上做进一步优化，最终让吞吐量再次翻倍，11 月 19 日在 MXFP8 性能测试中测得每 GPU…</p><a href="https://www.ithome.com/1/040/991.htm" target="_blank" rel="noreferrer">原文链接</a></article><article class="source-item"><div class="source-meta">Sat, 12 Dec 2026 09:39:11 GMT</div><h3>神牛推出糖果闪光灯 Rainbow Candy：重约 37g、单触点设计，168 元</h3><p>IT之家 12 月 12 日消息，神牛现已推出糖果闪光灯 Rainbow Candy， 售价 168 元 。 这款产品采用通透糖果配色外壳，有活力粉、元气黄两种颜色可选；机身尺寸为 40.7 × 40.7 × 33mm，净重约 37g；采用单触点设计，适配大多数相机；提供五档功率调节（1/1、1/2、1/4、1/8、1/16）。 这款产品内置锂电池，支持 Type-C 充电，全功率闪光次数可达 500 次；回电时间约 2 秒，充电时间约 1 小时 10 分钟。 IT之家附这款新品主要参数： 京东 神牛糖果闪光灯 Rainbow Candy 168 元 直达链接</p><a href="https://www.ithome.com/1/040/988.htm" target="_blank" rel="noreferrer">原文链接</a></article></div></section><section class="section-card section-card--source" id="source-solidot"><div class="section-head"><h2>Solidot</h2></div><div class="source-list"><article class="source-item"><div class="source-meta">Fri, 11 Dec 2026 23:23:29 +0800</div><h3>Dario Amodei 想要杀死开放权重模型</h3><p>美国两党议员提出了新法案 TRACE Act，明确要求 Hugging Face 和 GitHub 等平台必须对其托管的特定模型及工具的用户进行注册登记。该法案显然针对开放权重模型。提出法案的两名议员——新泽西民主党众议员 Josh Gottheimer 以及密歇根州共和党众议员 John Moolenaar——都接受过 Anthropic 公司的巨额资助。名叫 Public First Action 的组织也是 Gottheimer 的支持者，而 Anthropic 向该组织捐赠了至少 4000 万美元。</p><a href="https://www.solidot.org/story?sid=86148" target="_blank" rel="noreferrer">原文链接</a></article><article class="source-item"><div class="source-meta">Thu, 10 Dec 2026 18:52:03 +0800</div><h3>Anthropic CEO Dario Amodei 亲自批准从影子图书馆 BT 下载盗版电子书</h3><p>Dario Amodei 在任职 OpenAI 以及联合创办 Anthropic 期间亲自批准了从影子图书馆如 LibGen 下载盗版电子书。根据最新解密法庭文件和诉状：Dario Amodei 在 OpenAI 任职期间直接访问了 LibGen，通过 BT 下载方式获取和使用了盗版内容，然后向储存了 LibGen 内容的 OpenAI GitHub 库递交了标记为 register libgen 的变更。在创办 Anthropic 期间他直接参与了公司的 AI 数据获取工作，亲自批准和直接参与了从 LibGen 等影子图书馆下载盗版内容。图书出版商认为，Amodei 的行为直接导致了非法的 BT 下载，如果没有他的指示与授权，这些侵权行为本不会发生。出版商寻求针对每部作品处以最高 15 万美元的赔偿；诉状共列出了 714 部 BT 下载的作品，意味着仅此一项索赔总金额最高达到 1.07 亿美元以上。</p><a href="https://www.solidot.org/story?sid=86134" target="_blank" rel="noreferrer">原文链接</a></article><article class="source-item"><div class="source-meta">Thu, 10 Dec 2026 17:37:19 +0800</div><h3>Google 称 13 台量子计算机能在 21 秒内破解一个比特币私钥</h3><p>Google Quantum AI 和瑞典皇家理工学院的研究人员发表论文估计，13 台联网量子计算机可在 21 秒内破解比特币私钥；将在交易确认前恢复私钥的理论概率从 61.4% 提高至 96.6%。当然目前量子计算机还不存在，而比特币开发者也在探索转向后量子加密技术。研究人员估计，使用单台预准备好的量子计算机恢复私钥需要 292 秒，通过将工作负载分配给多台量子机器破解时间可缩短至 21 秒。比特币平均每 10 分钟产生一个区块，研究人员的数学模型显示，在交易确认前恢复私钥的概率将从 61.4% 跃升至 96.6%。比特币安全联盟（Bitcoin Security Consortium）周三在 X 上发表声明称，这纯粹是理论估算，对比特币目前毫无影响。</p><a href="https://www.solidot.org/story?sid=86133" target="_blank" rel="noreferrer">原文链接</a></article></div></section>
+      </section>
+
+      <section class="section-card" id="errors"><div class="section-head"><h2>抓取异常</h2><span>不影响当期页面生成</span></div><ul class="error-list"><li class="error-item"><strong>36氪</strong><span>[解析失败] https://36kr.com/feed</span><em>not well-formed (invalid token): line 10, column 168</em></li></ul></section>
+      <div class="footer-note">本页由本地脚本自动生成，可配合 launchd 每日运行；纯文本备份与归档页同目录可用。</div>
+    </main>
+  </div>
+</body>
+</html>
