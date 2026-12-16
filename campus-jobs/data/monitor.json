@@ -1,8 +1,8 @@
 {
-  "updated_at": "2026-12-16 04:04",
-  "last_run": "2026-12-16 04:04:21",
+  "updated_at": "2026-12-16 20:08",
+  "last_run": "2026-12-16 20:08:34",
   "total": 19,
-  "updated_today": 1,
+  "updated_today": 0,
   "anomaly": false,
   "companies": [
     {
@@ -15,7 +15,7 @@
       "update_count": 23,
       "fingerprint": "9520e7bae308feb5450b11587b2866a6",
       "status": "ok",
-      "updated_today": true,
+      "updated_today": false,
       "last_check": "2026-12-16",
       "days_since_change": 0
     },
