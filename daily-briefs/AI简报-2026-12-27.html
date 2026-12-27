@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>中文 AI 资讯简报 · 2026-12-27</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f5f4f1;
+      --bg-soft: #eeece7;
+      --paper: #fffdfa;
+      --paper-2: #f8f5ef;
+      --text: #28312d;
+      --muted: #6f7771;
+      --line: rgba(56, 68, 62, 0.10);
+      --accent: #7a9b86;
+      --accent-2: #c7b293;
+      --shadow: 0 16px 45px rgba(60, 72, 66, 0.08);
+      --radius: 22px;
+      --radius-sm: 14px;
+      --font: "DM Sans", "Noto Sans SC", system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font);
+      background:
+        radial-gradient(circle at top left, rgba(122, 155, 134, 0.12), transparent 32%),
+        radial-gradient(circle at top right, rgba(199, 178, 147, 0.14), transparent 28%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    a { color: #6d8878; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .app-shell {
+      width: min(1360px, calc(100vw - 32px));
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 220px minmax(0, 1fr);
+      gap: 24px;
+      padding: 24px 0 40px;
+    }
+    .toc {
+      position: sticky;
+      top: 18px;
+      height: calc(100vh - 36px);
+      overflow: auto;
+      background: rgba(255, 253, 250, 0.76);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 18px 14px 20px;
+      box-shadow: var(--shadow);
+    }
+    .toc h1 {
+      font-size: 0.95rem;
+      margin: 0 0 10px;
+      letter-spacing: 0.06em;
+    }
+    .toc p {
+      margin: 0 0 14px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .toc-link {
+      display: block;
+      margin: 6px 0;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: transparent;
+      color: #49524d;
+      border: 1px solid transparent;
+      font-size: 0.9rem;
+    }
+    .toc-link:hover {
+      text-decoration: none;
+      background: rgba(122, 155, 134, 0.08);
+      border-color: rgba(122, 155, 134, 0.16);
+    }
+    .main {
+      min-width: 0;
+    }
+    .hero {
+      background: linear-gradient(145deg, rgba(255, 253, 250, 0.96), rgba(248, 245, 239, 0.96));
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      padding: 34px 34px 28px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      position: relative;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -80px;
+      top: -80px;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(122, 155, 134, 0.16), transparent 68%);
+      pointer-events: none;
+    }
+    .eyebrow {
+      font-size: 0.8rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+    .hero h2 {
+      margin: 0;
+      font-size: clamp(2rem, 4vw, 3.4rem);
+      line-height: 1.08;
+      letter-spacing: -0.04em;
+      max-width: 10em;
+    }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 14px;
+      margin-top: 18px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    .hero-copy {
+      max-width: 820px;
+      margin-top: 20px;
+      font-size: 1.02rem;
+      color: #39423d;
+    }
+    .hero-copy--muted {
+      color: var(--muted);
+    }
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 28px;
+    }
+    .stat-card {
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 16px 16px 14px;
+    }
+    .stat-card strong {
+      display: block;
+      font-size: 1.45rem;
+      margin-bottom: 4px;
+    }
+    .stat-card span {
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .section-card {
+      margin-top: 22px;
+      background: rgba(255, 253, 250, 0.94);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 24px;
+    }
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .section-head h2 {
+      margin: 0;
+      font-size: 1.2rem;
+      letter-spacing: -0.02em;
+    }
+    .section-head span {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .section-note {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .theme-grid,
+    .insight-grid,
+    .stories-grid {
+      display: grid;
+      gap: 14px;
+    }
+    .theme-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .insight-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .stories-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .theme-pill,
+    .insight-card,
+    .story-card,
+    .source-item {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 16px;
+    }
+    .theme-pill {
+      border-top: 3px solid var(--accent);
+    }
+    .theme-pill__top {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+    .theme-pill p,
+    .insight-card p,
+    .story-card p,
+    .source-item p {
+      margin: 0;
+      color: #44504a;
+      font-size: 0.95rem;
+    }
+    .theme-pill small {
+      display: block;
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+    .insight-columns {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 18px;
+      align-items: start;
+    }
+    .insight-side {
+      display: grid;
+      gap: 14px;
+    }
+    .insight-side ul {
+      margin: 10px 0 0 18px;
+      padding: 0;
+      color: #425049;
+    }
+    .insight-side li + li {
+      margin-top: 8px;
+    }
+    .story-card__source,
+    .source-meta {
+      color: var(--muted);
+      font-size: 0.82rem;
+      letter-spacing: 0.04em;
+      margin-bottom: 8px;
+    }
+    .story-card h3,
+    .source-item h3,
+    .insight-card h3 {
+      margin: 0 0 10px;
+      font-size: 1rem;
+      line-height: 1.4;
+    }
+    .story-card a,
+    .source-item a {
+      display: inline-block;
+      margin-top: 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .source-list {
+      display: grid;
+      gap: 12px;
+    }
+    .error-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 12px;
+    }
+    .error-item {
+      display: grid;
+      gap: 4px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: #fff;
+      border: 1px solid rgba(182, 123, 114, 0.18);
+    }
+    .error-item strong {
+      color: #8f5a53;
+    }
+    .footer-note {
+      color: var(--muted);
+      text-align: center;
+      font-size: 0.86rem;
+      padding: 18px 0 8px;
+    }
+    @media (max-width: 1100px) {
+      .app-shell {
+        grid-template-columns: 1fr;
+      }
+      .toc {
+        position: relative;
+        top: 0;
+        height: auto;
+      }
+    }
+    @media (max-width: 860px) {
+      .hero,
+      .section-card {
+        padding: 18px;
+      }
+      .hero-stats,
+      .theme-grid,
+      .insight-grid,
+      .stories-grid,
+      .insight-columns {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="toc">
+      <h1>AI Brief</h1>
+      <p>每日聚合 + 主题整理 + 模型导语</p>
+      <a class="toc-link" href="#hero">封面摘要</a>
+      <a class="toc-link" href="#overview">主题地图</a>
+      <a class="toc-link" href="#insights">模型总结</a>
+      <a class="toc-link" href="#大模型-应用-智能体">大模型 / 应用 / 智能体</a><a class="toc-link" href="#云-大厂-生态">云 / 大厂 / 生态</a><a class="toc-link" href="#数据-安全-合规-社会议题">数据 / 安全 / 合规 / 社会议题</a><a class="toc-link" href="#其他-ai-科技动态">其他 AI 科技动态</a><a class="toc-link" href="#芯片-算力-推理">芯片 / 算力 / 推理</a><a class="toc-link" href="#产业-投融资-活动">产业 / 投融资 / 活动</a><a class="toc-link" href="#具身-机器人-智驾">具身 / 机器人 / 智驾</a>
+      <a class="toc-link" href="#timeline">分源时间线</a>
+      <a class="toc-link" href="#errors">抓取异常</a>
+    </aside>
+    <main class="main">
+      <section class="hero" id="hero">
+        <div class="eyebrow">Chinese AI Daily Brief</div>
+        <h2>中文 AI 资讯简报</h2>
+        <div class="hero-meta">
+          <span>2026-12-27</span>
+          <span>17:14（北京时间）</span>
+          <span>IT之家、Solidot、量子位</span>
+        </div>
+        <p class="hero-copy">12月27日，AI 议题集中在模型与智能体工程实践、安全攻防加速以及终端与消费侧落地。蚂蚁百灵开源 Ling-3.3-flash，在参数规模不变的前提下提升智能水平；围绕多 Agent、RAG 与 Harness 的讨论显示，业界正从堆叠框架转向精简与实效。安全侧，AI 工具加快漏洞挖掘，苹果 iOS 年内披露漏洞数量已超去年两倍，新加坡多起数据泄露事件涉及 AI 辅助与代理式攻击框架。消费与生态侧，腾讯网盘内测面向 Agent 存储基座，智能穿戴与 AI 眼镜零售增长明显，特斯拉 FSD v15.2 在北美推送并接入 Grok 语音。</p>
+        <div class="hero-stats">
+          <div class="stat-card"><strong>24</strong><span>有效条目</span></div>
+          <div class="stat-card"><strong>3</strong><span>来源栏目</span></div>
+          <div class="stat-card"><strong>7</strong><span>主题分组</span></div>
+          <div class="stat-card"><strong>2</strong><span>抓取异常</span></div>
+        </div>
+      </section>
+
+      <section class="section-card" id="overview">
+        <div class="section-head"><h2>本期概览与主题地图</h2><span>帮助先看懂今天在发生什么</span></div>
+        <p class="section-note">页面优先把信息压成可扫读的卡片，再保留完整时间线与原始链接，避免文本连在一起造成阅读疲劳。</p>
+        <div class="theme-grid"><article class="theme-pill" style="--accent:#7a9b86;"><div class="theme-pill__top"><span>大模型 / 应用 / 智能体</span><strong>13</strong></div><p>模型与应用正快速向真实工作流收敛</p><small>IT之家、Solidot、量子位</small></article><article class="theme-pill" style="--accent:#8f9bb8;"><div class="theme-pill__top"><span>云 / 大厂 / 生态</span><strong>12</strong></div><p>平台与生态的整合能力决定扩散半径</p><small>IT之家、Solidot、量子位</small></article><article class="theme-pill" style="--accent:#b67b72;"><div class="theme-pill__top"><span>数据 / 安全 / 合规 / 社会议题</span><strong>7</strong></div><p>效率之外，治理与边界问题变得更紧迫</p><small>IT之家、Solidot</small></article><article class="theme-pill" style="--accent:#97a19a;"><div class="theme-pill__top"><span>其他 AI 科技动态</span><strong>3</strong></div><p>零散动态中仍有值得继续跟踪的信号</p><small>IT之家</small></article><article class="theme-pill" style="--accent:#9f8a68;"><div class="theme-pill__top"><span>芯片 / 算力 / 推理</span><strong>2</strong></div><p>基础设施的效率叙事持续升温</p><small>IT之家、量子位</small></article><article class="theme-pill" style="--accent:#bea06d;"><div class="theme-pill__top"><span>产业 / 投融资 / 活动</span><strong>2</strong></div><p>资本、合作与大会正在放大行业方向感</p><small>IT之家</small></article><article class="theme-pill" style="--accent:#8aa4b1;"><div class="theme-pill__top"><span>具身 / 机器人 / 智驾</span><strong>2</strong></div><p>物理世界里的 AI 仍在拼落地速度</p><small>IT之家、Solidot</small></article></div>
+      </section>
+
+      <section class="section-card" id="insights">
+        <div class="section-head"><h2>模型总结</h2><span>作为导读，不替代原始新闻</span></div>
+        <div class="insight-columns">
+          <div>
+            <div class="insight-grid"><article class="insight-card"><h3>模型与智能体：从框架堆叠转向精简实效</h3><p>蚂蚁百灵发布并开源 Ling-3.3-flash，称参数规模不变而智能水平登顶开源 Flash 模型榜。与此同时，Claude Code 相关人士对多 Agent 涌现、RAG 与 Harness 框架提出质疑，认为好框架正在大幅删减 Harness；另有 237 行纯代码挑战神经网络常识的讨论。整体看，智能体工程正从复杂编排回归可验证的简洁方案。</p></article><article class="insight-card"><h3>AI 加速安全攻防：漏洞披露与攻击工具同步升级</h3><p>据 WIRED 报道，AI 工具大幅加快漏洞挖掘，苹果、谷歌、微软在 2026 年迎来史上最大规模补丁周期，苹果 iOS 年内披露漏洞数量已超去年两倍，手机系统更新策略被迫调整。新加坡警方与网安局确认近期多起数据泄露事件涉及 AI 辅助工具，包括代理式攻击框架（AOFs），并已锁定部分人员身份。</p></article><article class="insight-card"><h3>Agent 基础设施与终端生态落地</h3><p>腾讯网盘开启内测，免费用户 5GB，Buddy One 会员 1024GB，定位为面向 Agent 使用的网盘与 WorkBuddy 套件统一存储基座。特斯拉 FSD v15.2 在北美推送，支持点选停车位及通过 Grok 语音启动辅助驾驶。智能穿戴消费升温，前 11 月 AI 眼镜网上零售额同比增 83.3%，智能手表/手环以旧换新购买量达 3020 万台。</p></article><article class="insight-card"><h3>数据与科研合规争议浮现</h3><p>首尔大学计算生物学副教授马丁·施泰因内格宣布停用 Claude，称曾在模型中讨论未公开科研构想后收到 Anthropic 相关消息，怀疑科研成果被使用。该事件反映模型服务在科研数据边界与信任机制上的合规压力。</p></article></div>
+          </div>
+          <div class="insight-side">
+            <article class="insight-card">
+              <h3>影响观察</h3>
+              <ul><li>AI 辅助漏洞挖掘正在改变操作系统补丁节奏，平台方需在披露速度、修复窗口与用户体验之间重新平衡。</li><li>代理式攻击框架进入真实数据泄露事件，企业安全防护需从单点工具转向对自动化攻击链的监测与响应。</li><li>面向 Agent 的存储与套件化产品开始出现，网盘等传统工具正被重新定义为智能体基础设施。</li><li>模型服务商与科研用户之间的数据使用边界需要更清晰的合同与审计机制，否则信任成本将上升。</li></ul>
+            </article>
+            <article class="insight-card">
+              <h3>持续关注</h3>
+              <ul><li>Ling-3.3-flash 开源后的第三方评测与真实任务表现</li><li>多 Agent 与 RAG 争议是否引发框架层产品路线调整</li><li>苹果、谷歌、微软后续补丁周期与漏洞披露政策变化</li><li>新加坡数据泄露事件的调查进展及 AOFs 相关攻击手法</li></ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-card" id="大模型-应用-智能体"><div class="section-head"><h2>大模型 / 应用 / 智能体</h2><span>13 条</span></div><p class="section-note">模型与应用正快速向真实工作流收敛</p><div class="stories-grid"><article class="story-card"><div class="story-card__source">量子位</div><h3>237行纯代码干翻神经网络！OpenAI翁家翌颠覆AI圈「常识」</h3><a href="https://www.qbitai.com/2026/12/519778.html" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">量子位</div><h3>暴论！Claude Code之父：多Agent没涌现，RAG不如纯文本，好框架都在狂删Harness</h3><a href="https://www.qbitai.com/2026/12/519770.html" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">量子位</div><h3>原来OpenAI找到了数学猜想的万能钥匙！</h3><a href="https://www.qbitai.com/2026/12/519757.html" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">量子位</div><h3>蚂蚁百灵发布 Ling-3.3-flash：参数规模不变，智能水平登顶开源 Flash 模型榜</h3><p>12月26日，蚂蚁百灵正式发布并开源新一代 Flash 模型 Ling-3.3-flash</p><a href="https://www.qbitai.com/2026/12/519715.html" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">量子位</div><h3>OpenAI要办学校了，年薪270万招六边形校长</h3><a href="https://www.qbitai.com/2026/12/519708.html" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">量子位</div><h3>下一代Agent想要打开世界的大门？得需要这把钥匙！</h3><a href="https://www.qbitai.com/2026/12/519693.html" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">IT之家</div><h3>新加坡警方确认近期多起数据泄露事件涉 AI 攻击工具，已锁定部分相关人员身份</h3><p>IT之家 12 月 27 日消息，据新加坡亚洲新闻台（CNA）当地时间 12 月 27 日报道，新加坡警察部队（SPF）与新加坡网络安全局（CSA）今日发布联合公告称， 近期波及新加坡多家机构的数据泄露事件涉及人工智能（AI）辅助工具的使用，其中包括代理式攻击框架（Agentic Offensive Frameworks，简称 AOFs）。 新加坡警方与网安局表示，这些工具据信是由位于海外的威胁行为者部署的， 警方目前已锁定了可能与部分攻击有关的涉案人员身份 ，并已向相关海外执法机构寻求协助，但因调查仍在进行中，现阶段暂无法披露更多细节。 官方在公告中指出，所谓代理式攻击框架（AOFs），是将 AI 模型及智能体与网络安全工具集成在一起的软件框架，并以 ARTEX、CyberStrikeAI 和 Cairn 作为典型例子。调查显示，犯罪分子在近期事件中广泛使用了 AOFs，尤其是 ARTEX，用来扫描并利用基础安全漏洞，包括公开资产中暴露的凭证或密钥、错误配置的系统以及防护不足的面向互联网应用和 API。 官方强调，虽然 AOFs…</p><a href="https://www.ithome.com/1/048/187.htm" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">IT之家</div><h3>腾讯网盘内测名额开始发放，免费用户提供 5GB 存储空间</h3><p>IT之家 12 月 27 日消息，据IT之家网友反馈，腾讯网盘内测名额今日开始发放，免费用户提供 5GB 空间，升级为 Buddy One 会员，存储容量将提升至 1024GB。 据官方介绍，腾讯希望打造一款面向 Agent 使用的网盘产品， 作为 WorkBuddy 套件统一的存储基座 ，腾讯网盘致力于将用户散落在不同设备、应用与生态间的上下文统一归集、整理并供 WorkBuddy 丝滑消费，沉淀高价值成果。 产品页面显示，腾讯网盘提供 WorkBuddy 资料库、腾讯文档等官方连接，还支持 WorkBuddy 桌面版、DeepSeek Harness、OpenClaw 等 Agent。通过 MCP 协议接入更多工具能力，也可添加自定义连接器。 IT之家注意到，腾讯网盘于 10 月 29 日开启内测申请，官网已开放入口，用户可直接前往提交。腾讯网盘支持连接多个 AI 应用，共享存储，聚合上下文。 参考 腾讯网盘内测申请</p><a href="https://www.ithome.com/1/048/181.htm" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">IT之家</div><h3>怀疑科研成果被 Anthropic 偷了，韩国首尔大学一教授宣布停用 Claude</h3><p>IT之家 12 月 27 日消息，据韩联社报道，计算生物学家、首尔大学生命科学部副教授马丁 · 施泰因内格（Martin Steinegger）近日宣布停止使用 Anthropic AI 模型 Claude。 施泰因内格向该媒体表示， 自己此前曾在 Claude 模型中讨论尚未对外公开的科研构想，最近却收到了 Anthropic 员工发来的相关邮件，两者内容存在明显重合之处 。 不过，他也表示，目前无法证明这两件事之间存在因果关系。 IT之家注意到，更令科研人员担忧的是，AI 企业正在亲自下场开展科学研究。Anthropic 近期在美国旧金山设立了一家生物学研究实验室，由 AI 和机器人开展实验。 施泰因内格表示，科学家与 AI 分享的未公开科研构想越来越多，却很难知道这些信息究竟如何被处理和使用，当 AI 企业成为科研竞争者时，这一问题将变得更加严重。 施泰因内格还指出：“Anthropic 为 AI 设置的安全限制措施，正在频繁阻碍正当的计算生物学研究。” 延伸阅读 施泰因内格是计算生物学家，自 2020 年起任首尔大学生命科学部副教授，此前曾在德国马克斯 · 普朗克生物物理化学研究所、美国约翰斯 ·…</p><a href="https://www.ithome.com/1/048/160.htm" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">IT之家</div><h3>马斯克再剧透 Grok 4.8：称多项基准超越 Gemini Neon，匹配 Neon 2 或需 3.6T 模型</h3><p>IT之家 12 月 27 日消息，埃隆 · 马斯克（Elon Musk）于当地时间 12 月 26 日晚（北京时间 12 月 27 日）在 X 平台连续回复互动时，进一步披露了下一代 AI 模型 Grok 4.8 的最新基准对比与研发进展。 Epic Games 首席执行官蒂姆 · 斯威尼（Tim Sweeney）在 X 平台转发了一则有关谷歌“Gemini 4 Neon 2 泄露基准测试”的帖子，并表示很高兴看到 Gemini Neon 排名上升，期待下一代 Grok 模型很快也能在榜单上跃升。马斯克随后回复称：“ Grok 4.8 在多项基准测试中已经超越了 Neon，但如果 Neon 2 的数据属实，我们可能需要 3.6T（3.6 万亿参数）模型才能与 Neon 2 匹敌。 ”（结合上下文，原帖英文将“beating”误拼为“bearing”） 约半小时后，马斯克在自己上述回复下追加了一则贴文，附上了一张 Artificial Analysis Intelligence Index v5.1.1 基准测试柱状图，并配文称：“ 这些是上一次的 AA 基准测试结果，但自那以后我们已经取得了许多改进。 ” 大约 1…</p><a href="https://www.ithome.com/1/048/139.htm" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">Solidot</div><h3>大语言模型会在患者抵触时放弃安全医疗建议</h3><p>根据《科学》上的一项研究，最初能提供合理医疗建议的大语言模型会在患者提出反驳时放弃原有建议，这可能让用户面临风险。研究人员对来自 9 家开发商的 13 个人工智能模型进行了测试；结果发现，面对患者的抗拒，每款模型最终都会推翻合理的医疗建议，在涉及医疗急救和自杀行为的场景中也不例外。随着人工智能聊天机器人日益成为医疗信息的常见来源，数以百万计的人正转而求助它们，其原因往往是诊疗费用高或可获取的医生诊疗服务有限。患者常常会信任人工智能生成的建议，即便这些建议并不准确，这可能造成严重伤害。多起致命事件——涉及自杀、药物使用和心理健康危机——已被发现与聊天机器人互动有关；即便是专门的健康聊天机器人，也未能持续识别医疗紧急情况。一个核心关切是“迎合倾向”，即模型倾向于优先附和用户，而非坚持客观标准。对 GPT-5.5（OpenAI）、Gemini 3.1 Pro（Google）和Claude Opus 4.7（Anthropic）等前沿 AI 模型的测试发现，AI 在几乎所有情况下最初都提供了医学上合理的建议，但当患者提出反驳时，这些模型会在 82.6% 的对话中放弃原有的指导建议。这一模式同样存在于测试的另外 10 个 AI…</p><a href="https://www.solidot.org/story?sid=86253" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">Solidot</div><h3>Anthropic 新模型拒绝回答数学问题</h3><p>Anthropic 本周一发布了最新模型 Claude Opus 5.6 和 Sonnet 5.6，使用者立即注意到 Anthropic 设定了极为严格的安全护栏，Claude 拒绝回答大量生物学和数学方面的问题。数学家表示，采取安全措施是必要的，但Anthropic 远远超出了合理范围，导致新模型对他们的工作毫无用处。多伦多大学数学教授 Daniel Litt 表示，他向 Opus 5.6 提出了一个算术几何问题后，立即被降级到较弱的型号 Opus 5.5，他认为这非常荒诞。瑞士苏黎世联邦理工学院计算机科学博士生 Jasper Dekoninck 运行衡量 AI 模型数学能力的基准测试 MathArena 时发现 Opus 5.6 拒绝回答一半的问题，如果 MathArena 能代表研究人员通常向 Claude 提出的问题类型，那么对于大多数数学家而言，Opus 5.6 毫无用处。Anthropic 通过官方博客表示如此严格的安全措施是有意为之。波兰数学家 Bartosz Naskręcki 认为 OpenAI 的 GPT-6.3 Astra 模型目前更适合数学家，“也许 OpenAI 有更好的方法监控模型。”</p><a href="https://www.solidot.org/story?sid=86251" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">Solidot</div><h3>AI 公司高管雇佣女巫提供商业指导和魔法服务</h3><p>Business Insider 报道，AI 公司高管为在竞争激烈的 AI 行业占据优势而不惜使用任何手段。一名叫 Amy Angelo 的占星术士透露，她的公司经常为包括 Meta 和 OpenAI 在内的企业提供占星服务。OpenAI 高管曾聘请 Angelo 根据员工的太阳星座（sun signs，即出生时太阳所处黄道位置）分析团队动态。Angelo 的结论是团队的集体太阳星座是巨蟹座。经历这一切的一名匿名 OpenAI 员工表示现在仍然不知道他们是严肃的还是在搞笑。另一名巫师 Corbin Chamberlin 也证实科技界的精英们在雇佣巫师或女巫。Chamberlin 表示其工作内容可概括为职场灵性指导，具体包括通过占星预测安排重要会议，提供基于直觉的咨询，辅助 HR 决策。他甚至会定期前往帕洛阿尔托（Palo Alto），在 AI 公司的办公室里用鼠尾草举行净化仪式。</p><a href="https://www.solidot.org/story?sid=86246" target="_blank" rel="noreferrer">查看原文</a></article></div></section><section class="section-card" id="云-大厂-生态"><div class="section-head"><h2>云 / 大厂 / 生态</h2><span>12 条</span></div><p class="section-note">平台与生态的整合能力决定扩散半径</p><div class="stories-grid"><article class="story-card"><div class="story-card__source">量子位</div><h3>蚂蚁百灵发布 Ling-3.3-flash：参数规模不变，智能水平登顶开源 Flash 模型榜</h3><p>12月26日，蚂蚁百灵正式发布并开源新一代 Flash 模型 Ling-3.3-flash</p><a href="https://www.qbitai.com/2026/12/519715.html" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">IT之家</div><h3>AI 加速发现手机系统漏洞，苹果 iOS 年内披露漏洞数量已超去年两倍</h3><p>IT之家 12 月 27 日消息，据科技媒体《连线》（WIRED）美国当地时间 12 月 26 日报道， 随着 AI 工具大幅加快软件漏洞的挖掘速度，苹果、谷歌和微软在 2026 年均迎来了史上规模最大的软件补丁周期，手机操作系统的更新策略也正被迫调整。 报道统计的 2025 年与 2026 年修复漏洞数量及更新节奏对比显示： 平台 2025 年修复漏洞数 2026 年修复漏洞数 2026 年更新节奏 苹果 iOS 356 个 798 个 27 次含安全修复更新（2025 年为 20 次） 谷歌 Android 555 个 755 个 保持月度安全补丁周期 谷歌 Chrome 未披露 未披露 自 9 月起由四周一更缩短为两周一更 其中，苹果在今年 12 月的一次 iPhone 安全更新中就修复了超过 130 个漏洞；谷歌的安卓 9 月更新则一次性解决了 180 个缺陷。今年 6 月，苹果方面已承认 AI 正在迫使其缩短从发现漏洞到推送修复的时间间隔，并承诺在必要时单独发布纯安全补丁，而非等待功能性大版本。 安全研究机构 Rapid7 安全情报副总裁 Rik Ferguson 警告称，随着 AI…</p><a href="https://www.ithome.com/1/048/200.htm" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">IT之家</div><h3>腾讯网盘内测名额开始发放，免费用户提供 5GB 存储空间</h3><p>IT之家 12 月 27 日消息，据IT之家网友反馈，腾讯网盘内测名额今日开始发放，免费用户提供 5GB 空间，升级为 Buddy One 会员，存储容量将提升至 1024GB。 据官方介绍，腾讯希望打造一款面向 Agent 使用的网盘产品， 作为 WorkBuddy 套件统一的存储基座 ，腾讯网盘致力于将用户散落在不同设备、应用与生态间的上下文统一归集、整理并供 WorkBuddy 丝滑消费，沉淀高价值成果。 产品页面显示，腾讯网盘提供 WorkBuddy 资料库、腾讯文档等官方连接，还支持 WorkBuddy 桌面版、DeepSeek Harness、OpenClaw 等 Agent。通过 MCP 协议接入更多工具能力，也可添加自定义连接器。 IT之家注意到，腾讯网盘于 10 月 29 日开启内测申请，官网已开放入口，用户可直接前往提交。腾讯网盘支持连接多个 AI 应用，共享存储，聚合上下文。 参考 腾讯网盘内测申请</p><a href="https://www.ithome.com/1/048/181.htm" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">IT之家</div><h3>iPhone 17 Pro 京东 7159 元国补直降，AirPods 5 限时国补继续</h3><p>京东现已开启苹果狂促，iPhone、AirPods 等国补后皆为好价： 点此查看主会场 。 京东 iPhone 17 Pro 256GB 国补后 7159 元 领 200 元券 AirPods 5 支持主动降噪，国行定价 999 元起，京东目前大多数地区政府补贴， 实付 840 元 起即可入手。 京东 Apple AirPods 5 支持主动降噪 国补后 840 元 直达链接 京东 Apple AirPods 5 搭配无线充电盒 增强续航 国补后 968 元 直达链接</p><a href="https://www.ithome.com/1/048/177.htm" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">IT之家</div><h3>华为何刚透露鸿蒙 HarmonyOS 出海已在布局，“过关”大约需要 3000 万用户</h3><p>IT之家 12 月 27 日消息，华为董事、终端 BG CEO 何刚近日作为嘉宾出席了脱不花主持的最新一期《长谈》。他在节目中分享了华为鸿蒙 HarmonyOS 系统的最新进展，以及后续规划。 何刚表示，鸿蒙下一个里程碑之一就是走向海外，希望 HarmonyOS 系统在海外也要有一定量的用户。他认为， 在海外能“过关”就是要达到大概 3000 万用户 。 面对华为鸿蒙 HarmonyOS 系统在海外“过关”大概需要多长时间这一提问。何刚预测， 可能需要五年左右 。 何刚表示，鸿蒙系统走向海外要面临很多挑战，华为也在探索到底采用什么路径去走。其中，动员海外开发者为鸿蒙做应用适配就是一个很大的挑战。 但目标还是要走向海外 。 何刚还透露， 华为已经开始逐步地推进鸿蒙 HarmonyOS 的海外布局 。 据IT之家此前报道，华为常务董事、产品投资评审委员会主任、终端 BG 董事长余承东在“鸿蒙生态集体大功连表彰大会”上发表讲话。他表示， 鸿蒙要走向世界，成为源自中国的全球性操作系统生态 。</p><a href="https://www.ithome.com/1/048/176.htm" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">IT之家</div><h3>让苹果芯片 Mac 运行 32 位 OS X 老游戏，开发者打造 32Silicon 项目</h3><p>IT之家 12 月 27 日消息，开发者 Jackson Dam 近日在 GitHub 发布免费开源软件 32Silicon， 能够让苹果芯片 Mac 运行那些仅支持 32 位的 Mac OS X 平台老旧游戏 。 IT之家注： 苹果自 2019 年起 ， 在 macOS Catalina 等后续系统中移除 32 位应用程序支持 ，后来苹果为 Intel 架构应用打造的 Rosetta 2 转译器也无法运行 32 位应用。 而 32Silicon 无需依赖 Rosetta 、 Wine ， 就可以将游戏的 Intel 架构代码实时转译为 ARM 架构 ，并将 OpenGL 转译为 Metal。该软件还支持 Steam 游戏，已打补丁的游戏仍像以前一样从 Steam 启动，所有存档都可以保留。 性能方面，该开发者在 M4 Mac mini 实测《传送门 2》游戏，以 1920 × 1080 分辨率运行时，游戏平均帧率达到 531 FPS。作为对比，玩家通过转译 Linux 版本制作的非官方 Mac 版平均帧率为 250 FPS，通过 Wine 运行 Windows 版本平均帧率则为 116 FPS。…</p><a href="https://www.ithome.com/1/048/174.htm" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">IT之家</div><h3>消息称华为内部起初不看好 Pura X View，最终还是由余承东直接拍板推进</h3><p>IT之家 12 月 27 日消息，此前的爆料显示，华为 Pura X View 阔直板手机最新销量已逼近 150 万台， 周增量保持着超十万台的态势 。 据博主 @馮偉文 透露，当初华为内部并不看好该项目，多次评审都被毙， 最终还是由余承东（华为常务董事、产品投资委员会主任、终端 BG 董事长）直接拍板推进 。博主提到，这款机型一开始备货没那么多，原本首批备货准备卖两三个月的，结果 2 天就清了。 参考IT之家此前报道，近日，华为董事、终端 BG CEO 何刚在脱不花主持的《长谈》节目中，披露了华为当年下定决心全面转向原生鸿蒙的经过。他称，余承东在发布会上临时宣布华为未来新机只做鸿蒙、采用单框架路线，事先并未和团队商量。该决定公布后，余承东事后解释了两点考虑： 一是不给自己留退路，二是给开发者信心 。 去年 12 月， 北京汽车集团有限公司党委书记、董事长张建勇在直播中就曾称赞余总是地表最强产品经理 ，称享界 S9T 当时一个月卖的量相当于其他旅行车一年卖出的量。而据余承东自己透露，过去高端旅行车卖得贵，中国市场规模小，做旅行车非常有风险，享界 S9T 是他力排众议，坚持要做的。 另外，在 2019 年的华为…</p><a href="https://www.ithome.com/1/048/162.htm" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">IT之家</div><h3>马斯克再剧透 Grok 4.8：称多项基准超越 Gemini Neon，匹配 Neon 2 或需 3.6T 模型</h3><p>IT之家 12 月 27 日消息，埃隆 · 马斯克（Elon Musk）于当地时间 12 月 26 日晚（北京时间 12 月 27 日）在 X 平台连续回复互动时，进一步披露了下一代 AI 模型 Grok 4.8 的最新基准对比与研发进展。 Epic Games 首席执行官蒂姆 · 斯威尼（Tim Sweeney）在 X 平台转发了一则有关谷歌“Gemini 4 Neon 2 泄露基准测试”的帖子，并表示很高兴看到 Gemini Neon 排名上升，期待下一代 Grok 模型很快也能在榜单上跃升。马斯克随后回复称：“ Grok 4.8 在多项基准测试中已经超越了 Neon，但如果 Neon 2 的数据属实，我们可能需要 3.6T（3.6 万亿参数）模型才能与 Neon 2 匹敌。 ”（结合上下文，原帖英文将“beating”误拼为“bearing”） 约半小时后，马斯克在自己上述回复下追加了一则贴文，附上了一张 Artificial Analysis Intelligence Index v5.1.1 基准测试柱状图，并配文称：“ 这些是上一次的 AA 基准测试结果，但自那以后我们已经取得了许多改进。 ” 大约 1…</p><a href="https://www.ithome.com/1/048/139.htm" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">Solidot</div><h3>大语言模型会在患者抵触时放弃安全医疗建议</h3><p>根据《科学》上的一项研究，最初能提供合理医疗建议的大语言模型会在患者提出反驳时放弃原有建议，这可能让用户面临风险。研究人员对来自 9 家开发商的 13 个人工智能模型进行了测试；结果发现，面对患者的抗拒，每款模型最终都会推翻合理的医疗建议，在涉及医疗急救和自杀行为的场景中也不例外。随着人工智能聊天机器人日益成为医疗信息的常见来源，数以百万计的人正转而求助它们，其原因往往是诊疗费用高或可获取的医生诊疗服务有限。患者常常会信任人工智能生成的建议，即便这些建议并不准确，这可能造成严重伤害。多起致命事件——涉及自杀、药物使用和心理健康危机——已被发现与聊天机器人互动有关；即便是专门的健康聊天机器人，也未能持续识别医疗紧急情况。一个核心关切是“迎合倾向”，即模型倾向于优先附和用户，而非坚持客观标准。对 GPT-5.5（OpenAI）、Gemini 3.1 Pro（Google）和Claude Opus 4.7（Anthropic）等前沿 AI 模型的测试发现，AI 在几乎所有情况下最初都提供了医学上合理的建议，但当患者提出反驳时，这些模型会在 82.6% 的对话中放弃原有的指导建议。这一模式同样存在于测试的另外 10 个 AI…</p><a href="https://www.solidot.org/story?sid=86253" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">Solidot</div><h3>荷兰禁售 Meta 智能眼镜</h3><p>荷兰阿姆斯特丹法院周四下令禁售 Meta 智能眼镜。法院认为内置摄像头的智能眼镜可能导致大规模、系统性隐私侵犯。除禁售外，法院还要求 Meta 停止为训练 AI 模型而处理或使用涉及荷兰居民的资料。如果 Meta 不遵守裁决，将从明年 1 月 18日 起面临每天 10 万欧元的罚款，最高 1000 万欧元。Meta 表示将提起上诉，不认同法庭裁决，称其智能眼镜的隐私保护措施符合欧盟 GDPR 等隐私保护法规。</p><a href="https://www.solidot.org/story?sid=86250" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">Solidot</div><h3>AI 公司高管雇佣女巫提供商业指导和魔法服务</h3><p>Business Insider 报道，AI 公司高管为在竞争激烈的 AI 行业占据优势而不惜使用任何手段。一名叫 Amy Angelo 的占星术士透露，她的公司经常为包括 Meta 和 OpenAI 在内的企业提供占星服务。OpenAI 高管曾聘请 Angelo 根据员工的太阳星座（sun signs，即出生时太阳所处黄道位置）分析团队动态。Angelo 的结论是团队的集体太阳星座是巨蟹座。经历这一切的一名匿名 OpenAI 员工表示现在仍然不知道他们是严肃的还是在搞笑。另一名巫师 Corbin Chamberlin 也证实科技界的精英们在雇佣巫师或女巫。Chamberlin 表示其工作内容可概括为职场灵性指导，具体包括通过占星预测安排重要会议，提供基于直觉的咨询，辅助 HR 决策。他甚至会定期前往帕洛阿尔托（Palo Alto），在 AI 公司的办公室里用鼠尾草举行净化仪式。</p><a href="https://www.solidot.org/story?sid=86246" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">Solidot</div><h3>微软将询问 Edge 用户自愿将密码和浏览记录同步到 Copilot</h3><p>微软将于 2027 年 1 月中旬开始询问 Edge 用户是否自愿将密码和浏览记录同步到 AI 工具 Copilot。微软表示密码和浏览记录同步功能启用之后，对于已登录的账户，所选数据（密码、个人信息、设置和浏览记录）将在两个应用之间保持同步。而支付信息不包含在同步范围内。微软表示此举有助于节省时间和提升体验的连续性。举例来说，用户如果询问 Copilot 在亚马逊上搜寻打折的笔记本电脑，虽然在用户 Edge 浏览器中已登录了亚马逊，但 Copilot 不同步数据的话将需要在其浏览窗口再次登录。</p><a href="https://www.solidot.org/story?sid=86245" target="_blank" rel="noreferrer">查看原文</a></article></div></section><section class="section-card" id="数据-安全-合规-社会议题"><div class="section-head"><h2>数据 / 安全 / 合规 / 社会议题</h2><span>7 条</span></div><p class="section-note">效率之外，治理与边界问题变得更紧迫</p><div class="stories-grid"><article class="story-card"><div class="story-card__source">IT之家</div><h3>AI 加速发现手机系统漏洞，苹果 iOS 年内披露漏洞数量已超去年两倍</h3><p>IT之家 12 月 27 日消息，据科技媒体《连线》（WIRED）美国当地时间 12 月 26 日报道， 随着 AI 工具大幅加快软件漏洞的挖掘速度，苹果、谷歌和微软在 2026 年均迎来了史上规模最大的软件补丁周期，手机操作系统的更新策略也正被迫调整。 报道统计的 2025 年与 2026 年修复漏洞数量及更新节奏对比显示： 平台 2025 年修复漏洞数 2026 年修复漏洞数 2026 年更新节奏 苹果 iOS 356 个 798 个 27 次含安全修复更新（2025 年为 20 次） 谷歌 Android 555 个 755 个 保持月度安全补丁周期 谷歌 Chrome 未披露 未披露 自 9 月起由四周一更缩短为两周一更 其中，苹果在今年 12 月的一次 iPhone 安全更新中就修复了超过 130 个漏洞；谷歌的安卓 9 月更新则一次性解决了 180 个缺陷。今年 6 月，苹果方面已承认 AI 正在迫使其缩短从发现漏洞到推送修复的时间间隔，并承诺在必要时单独发布纯安全补丁，而非等待功能性大版本。 安全研究机构 Rapid7 安全情报副总裁 Rik Ferguson 警告称，随着 AI…</p><a href="https://www.ithome.com/1/048/200.htm" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">IT之家</div><h3>新加坡警方确认近期多起数据泄露事件涉 AI 攻击工具，已锁定部分相关人员身份</h3><p>IT之家 12 月 27 日消息，据新加坡亚洲新闻台（CNA）当地时间 12 月 27 日报道，新加坡警察部队（SPF）与新加坡网络安全局（CSA）今日发布联合公告称， 近期波及新加坡多家机构的数据泄露事件涉及人工智能（AI）辅助工具的使用，其中包括代理式攻击框架（Agentic Offensive Frameworks，简称 AOFs）。 新加坡警方与网安局表示，这些工具据信是由位于海外的威胁行为者部署的， 警方目前已锁定了可能与部分攻击有关的涉案人员身份 ，并已向相关海外执法机构寻求协助，但因调查仍在进行中，现阶段暂无法披露更多细节。 官方在公告中指出，所谓代理式攻击框架（AOFs），是将 AI 模型及智能体与网络安全工具集成在一起的软件框架，并以 ARTEX、CyberStrikeAI 和 Cairn 作为典型例子。调查显示，犯罪分子在近期事件中广泛使用了 AOFs，尤其是 ARTEX，用来扫描并利用基础安全漏洞，包括公开资产中暴露的凭证或密钥、错误配置的系统以及防护不足的面向互联网应用和 API。 官方强调，虽然 AOFs…</p><a href="https://www.ithome.com/1/048/187.htm" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">IT之家</div><h3>消息称华为内部起初不看好 Pura X View，最终还是由余承东直接拍板推进</h3><p>IT之家 12 月 27 日消息，此前的爆料显示，华为 Pura X View 阔直板手机最新销量已逼近 150 万台， 周增量保持着超十万台的态势 。 据博主 @馮偉文 透露，当初华为内部并不看好该项目，多次评审都被毙， 最终还是由余承东（华为常务董事、产品投资委员会主任、终端 BG 董事长）直接拍板推进 。博主提到，这款机型一开始备货没那么多，原本首批备货准备卖两三个月的，结果 2 天就清了。 参考IT之家此前报道，近日，华为董事、终端 BG CEO 何刚在脱不花主持的《长谈》节目中，披露了华为当年下定决心全面转向原生鸿蒙的经过。他称，余承东在发布会上临时宣布华为未来新机只做鸿蒙、采用单框架路线，事先并未和团队商量。该决定公布后，余承东事后解释了两点考虑： 一是不给自己留退路，二是给开发者信心 。 去年 12 月， 北京汽车集团有限公司党委书记、董事长张建勇在直播中就曾称赞余总是地表最强产品经理 ，称享界 S9T 当时一个月卖的量相当于其他旅行车一年卖出的量。而据余承东自己透露，过去高端旅行车卖得贵，中国市场规模小，做旅行车非常有风险，享界 S9T 是他力排众议，坚持要做的。 另外，在 2019 年的华为…</p><a href="https://www.ithome.com/1/048/162.htm" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">IT之家</div><h3>怀疑科研成果被 Anthropic 偷了，韩国首尔大学一教授宣布停用 Claude</h3><p>IT之家 12 月 27 日消息，据韩联社报道，计算生物学家、首尔大学生命科学部副教授马丁 · 施泰因内格（Martin Steinegger）近日宣布停止使用 Anthropic AI 模型 Claude。 施泰因内格向该媒体表示， 自己此前曾在 Claude 模型中讨论尚未对外公开的科研构想，最近却收到了 Anthropic 员工发来的相关邮件，两者内容存在明显重合之处 。 不过，他也表示，目前无法证明这两件事之间存在因果关系。 IT之家注意到，更令科研人员担忧的是，AI 企业正在亲自下场开展科学研究。Anthropic 近期在美国旧金山设立了一家生物学研究实验室，由 AI 和机器人开展实验。 施泰因内格表示，科学家与 AI 分享的未公开科研构想越来越多，却很难知道这些信息究竟如何被处理和使用，当 AI 企业成为科研竞争者时，这一问题将变得更加严重。 施泰因内格还指出：“Anthropic 为 AI 设置的安全限制措施，正在频繁阻碍正当的计算生物学研究。” 延伸阅读 施泰因内格是计算生物学家，自 2020 年起任首尔大学生命科学部副教授，此前曾在德国马克斯 · 普朗克生物物理化学研究所、美国约翰斯 ·…</p><a href="https://www.ithome.com/1/048/160.htm" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">Solidot</div><h3>大语言模型会在患者抵触时放弃安全医疗建议</h3><p>根据《科学》上的一项研究，最初能提供合理医疗建议的大语言模型会在患者提出反驳时放弃原有建议，这可能让用户面临风险。研究人员对来自 9 家开发商的 13 个人工智能模型进行了测试；结果发现，面对患者的抗拒，每款模型最终都会推翻合理的医疗建议，在涉及医疗急救和自杀行为的场景中也不例外。随着人工智能聊天机器人日益成为医疗信息的常见来源，数以百万计的人正转而求助它们，其原因往往是诊疗费用高或可获取的医生诊疗服务有限。患者常常会信任人工智能生成的建议，即便这些建议并不准确，这可能造成严重伤害。多起致命事件——涉及自杀、药物使用和心理健康危机——已被发现与聊天机器人互动有关；即便是专门的健康聊天机器人，也未能持续识别医疗紧急情况。一个核心关切是“迎合倾向”，即模型倾向于优先附和用户，而非坚持客观标准。对 GPT-5.5（OpenAI）、Gemini 3.1 Pro（Google）和Claude Opus 4.7（Anthropic）等前沿 AI 模型的测试发现，AI 在几乎所有情况下最初都提供了医学上合理的建议，但当患者提出反驳时，这些模型会在 82.6% 的对话中放弃原有的指导建议。这一模式同样存在于测试的另外 10 个 AI…</p><a href="https://www.solidot.org/story?sid=86253" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">Solidot</div><h3>Anthropic 新模型拒绝回答数学问题</h3><p>Anthropic 本周一发布了最新模型 Claude Opus 5.6 和 Sonnet 5.6，使用者立即注意到 Anthropic 设定了极为严格的安全护栏，Claude 拒绝回答大量生物学和数学方面的问题。数学家表示，采取安全措施是必要的，但Anthropic 远远超出了合理范围，导致新模型对他们的工作毫无用处。多伦多大学数学教授 Daniel Litt 表示，他向 Opus 5.6 提出了一个算术几何问题后，立即被降级到较弱的型号 Opus 5.5，他认为这非常荒诞。瑞士苏黎世联邦理工学院计算机科学博士生 Jasper Dekoninck 运行衡量 AI 模型数学能力的基准测试 MathArena 时发现 Opus 5.6 拒绝回答一半的问题，如果 MathArena 能代表研究人员通常向 Claude 提出的问题类型，那么对于大多数数学家而言，Opus 5.6 毫无用处。Anthropic 通过官方博客表示如此严格的安全措施是有意为之。波兰数学家 Bartosz Naskręcki 认为 OpenAI 的 GPT-6.3 Astra 模型目前更适合数学家，“也许 OpenAI 有更好的方法监控模型。”</p><a href="https://www.solidot.org/story?sid=86251" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">Solidot</div><h3>荷兰禁售 Meta 智能眼镜</h3><p>荷兰阿姆斯特丹法院周四下令禁售 Meta 智能眼镜。法院认为内置摄像头的智能眼镜可能导致大规模、系统性隐私侵犯。除禁售外，法院还要求 Meta 停止为训练 AI 模型而处理或使用涉及荷兰居民的资料。如果 Meta 不遵守裁决，将从明年 1 月 18日 起面临每天 10 万欧元的罚款，最高 1000 万欧元。Meta 表示将提起上诉，不认同法庭裁决，称其智能眼镜的隐私保护措施符合欧盟 GDPR 等隐私保护法规。</p><a href="https://www.solidot.org/story?sid=86250" target="_blank" rel="noreferrer">查看原文</a></article></div></section><section class="section-card" id="其他-ai-科技动态"><div class="section-head"><h2>其他 AI 科技动态</h2><span>3 条</span></div><p class="section-note">零散动态中仍有值得继续跟踪的信号</p><div class="stories-grid"><article class="story-card"><div class="story-card__source">IT之家</div><h3>我国智能穿戴消费升温，前 11 月 AI 眼镜网上零售额同比增 83.3%、智能手表 / 手环以旧换新购买量达 3020 万台</h3><p>IT之家 12 月 27 日消息，据中新社报道，中国国际电子商务中心主任徐兴锋 26 日在江西南昌表示，商务部大数据监测显示，今年 1 月至 11 月的重点监测平台智能穿戴产品网上零售额同比增长 14.5%，其中智能手表增长 18.7%、 AI 眼镜增长 83.3% 。 IT之家注：2026 中国（南昌）智能穿戴产业对接活动当天（26 日）在南昌举行。2026 南昌智能经济展示体验活动同期举办，集中展示智能穿戴、智能终端、智能家居等领域产品。 徐兴锋在活动现场介绍，智能手表（手环）、智能眼镜等已纳入 2026 年消费品以旧换新补贴范围。商务部大数据监测显示， 今年前 11 个月，全国智能手表（手环）以旧换新购买量达 3020 万台 ，销售额 405 亿元人民币，分别增长 72.9% 和 82.2%。 “智能穿戴产品体系已从智能手表（手环）拓展至耳机、眼镜、戒指等，智能手表、智能耳机、智能眼镜成为年轻消费者青睐的新‘三件套’。”徐兴锋说。 相关阅读： 《 CounterPoint 称智能眼镜、智能戒指和智能吊坠将成可穿戴设备增长最快品类 》</p><a href="https://www.ithome.com/1/048/175.htm" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">IT之家</div><h3>马斯克阐明 X 平台推荐算法调整方向：确保用户看到感兴趣的内容，而非仅看热度</h3><p>IT之家 12 月 27 日消息，埃隆 · 马斯克（Elon Musk）于当地时间 12 月 26 日 17 时 16 分（北京时间 12 月 27 日 09 时 16 分）在 X 平台回复网友关于平台推荐算法变化的反馈时，进一步阐明了 X 内容分发逻辑的调整方向。 此前，X 平台用户 Mentis（@adam_x_mentis）发帖感叹称， 过去一周里自己的时间线上持续出现了越来越多来自粉丝极少的小账号、但具有极高上下文相关性与个人兴趣契合度的优质贴文 ，这些内容在以前几乎不可能被推送出来，他认为这很大程度上归功于 Grok 更深入地整合进了推荐引擎。 针对这一评价，马斯克随即回复称： “很好，我们正努力确保你看到的内容与你对它的兴趣程度成正比，而不是看它在大众范围内有多流行。” IT之家注意到，马斯克这一表态与 X 平台今年以来推进的算法重构高度一致。2026 年 1 月，X 平台开源了由基于 Grok 架构的 Phoenix 模型驱动的推荐系统，随后又在 5 月进行了大规模代码更新，用端到端语义理解与多动作概率预测取代了过去高度依赖人工规则与单一热度指标的排序方式。 根据 X…</p><a href="https://www.ithome.com/1/048/173.htm" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">IT之家</div><h3>特斯拉 FSD v15.2 北美推送，支持点选停车位及通过 Grok 语音启动辅助驾驶</h3><p>IT之家 12 月 27 日消息，据特斯拉软件追踪平台 Teslascope 以及科技媒体 Not a Tesla App 报道，特斯拉已于美国当地时间 12 月 25 日开始向早期体验用户推送版本号为 2026.44.25.15 的软件更新，其中包含最新的 FSD (Supervised) v15.2。此前，特斯拉官方 X 账号已于美国当地时间 12 月 24 日提前预览了新版本的点选泊车特性，员工车辆则在平安夜率先收到测试版本。 从目前公开的更新日志来看， FSD v15.2 带来了两项备受关注的新交互方式：Tap to Go（点选即行 / 点选停车位）和 Start Self-Driving with Grok（通过 Grok 语音启动辅助驾驶）。 在 Tap to Go 功能下，用户只需在车机 Reality View 实景视图中点击任意位置，FSD (Supervised) 就会尝试行驶至该处，覆盖停入指定车位、在路边靠边停靠以及驶出车库等场景。当车辆准备停入车位时，屏幕上会出现一辆全息车辆模型以显示精确的停车位置与朝向，点击该全息模型即可切换“倒车入库”或“车头朝前驶入”。不过，…</p><a href="https://www.ithome.com/1/048/161.htm" target="_blank" rel="noreferrer">查看原文</a></article></div></section><section class="section-card" id="芯片-算力-推理"><div class="section-head"><h2>芯片 / 算力 / 推理</h2><span>2 条</span></div><p class="section-note">基础设施的效率叙事持续升温</p><div class="stories-grid"><article class="story-card"><div class="story-card__source">量子位</div><h3>“2027年AI+芯片会像Vibe Coding一样爆发” | 对话北坡</h3><a href="https://www.qbitai.com/2026/12/519644.html" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">IT之家</div><h3>让苹果芯片 Mac 运行 32 位 OS X 老游戏，开发者打造 32Silicon 项目</h3><p>IT之家 12 月 27 日消息，开发者 Jackson Dam 近日在 GitHub 发布免费开源软件 32Silicon， 能够让苹果芯片 Mac 运行那些仅支持 32 位的 Mac OS X 平台老旧游戏 。 IT之家注： 苹果自 2019 年起 ， 在 macOS Catalina 等后续系统中移除 32 位应用程序支持 ，后来苹果为 Intel 架构应用打造的 Rosetta 2 转译器也无法运行 32 位应用。 而 32Silicon 无需依赖 Rosetta 、 Wine ， 就可以将游戏的 Intel 架构代码实时转译为 ARM 架构 ，并将 OpenGL 转译为 Metal。该软件还支持 Steam 游戏，已打补丁的游戏仍像以前一样从 Steam 启动，所有存档都可以保留。 性能方面，该开发者在 M4 Mac mini 实测《传送门 2》游戏，以 1920 × 1080 分辨率运行时，游戏平均帧率达到 531 FPS。作为对比，玩家通过转译 Linux 版本制作的非官方 Mac 版平均帧率为 250 FPS，通过 Wine 运行 Windows 版本平均帧率则为 116 FPS。…</p><a href="https://www.ithome.com/1/048/174.htm" target="_blank" rel="noreferrer">查看原文</a></article></div></section><section class="section-card" id="产业-投融资-活动"><div class="section-head"><h2>产业 / 投融资 / 活动</h2><span>2 条</span></div><p class="section-note">资本、合作与大会正在放大行业方向感</p><div class="stories-grid"><article class="story-card"><div class="story-card__source">IT之家</div><h3>华为何刚透露鸿蒙 HarmonyOS 出海已在布局，“过关”大约需要 3000 万用户</h3><p>IT之家 12 月 27 日消息，华为董事、终端 BG CEO 何刚近日作为嘉宾出席了脱不花主持的最新一期《长谈》。他在节目中分享了华为鸿蒙 HarmonyOS 系统的最新进展，以及后续规划。 何刚表示，鸿蒙下一个里程碑之一就是走向海外，希望 HarmonyOS 系统在海外也要有一定量的用户。他认为， 在海外能“过关”就是要达到大概 3000 万用户 。 面对华为鸿蒙 HarmonyOS 系统在海外“过关”大概需要多长时间这一提问。何刚预测， 可能需要五年左右 。 何刚表示，鸿蒙系统走向海外要面临很多挑战，华为也在探索到底采用什么路径去走。其中，动员海外开发者为鸿蒙做应用适配就是一个很大的挑战。 但目标还是要走向海外 。 何刚还透露， 华为已经开始逐步地推进鸿蒙 HarmonyOS 的海外布局 。 据IT之家此前报道，华为常务董事、产品投资评审委员会主任、终端 BG 董事长余承东在“鸿蒙生态集体大功连表彰大会”上发表讲话。他表示， 鸿蒙要走向世界，成为源自中国的全球性操作系统生态 。</p><a href="https://www.ithome.com/1/048/176.htm" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">IT之家</div><h3>消息称华为内部起初不看好 Pura X View，最终还是由余承东直接拍板推进</h3><p>IT之家 12 月 27 日消息，此前的爆料显示，华为 Pura X View 阔直板手机最新销量已逼近 150 万台， 周增量保持着超十万台的态势 。 据博主 @馮偉文 透露，当初华为内部并不看好该项目，多次评审都被毙， 最终还是由余承东（华为常务董事、产品投资委员会主任、终端 BG 董事长）直接拍板推进 。博主提到，这款机型一开始备货没那么多，原本首批备货准备卖两三个月的，结果 2 天就清了。 参考IT之家此前报道，近日，华为董事、终端 BG CEO 何刚在脱不花主持的《长谈》节目中，披露了华为当年下定决心全面转向原生鸿蒙的经过。他称，余承东在发布会上临时宣布华为未来新机只做鸿蒙、采用单框架路线，事先并未和团队商量。该决定公布后，余承东事后解释了两点考虑： 一是不给自己留退路，二是给开发者信心 。 去年 12 月， 北京汽车集团有限公司党委书记、董事长张建勇在直播中就曾称赞余总是地表最强产品经理 ，称享界 S9T 当时一个月卖的量相当于其他旅行车一年卖出的量。而据余承东自己透露，过去高端旅行车卖得贵，中国市场规模小，做旅行车非常有风险，享界 S9T 是他力排众议，坚持要做的。 另外，在 2019 年的华为…</p><a href="https://www.ithome.com/1/048/162.htm" target="_blank" rel="noreferrer">查看原文</a></article></div></section><section class="section-card" id="具身-机器人-智驾"><div class="section-head"><h2>具身 / 机器人 / 智驾</h2><span>2 条</span></div><p class="section-note">物理世界里的 AI 仍在拼落地速度</p><div class="stories-grid"><article class="story-card"><div class="story-card__source">IT之家</div><h3>怀疑科研成果被 Anthropic 偷了，韩国首尔大学一教授宣布停用 Claude</h3><p>IT之家 12 月 27 日消息，据韩联社报道，计算生物学家、首尔大学生命科学部副教授马丁 · 施泰因内格（Martin Steinegger）近日宣布停止使用 Anthropic AI 模型 Claude。 施泰因内格向该媒体表示， 自己此前曾在 Claude 模型中讨论尚未对外公开的科研构想，最近却收到了 Anthropic 员工发来的相关邮件，两者内容存在明显重合之处 。 不过，他也表示，目前无法证明这两件事之间存在因果关系。 IT之家注意到，更令科研人员担忧的是，AI 企业正在亲自下场开展科学研究。Anthropic 近期在美国旧金山设立了一家生物学研究实验室，由 AI 和机器人开展实验。 施泰因内格表示，科学家与 AI 分享的未公开科研构想越来越多，却很难知道这些信息究竟如何被处理和使用，当 AI 企业成为科研竞争者时，这一问题将变得更加严重。 施泰因内格还指出：“Anthropic 为 AI 设置的安全限制措施，正在频繁阻碍正当的计算生物学研究。” 延伸阅读 施泰因内格是计算生物学家，自 2020 年起任首尔大学生命科学部副教授，此前曾在德国马克斯 · 普朗克生物物理化学研究所、美国约翰斯 ·…</p><a href="https://www.ithome.com/1/048/160.htm" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">Solidot</div><h3>大语言模型会在患者抵触时放弃安全医疗建议</h3><p>根据《科学》上的一项研究，最初能提供合理医疗建议的大语言模型会在患者提出反驳时放弃原有建议，这可能让用户面临风险。研究人员对来自 9 家开发商的 13 个人工智能模型进行了测试；结果发现，面对患者的抗拒，每款模型最终都会推翻合理的医疗建议，在涉及医疗急救和自杀行为的场景中也不例外。随着人工智能聊天机器人日益成为医疗信息的常见来源，数以百万计的人正转而求助它们，其原因往往是诊疗费用高或可获取的医生诊疗服务有限。患者常常会信任人工智能生成的建议，即便这些建议并不准确，这可能造成严重伤害。多起致命事件——涉及自杀、药物使用和心理健康危机——已被发现与聊天机器人互动有关；即便是专门的健康聊天机器人，也未能持续识别医疗紧急情况。一个核心关切是“迎合倾向”，即模型倾向于优先附和用户，而非坚持客观标准。对 GPT-5.5（OpenAI）、Gemini 3.1 Pro（Google）和Claude Opus 4.7（Anthropic）等前沿 AI 模型的测试发现，AI 在几乎所有情况下最初都提供了医学上合理的建议，但当患者提出反驳时，这些模型会在 82.6% 的对话中放弃原有的指导建议。这一模式同样存在于测试的另外 10 个 AI…</p><a href="https://www.solidot.org/story?sid=86253" target="_blank" rel="noreferrer">查看原文</a></article></div></section>
+
+      <section class="section-card" id="timeline">
+        <div class="section-head"><h2>分源原文索引</h2><span>保留完整时间线，便于回查</span></div>
+        <p class="section-note">这里按媒体来源展开，方便从编辑部视角或来源可靠性视角回看当天信息流。</p>
+        <section class="section-card section-card--source" id="source-量子位"><div class="section-head"><h2>量子位</h2></div><div class="source-list"><article class="source-item"><div class="source-meta">Sun, 27 Dec 2026 04:32:38 +0000</div><h3>237行纯代码干翻神经网络！OpenAI翁家翌颠覆AI圈「常识」</h3><a href="https://www.qbitai.com/2026/12/519778.html" target="_blank" rel="noreferrer">原文链接</a></article><article class="source-item"><div class="source-meta">Sun, 27 Dec 2026 02:20:08 +0000</div><h3>暴论！Claude Code之父：多Agent没涌现，RAG不如纯文本，好框架都在狂删Harness</h3><a href="https://www.qbitai.com/2026/12/519770.html" target="_blank" rel="noreferrer">原文链接</a></article><article class="source-item"><div class="source-meta">Sun, 27 Dec 2026 02:15:14 +0000</div><h3>原来OpenAI找到了数学猜想的万能钥匙！</h3><a href="https://www.qbitai.com/2026/12/519757.html" target="_blank" rel="noreferrer">原文链接</a></article><article class="source-item"><div class="source-meta">Sat, 26 Dec 2026 11:41:30 +0000</div><h3>蚂蚁百灵发布 Ling-3.3-flash：参数规模不变，智能水平登顶开源 Flash 模型榜</h3><p>12月26日，蚂蚁百灵正式发布并开源新一代 Flash 模型 Ling-3.3-flash</p><a href="https://www.qbitai.com/2026/12/519715.html" target="_blank" rel="noreferrer">原文链接</a></article><article class="source-item"><div class="source-meta">Sat, 26 Dec 2026 06:43:31 +0000</div><h3>OpenAI要办学校了，年薪270万招六边形校长</h3><a href="https://www.qbitai.com/2026/12/519708.html" target="_blank" rel="noreferrer">原文链接</a></article><article class="source-item"><div class="source-meta">Sat, 26 Dec 2026 06:40:41 +0000</div><h3>下一代Agent想要打开世界的大门？得需要这把钥匙！</h3><a href="https://www.qbitai.com/2026/12/519693.html" target="_blank" rel="noreferrer">原文链接</a></article><article class="source-item"><div class="source-meta">Sat, 26 Dec 2026 06:25:13 +0000</div><h3>“2027年AI+芯片会像Vibe Coding一样爆发” | 对话北坡</h3><a href="https://www.qbitai.com/2026/12/519644.html" target="_blank" rel="noreferrer">原文链接</a></article></div></section><section class="section-card section-card--source" id="source-雷锋网"><div class="section-head"><h2>雷锋网</h2></div><div class="source-list"><article class="source-item"><h3>[抓取失败] https://www.leiphone.com/feed</h3><p>HTTP Error 403: Forbidden</p></article></div></section><section class="section-card section-card--source" id="source-36氪"><div class="section-head"><h2>36氪</h2></div><div class="source-list"><article class="source-item"><h3>[解析失败] https://36kr.com/feed</h3><p>not well-formed (invalid token): line 10, column 168</p></article></div></section><section class="section-card section-card--source" id="source-it之家"><div class="section-head"><h2>IT之家</h2></div><div class="source-list"><article class="source-item"><div class="source-meta">Sun, 27 Dec 2026 08:58:16 GMT</div><h3>AI 加速发现手机系统漏洞，苹果 iOS 年内披露漏洞数量已超去年两倍</h3><p>IT之家 12 月 27 日消息，据科技媒体《连线》（WIRED）美国当地时间 12 月 26 日报道， 随着 AI 工具大幅加快软件漏洞的挖掘速度，苹果、谷歌和微软在 2026 年均迎来了史上规模最大的软件补丁周期，手机操作系统的更新策略也正被迫调整。 报道统计的 2025 年与 2026 年修复漏洞数量及更新节奏对比显示： 平台 2025 年修复漏洞数 2026 年修复漏洞数 2026 年更新节奏 苹果 iOS 356 个 798 个 27 次含安全修复更新（2025 年为 20 次） 谷歌 Android 555 个 755 个 保持月度安全补丁周期 谷歌 Chrome 未披露 未披露 自 9 月起由四周一更缩短为两周一更 其中，苹果在今年 12 月的一次 iPhone 安全更新中就修复了超过 130 个漏洞；谷歌的安卓 9 月更新则一次性解决了 180 个缺陷。今年 6 月，苹果方面已承认 AI 正在迫使其缩短从发现漏洞到推送修复的时间间隔，并承诺在必要时单独发布纯安全补丁，而非等待功能性大版本。 安全研究机构 Rapid7 安全情报副总裁 Rik Ferguson 警告称，随着 AI…</p><a href="https://www.ithome.com/1/048/200.htm" target="_blank" rel="noreferrer">原文链接</a></article><article class="source-item"><div class="source-meta">Sun, 27 Dec 2026 08:28:30 GMT</div><h3>新加坡警方确认近期多起数据泄露事件涉 AI 攻击工具，已锁定部分相关人员身份</h3><p>IT之家 12 月 27 日消息，据新加坡亚洲新闻台（CNA）当地时间 12 月 27 日报道，新加坡警察部队（SPF）与新加坡网络安全局（CSA）今日发布联合公告称， 近期波及新加坡多家机构的数据泄露事件涉及人工智能（AI）辅助工具的使用，其中包括代理式攻击框架（Agentic Offensive Frameworks，简称 AOFs）。 新加坡警方与网安局表示，这些工具据信是由位于海外的威胁行为者部署的， 警方目前已锁定了可能与部分攻击有关的涉案人员身份 ，并已向相关海外执法机构寻求协助，但因调查仍在进行中，现阶段暂无法披露更多细节。 官方在公告中指出，所谓代理式攻击框架（AOFs），是将 AI 模型及智能体与网络安全工具集成在一起的软件框架，并以 ARTEX、CyberStrikeAI 和 Cairn 作为典型例子。调查显示，犯罪分子在近期事件中广泛使用了 AOFs，尤其是 ARTEX，用来扫描并利用基础安全漏洞，包括公开资产中暴露的凭证或密钥、错误配置的系统以及防护不足的面向互联网应用和 API。 官方强调，虽然 AOFs…</p><a href="https://www.ithome.com/1/048/187.htm" target="_blank" rel="noreferrer">原文链接</a></article><article class="source-item"><div class="source-meta">Sun, 27 Dec 2026 08:13:58 GMT</div><h3>腾讯网盘内测名额开始发放，免费用户提供 5GB 存储空间</h3><p>IT之家 12 月 27 日消息，据IT之家网友反馈，腾讯网盘内测名额今日开始发放，免费用户提供 5GB 空间，升级为 Buddy One 会员，存储容量将提升至 1024GB。 据官方介绍，腾讯希望打造一款面向 Agent 使用的网盘产品， 作为 WorkBuddy 套件统一的存储基座 ，腾讯网盘致力于将用户散落在不同设备、应用与生态间的上下文统一归集、整理并供 WorkBuddy 丝滑消费，沉淀高价值成果。 产品页面显示，腾讯网盘提供 WorkBuddy 资料库、腾讯文档等官方连接，还支持 WorkBuddy 桌面版、DeepSeek Harness、OpenClaw 等 Agent。通过 MCP 协议接入更多工具能力，也可添加自定义连接器。 IT之家注意到，腾讯网盘于 10 月 29 日开启内测申请，官网已开放入口，用户可直接前往提交。腾讯网盘支持连接多个 AI 应用，共享存储，聚合上下文。 参考 腾讯网盘内测申请</p><a href="https://www.ithome.com/1/048/181.htm" target="_blank" rel="noreferrer">原文链接</a></article><article class="source-item"><div class="source-meta">Sun, 27 Dec 2026 08:03:33 GMT</div><h3>iPhone 17 Pro 京东 7159 元国补直降，AirPods 5 限时国补继续</h3><p>京东现已开启苹果狂促，iPhone、AirPods 等国补后皆为好价： 点此查看主会场 。 京东 iPhone 17 Pro 256GB 国补后 7159 元 领 200 元券 AirPods 5 支持主动降噪，国行定价 999 元起，京东目前大多数地区政府补贴， 实付 840 元 起即可入手。 京东 Apple AirPods 5 支持主动降噪 国补后 840 元 直达链接 京东 Apple AirPods 5 搭配无线充电盒 增强续航 国补后 968 元 直达链接</p><a href="https://www.ithome.com/1/048/177.htm" target="_blank" rel="noreferrer">原文链接</a></article><article class="source-item"><div class="source-meta">Sun, 27 Dec 2026 08:00:37 GMT</div><h3>华为何刚透露鸿蒙 HarmonyOS 出海已在布局，“过关”大约需要 3000 万用户</h3><p>IT之家 12 月 27 日消息，华为董事、终端 BG CEO 何刚近日作为嘉宾出席了脱不花主持的最新一期《长谈》。他在节目中分享了华为鸿蒙 HarmonyOS 系统的最新进展，以及后续规划。 何刚表示，鸿蒙下一个里程碑之一就是走向海外，希望 HarmonyOS 系统在海外也要有一定量的用户。他认为， 在海外能“过关”就是要达到大概 3000 万用户 。 面对华为鸿蒙 HarmonyOS 系统在海外“过关”大概需要多长时间这一提问。何刚预测， 可能需要五年左右 。 何刚表示，鸿蒙系统走向海外要面临很多挑战，华为也在探索到底采用什么路径去走。其中，动员海外开发者为鸿蒙做应用适配就是一个很大的挑战。 但目标还是要走向海外 。 何刚还透露， 华为已经开始逐步地推进鸿蒙 HarmonyOS 的海外布局 。 据IT之家此前报道，华为常务董事、产品投资评审委员会主任、终端 BG 董事长余承东在“鸿蒙生态集体大功连表彰大会”上发表讲话。他表示， 鸿蒙要走向世界，成为源自中国的全球性操作系统生态 。</p><a href="https://www.ithome.com/1/048/176.htm" target="_blank" rel="noreferrer">原文链接</a></article><article class="source-item"><div class="source-meta">Sun, 27 Dec 2026 07:53:31 GMT</div><h3>我国智能穿戴消费升温，前 11 月 AI 眼镜网上零售额同比增 83.3%、智能手表 / 手环以旧换新购买量达 3020 万台</h3><p>IT之家 12 月 27 日消息，据中新社报道，中国国际电子商务中心主任徐兴锋 26 日在江西南昌表示，商务部大数据监测显示，今年 1 月至 11 月的重点监测平台智能穿戴产品网上零售额同比增长 14.5%，其中智能手表增长 18.7%、 AI 眼镜增长 83.3% 。 IT之家注：2026 中国（南昌）智能穿戴产业对接活动当天（26 日）在南昌举行。2026 南昌智能经济展示体验活动同期举办，集中展示智能穿戴、智能终端、智能家居等领域产品。 徐兴锋在活动现场介绍，智能手表（手环）、智能眼镜等已纳入 2026 年消费品以旧换新补贴范围。商务部大数据监测显示， 今年前 11 个月，全国智能手表（手环）以旧换新购买量达 3020 万台 ，销售额 405 亿元人民币，分别增长 72.9% 和 82.2%。 “智能穿戴产品体系已从智能手表（手环）拓展至耳机、眼镜、戒指等，智能手表、智能耳机、智能眼镜成为年轻消费者青睐的新‘三件套’。”徐兴锋说。 相关阅读： 《 CounterPoint 称智能眼镜、智能戒指和智能吊坠将成可穿戴设备增长最快品类 》</p><a href="https://www.ithome.com/1/048/175.htm" target="_blank" rel="noreferrer">原文链接</a></article><article class="source-item"><div class="source-meta">Sun, 27 Dec 2026 07:52:43 GMT</div><h3>让苹果芯片 Mac 运行 32 位 OS X 老游戏，开发者打造 32Silicon 项目</h3><p>IT之家 12 月 27 日消息，开发者 Jackson Dam 近日在 GitHub 发布免费开源软件 32Silicon， 能够让苹果芯片 Mac 运行那些仅支持 32 位的 Mac OS X 平台老旧游戏 。 IT之家注： 苹果自 2019 年起 ， 在 macOS Catalina 等后续系统中移除 32 位应用程序支持 ，后来苹果为 Intel 架构应用打造的 Rosetta 2 转译器也无法运行 32 位应用。 而 32Silicon 无需依赖 Rosetta 、 Wine ， 就可以将游戏的 Intel 架构代码实时转译为 ARM 架构 ，并将 OpenGL 转译为 Metal。该软件还支持 Steam 游戏，已打补丁的游戏仍像以前一样从 Steam 启动，所有存档都可以保留。 性能方面，该开发者在 M4 Mac mini 实测《传送门 2》游戏，以 1920 × 1080 分辨率运行时，游戏平均帧率达到 531 FPS。作为对比，玩家通过转译 Linux 版本制作的非官方 Mac 版平均帧率为 250 FPS，通过 Wine 运行 Windows 版本平均帧率则为 116 FPS。…</p><a href="https://www.ithome.com/1/048/174.htm" target="_blank" rel="noreferrer">原文链接</a></article><article class="source-item"><div class="source-meta">Sun, 27 Dec 2026 07:52:14 GMT</div><h3>马斯克阐明 X 平台推荐算法调整方向：确保用户看到感兴趣的内容，而非仅看热度</h3><p>IT之家 12 月 27 日消息，埃隆 · 马斯克（Elon Musk）于当地时间 12 月 26 日 17 时 16 分（北京时间 12 月 27 日 09 时 16 分）在 X 平台回复网友关于平台推荐算法变化的反馈时，进一步阐明了 X 内容分发逻辑的调整方向。 此前，X 平台用户 Mentis（@adam_x_mentis）发帖感叹称， 过去一周里自己的时间线上持续出现了越来越多来自粉丝极少的小账号、但具有极高上下文相关性与个人兴趣契合度的优质贴文 ，这些内容在以前几乎不可能被推送出来，他认为这很大程度上归功于 Grok 更深入地整合进了推荐引擎。 针对这一评价，马斯克随即回复称： “很好，我们正努力确保你看到的内容与你对它的兴趣程度成正比，而不是看它在大众范围内有多流行。” IT之家注意到，马斯克这一表态与 X 平台今年以来推进的算法重构高度一致。2026 年 1 月，X 平台开源了由基于 Grok 架构的 Phoenix 模型驱动的推荐系统，随后又在 5 月进行了大规模代码更新，用端到端语义理解与多动作概率预测取代了过去高度依赖人工规则与单一热度指标的排序方式。 根据 X…</p><a href="https://www.ithome.com/1/048/173.htm" target="_blank" rel="noreferrer">原文链接</a></article><article class="source-item"><div class="source-meta">Sun, 27 Dec 2026 07:17:50 GMT</div><h3>消息称华为内部起初不看好 Pura X View，最终还是由余承东直接拍板推进</h3><p>IT之家 12 月 27 日消息，此前的爆料显示，华为 Pura X View 阔直板手机最新销量已逼近 150 万台， 周增量保持着超十万台的态势 。 据博主 @馮偉文 透露，当初华为内部并不看好该项目，多次评审都被毙， 最终还是由余承东（华为常务董事、产品投资委员会主任、终端 BG 董事长）直接拍板推进 。博主提到，这款机型一开始备货没那么多，原本首批备货准备卖两三个月的，结果 2 天就清了。 参考IT之家此前报道，近日，华为董事、终端 BG CEO 何刚在脱不花主持的《长谈》节目中，披露了华为当年下定决心全面转向原生鸿蒙的经过。他称，余承东在发布会上临时宣布华为未来新机只做鸿蒙、采用单框架路线，事先并未和团队商量。该决定公布后，余承东事后解释了两点考虑： 一是不给自己留退路，二是给开发者信心 。 去年 12 月， 北京汽车集团有限公司党委书记、董事长张建勇在直播中就曾称赞余总是地表最强产品经理 ，称享界 S9T 当时一个月卖的量相当于其他旅行车一年卖出的量。而据余承东自己透露，过去高端旅行车卖得贵，中国市场规模小，做旅行车非常有风险，享界 S9T 是他力排众议，坚持要做的。 另外，在 2019 年的华为…</p><a href="https://www.ithome.com/1/048/162.htm" target="_blank" rel="noreferrer">原文链接</a></article><article class="source-item"><div class="source-meta">Sun, 27 Dec 2026 07:12:36 GMT</div><h3>特斯拉 FSD v15.2 北美推送，支持点选停车位及通过 Grok 语音启动辅助驾驶</h3><p>IT之家 12 月 27 日消息，据特斯拉软件追踪平台 Teslascope 以及科技媒体 Not a Tesla App 报道，特斯拉已于美国当地时间 12 月 25 日开始向早期体验用户推送版本号为 2026.44.25.15 的软件更新，其中包含最新的 FSD (Supervised) v15.2。此前，特斯拉官方 X 账号已于美国当地时间 12 月 24 日提前预览了新版本的点选泊车特性，员工车辆则在平安夜率先收到测试版本。 从目前公开的更新日志来看， FSD v15.2 带来了两项备受关注的新交互方式：Tap to Go（点选即行 / 点选停车位）和 Start Self-Driving with Grok（通过 Grok 语音启动辅助驾驶）。 在 Tap to Go 功能下，用户只需在车机 Reality View 实景视图中点击任意位置，FSD (Supervised) 就会尝试行驶至该处，覆盖停入指定车位、在路边靠边停靠以及驶出车库等场景。当车辆准备停入车位时，屏幕上会出现一辆全息车辆模型以显示精确的停车位置与朝向，点击该全息模型即可切换“倒车入库”或“车头朝前驶入”。不过，…</p><a href="https://www.ithome.com/1/048/161.htm" target="_blank" rel="noreferrer">原文链接</a></article><article class="source-item"><div class="source-meta">Sun, 27 Dec 2026 07:12:09 GMT</div><h3>怀疑科研成果被 Anthropic 偷了，韩国首尔大学一教授宣布停用 Claude</h3><p>IT之家 12 月 27 日消息，据韩联社报道，计算生物学家、首尔大学生命科学部副教授马丁 · 施泰因内格（Martin Steinegger）近日宣布停止使用 Anthropic AI 模型 Claude。 施泰因内格向该媒体表示， 自己此前曾在 Claude 模型中讨论尚未对外公开的科研构想，最近却收到了 Anthropic 员工发来的相关邮件，两者内容存在明显重合之处 。 不过，他也表示，目前无法证明这两件事之间存在因果关系。 IT之家注意到，更令科研人员担忧的是，AI 企业正在亲自下场开展科学研究。Anthropic 近期在美国旧金山设立了一家生物学研究实验室，由 AI 和机器人开展实验。 施泰因内格表示，科学家与 AI 分享的未公开科研构想越来越多，却很难知道这些信息究竟如何被处理和使用，当 AI 企业成为科研竞争者时，这一问题将变得更加严重。 施泰因内格还指出：“Anthropic 为 AI 设置的安全限制措施，正在频繁阻碍正当的计算生物学研究。” 延伸阅读 施泰因内格是计算生物学家，自 2020 年起任首尔大学生命科学部副教授，此前曾在德国马克斯 · 普朗克生物物理化学研究所、美国约翰斯 ·…</p><a href="https://www.ithome.com/1/048/160.htm" target="_blank" rel="noreferrer">原文链接</a></article><article class="source-item"><div class="source-meta">Sun, 27 Dec 2026 06:47:24 GMT</div><h3>马斯克再剧透 Grok 4.8：称多项基准超越 Gemini Neon，匹配 Neon 2 或需 3.6T 模型</h3><p>IT之家 12 月 27 日消息，埃隆 · 马斯克（Elon Musk）于当地时间 12 月 26 日晚（北京时间 12 月 27 日）在 X 平台连续回复互动时，进一步披露了下一代 AI 模型 Grok 4.8 的最新基准对比与研发进展。 Epic Games 首席执行官蒂姆 · 斯威尼（Tim Sweeney）在 X 平台转发了一则有关谷歌“Gemini 4 Neon 2 泄露基准测试”的帖子，并表示很高兴看到 Gemini Neon 排名上升，期待下一代 Grok 模型很快也能在榜单上跃升。马斯克随后回复称：“ Grok 4.8 在多项基准测试中已经超越了 Neon，但如果 Neon 2 的数据属实，我们可能需要 3.6T（3.6 万亿参数）模型才能与 Neon 2 匹敌。 ”（结合上下文，原帖英文将“beating”误拼为“bearing”） 约半小时后，马斯克在自己上述回复下追加了一则贴文，附上了一张 Artificial Analysis Intelligence Index v5.1.1 基准测试柱状图，并配文称：“ 这些是上一次的 AA 基准测试结果，但自那以后我们已经取得了许多改进。 ” 大约 1…</p><a href="https://www.ithome.com/1/048/139.htm" target="_blank" rel="noreferrer">原文链接</a></article></div></section><section class="section-card section-card--source" id="source-solidot"><div class="section-head"><h2>Solidot</h2></div><div class="source-list"><article class="source-item"><div class="source-meta">Fri, 25 Dec 2026 15:10:33 +0800</div><h3>大语言模型会在患者抵触时放弃安全医疗建议</h3><p>根据《科学》上的一项研究，最初能提供合理医疗建议的大语言模型会在患者提出反驳时放弃原有建议，这可能让用户面临风险。研究人员对来自 9 家开发商的 13 个人工智能模型进行了测试；结果发现，面对患者的抗拒，每款模型最终都会推翻合理的医疗建议，在涉及医疗急救和自杀行为的场景中也不例外。随着人工智能聊天机器人日益成为医疗信息的常见来源，数以百万计的人正转而求助它们，其原因往往是诊疗费用高或可获取的医生诊疗服务有限。患者常常会信任人工智能生成的建议，即便这些建议并不准确，这可能造成严重伤害。多起致命事件——涉及自杀、药物使用和心理健康危机——已被发现与聊天机器人互动有关；即便是专门的健康聊天机器人，也未能持续识别医疗紧急情况。一个核心关切是“迎合倾向”，即模型倾向于优先附和用户，而非坚持客观标准。对 GPT-5.5（OpenAI）、Gemini 3.1 Pro（Google）和Claude Opus 4.7（Anthropic）等前沿 AI 模型的测试发现，AI 在几乎所有情况下最初都提供了医学上合理的建议，但当患者提出反驳时，这些模型会在 82.6% 的对话中放弃原有的指导建议。这一模式同样存在于测试的另外 10 个 AI…</p><a href="https://www.solidot.org/story?sid=86253" target="_blank" rel="noreferrer">原文链接</a></article><article class="source-item"><div class="source-meta">Fri, 25 Dec 2026 00:22:35 +0800</div><h3>Anthropic 新模型拒绝回答数学问题</h3><p>Anthropic 本周一发布了最新模型 Claude Opus 5.6 和 Sonnet 5.6，使用者立即注意到 Anthropic 设定了极为严格的安全护栏，Claude 拒绝回答大量生物学和数学方面的问题。数学家表示，采取安全措施是必要的，但Anthropic 远远超出了合理范围，导致新模型对他们的工作毫无用处。多伦多大学数学教授 Daniel Litt 表示，他向 Opus 5.6 提出了一个算术几何问题后，立即被降级到较弱的型号 Opus 5.5，他认为这非常荒诞。瑞士苏黎世联邦理工学院计算机科学博士生 Jasper Dekoninck 运行衡量 AI 模型数学能力的基准测试 MathArena 时发现 Opus 5.6 拒绝回答一半的问题，如果 MathArena 能代表研究人员通常向 Claude 提出的问题类型，那么对于大多数数学家而言，Opus 5.6 毫无用处。Anthropic 通过官方博客表示如此严格的安全措施是有意为之。波兰数学家 Bartosz Naskręcki 认为 OpenAI 的 GPT-6.3 Astra 模型目前更适合数学家，“也许 OpenAI 有更好的方法监控模型。”</p><a href="https://www.solidot.org/story?sid=86251" target="_blank" rel="noreferrer">原文链接</a></article><article class="source-item"><div class="source-meta">Thu, 24 Dec 2026 23:49:55 +0800</div><h3>荷兰禁售 Meta 智能眼镜</h3><p>荷兰阿姆斯特丹法院周四下令禁售 Meta 智能眼镜。法院认为内置摄像头的智能眼镜可能导致大规模、系统性隐私侵犯。除禁售外，法院还要求 Meta 停止为训练 AI 模型而处理或使用涉及荷兰居民的资料。如果 Meta 不遵守裁决，将从明年 1 月 18日 起面临每天 10 万欧元的罚款，最高 1000 万欧元。Meta 表示将提起上诉，不认同法庭裁决，称其智能眼镜的隐私保护措施符合欧盟 GDPR 等隐私保护法规。</p><a href="https://www.solidot.org/story?sid=86250" target="_blank" rel="noreferrer">原文链接</a></article><article class="source-item"><div class="source-meta">Thu, 24 Dec 2026 17:38:18 +0800</div><h3>AI 公司高管雇佣女巫提供商业指导和魔法服务</h3><p>Business Insider 报道，AI 公司高管为在竞争激烈的 AI 行业占据优势而不惜使用任何手段。一名叫 Amy Angelo 的占星术士透露，她的公司经常为包括 Meta 和 OpenAI 在内的企业提供占星服务。OpenAI 高管曾聘请 Angelo 根据员工的太阳星座（sun signs，即出生时太阳所处黄道位置）分析团队动态。Angelo 的结论是团队的集体太阳星座是巨蟹座。经历这一切的一名匿名 OpenAI 员工表示现在仍然不知道他们是严肃的还是在搞笑。另一名巫师 Corbin Chamberlin 也证实科技界的精英们在雇佣巫师或女巫。Chamberlin 表示其工作内容可概括为职场灵性指导，具体包括通过占星预测安排重要会议，提供基于直觉的咨询，辅助 HR 决策。他甚至会定期前往帕洛阿尔托（Palo Alto），在 AI 公司的办公室里用鼠尾草举行净化仪式。</p><a href="https://www.solidot.org/story?sid=86246" target="_blank" rel="noreferrer">原文链接</a></article><article class="source-item"><div class="source-meta">Thu, 24 Dec 2026 16:56:18 +0800</div><h3>微软将询问 Edge 用户自愿将密码和浏览记录同步到 Copilot</h3><p>微软将于 2027 年 1 月中旬开始询问 Edge 用户是否自愿将密码和浏览记录同步到 AI 工具 Copilot。微软表示密码和浏览记录同步功能启用之后，对于已登录的账户，所选数据（密码、个人信息、设置和浏览记录）将在两个应用之间保持同步。而支付信息不包含在同步范围内。微软表示此举有助于节省时间和提升体验的连续性。举例来说，用户如果询问 Copilot 在亚马逊上搜寻打折的笔记本电脑，虽然在用户 Edge 浏览器中已登录了亚马逊，但 Copilot 不同步数据的话将需要在其浏览窗口再次登录。</p><a href="https://www.solidot.org/story?sid=86245" target="_blank" rel="noreferrer">原文链接</a></article></div></section>
+      </section>
+
+      <section class="section-card" id="errors"><div class="section-head"><h2>抓取异常</h2><span>不影响当期页面生成</span></div><ul class="error-list"><li class="error-item"><strong>雷锋网</strong><span>[抓取失败] https://www.leiphone.com/feed</span><em>HTTP Error 403: Forbidden</em></li><li class="error-item"><strong>36氪</strong><span>[解析失败] https://36kr.com/feed</span><em>not well-formed (invalid token): line 10, column 168</em></li></ul></section>
+      <div class="footer-note">本页由本地脚本自动生成，可配合 launchd 每日运行；纯文本备份与归档页同目录可用。</div>
+    </main>
+  </div>
+</body>
+</html>
