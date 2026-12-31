@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>中文 AI 资讯简报 · 2026-12-31</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f5f4f1;
+      --bg-soft: #eeece7;
+      --paper: #fffdfa;
+      --paper-2: #f8f5ef;
+      --text: #28312d;
+      --muted: #6f7771;
+      --line: rgba(56, 68, 62, 0.10);
+      --accent: #7a9b86;
+      --accent-2: #c7b293;
+      --shadow: 0 16px 45px rgba(60, 72, 66, 0.08);
+      --radius: 22px;
+      --radius-sm: 14px;
+      --font: "DM Sans", "Noto Sans SC", system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font);
+      background:
+        radial-gradient(circle at top left, rgba(122, 155, 134, 0.12), transparent 32%),
+        radial-gradient(circle at top right, rgba(199, 178, 147, 0.14), transparent 28%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    a { color: #6d8878; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .app-shell {
+      width: min(1360px, calc(100vw - 32px));
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 220px minmax(0, 1fr);
+      gap: 24px;
+      padding: 24px 0 40px;
+    }
+    .toc {
+      position: sticky;
+      top: 18px;
+      height: calc(100vh - 36px);
+      overflow: auto;
+      background: rgba(255, 253, 250, 0.76);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 18px 14px 20px;
+      box-shadow: var(--shadow);
+    }
+    .toc h1 {
+      font-size: 0.95rem;
+      margin: 0 0 10px;
+      letter-spacing: 0.06em;
+    }
+    .toc p {
+      margin: 0 0 14px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .toc-link {
+      display: block;
+      margin: 6px 0;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: transparent;
+      color: #49524d;
+      border: 1px solid transparent;
+      font-size: 0.9rem;
+    }
+    .toc-link:hover {
+      text-decoration: none;
+      background: rgba(122, 155, 134, 0.08);
+      border-color: rgba(122, 155, 134, 0.16);
+    }
+    .main {
+      min-width: 0;
+    }
+    .hero {
+      background: linear-gradient(145deg, rgba(255, 253, 250, 0.96), rgba(248, 245, 239, 0.96));
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      padding: 34px 34px 28px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      position: relative;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -80px;
+      top: -80px;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(122, 155, 134, 0.16), transparent 68%);
+      pointer-events: none;
+    }
+    .eyebrow {
+      font-size: 0.8rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+    .hero h2 {
+      margin: 0;
+      font-size: clamp(2rem, 4vw, 3.4rem);
+      line-height: 1.08;
+      letter-spacing: -0.04em;
+      max-width: 10em;
+    }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 14px;
+      margin-top: 18px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    .hero-copy {
+      max-width: 820px;
+      margin-top: 20px;
+      font-size: 1.02rem;
+      color: #39423d;
+    }
+    .hero-copy--muted {
+      color: var(--muted);
+    }
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 28px;
+    }
+    .stat-card {
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 16px 16px 14px;
+    }
+    .stat-card strong {
+      display: block;
+      font-size: 1.45rem;
+      margin-bottom: 4px;
+    }
+    .stat-card span {
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .section-card {
+      margin-top: 22px;
+      background: rgba(255, 253, 250, 0.94);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 24px;
+    }
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .section-head h2 {
+      margin: 0;
+      font-size: 1.2rem;
+      letter-spacing: -0.02em;
+    }
+    .section-head span {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .section-note {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .theme-grid,
+    .insight-grid,
+    .stories-grid {
+      display: grid;
+      gap: 14px;
+    }
+    .theme-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .insight-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .stories-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .theme-pill,
+    .insight-card,
+    .story-card,
+    .source-item {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 16px;
+    }
+    .theme-pill {
+      border-top: 3px solid var(--accent);
+    }
+    .theme-pill__top {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+    .theme-pill p,
+    .insight-card p,
+    .story-card p,
+    .source-item p {
+      margin: 0;
+      color: #44504a;
+      font-size: 0.95rem;
+    }
+    .theme-pill small {
+      display: block;
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+    .insight-columns {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 18px;
+      align-items: start;
+    }
+    .insight-side {
+      display: grid;
+      gap: 14px;
+    }
+    .insight-side ul {
+      margin: 10px 0 0 18px;
+      padding: 0;
+      color: #425049;
+    }
+    .insight-side li + li {
+      margin-top: 8px;
+    }
+    .story-card__source,
+    .source-meta {
+      color: var(--muted);
+      font-size: 0.82rem;
+      letter-spacing: 0.04em;
+      margin-bottom: 8px;
+    }
+    .story-card h3,
+    .source-item h3,
+    .insight-card h3 {
+      margin: 0 0 10px;
+      font-size: 1rem;
+      line-height: 1.4;
+    }
+    .story-card a,
+    .source-item a {
+      display: inline-block;
+      margin-top: 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .source-list {
+      display: grid;
+      gap: 12px;
+    }
+    .error-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 12px;
+    }
+    .error-item {
+      display: grid;
+      gap: 4px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: #fff;
+      border: 1px solid rgba(182, 123, 114, 0.18);
+    }
+    .error-item strong {
+      color: #8f5a53;
+    }
+    .footer-note {
+      color: var(--muted);
+      text-align: center;
+      font-size: 0.86rem;
+      padding: 18px 0 8px;
+    }
+    @media (max-width: 1100px) {
+      .app-shell {
+        grid-template-columns: 1fr;
+      }
+      .toc {
+        position: relative;
+        top: 0;
+        height: auto;
+      }
+    }
+    @media (max-width: 860px) {
+      .hero,
+      .section-card {
+        padding: 18px;
+      }
+      .hero-stats,
+      .theme-grid,
+      .insight-grid,
+      .stories-grid,
+      .insight-columns {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="toc">
+      <h1>AI Brief</h1>
+      <p>每日聚合 + 主题整理 + 模型导语</p>
+      <a class="toc-link" href="#hero">封面摘要</a>
+      <a class="toc-link" href="#overview">主题地图</a>
+      <a class="toc-link" href="#insights">模型总结</a>
+      <a class="toc-link" href="#大模型-应用-智能体">大模型 / 应用 / 智能体</a><a class="toc-link" href="#云-大厂-生态">云 / 大厂 / 生态</a><a class="toc-link" href="#具身-机器人-智驾">具身 / 机器人 / 智驾</a><a class="toc-link" href="#数据-安全-合规-社会议题">数据 / 安全 / 合规 / 社会议题</a><a class="toc-link" href="#产业-投融资-活动">产业 / 投融资 / 活动</a><a class="toc-link" href="#其他-ai-科技动态">其他 AI 科技动态</a><a class="toc-link" href="#芯片-算力-推理">芯片 / 算力 / 推理</a>
+      <a class="toc-link" href="#timeline">分源时间线</a>
+      <a class="toc-link" href="#errors">抓取异常</a>
+    </aside>
+    <main class="main">
+      <section class="hero" id="hero">
+        <div class="eyebrow">Chinese AI Daily Brief</div>
+        <h2>中文 AI 资讯简报</h2>
+        <div class="hero-meta">
+          <span>2026-12-31</span>
+          <span>17:43（北京时间）</span>
+          <span>IT之家、Solidot、量子位</span>
+        </div>
+        <p class="hero-copy">12月31日的AI新闻呈现出两条并行主线：一是模型与智能体能力继续向具身、语音和通用机器人基座延伸，阿里、小米、高德等集中发布；二是产业侧对安全、合规与供应链的关注明显上升，Anthropic将安全置于研发速度之前，Google确认Gemini模型代码被盗，英伟达则被曝拟以巨额投资锁定封装基板产能。整体看，技术发布仍密集，但治理、安全与基础设施约束正在成为下一阶段的关键变量。</p>
+        <div class="hero-stats">
+          <div class="stat-card"><strong>26</strong><span>有效条目</span></div>
+          <div class="stat-card"><strong>3</strong><span>来源栏目</span></div>
+          <div class="stat-card"><strong>7</strong><span>主题分组</span></div>
+          <div class="stat-card"><strong>2</strong><span>抓取异常</span></div>
+        </div>
+      </section>
+
+      <section class="section-card" id="overview">
+        <div class="section-head"><h2>本期概览与主题地图</h2><span>帮助先看懂今天在发生什么</span></div>
+        <p class="section-note">页面优先把信息压成可扫读的卡片，再保留完整时间线与原始链接，避免文本连在一起造成阅读疲劳。</p>
+        <div class="theme-grid"><article class="theme-pill" style="--accent:#7a9b86;"><div class="theme-pill__top"><span>大模型 / 应用 / 智能体</span><strong>11</strong></div><p>模型与应用正快速向真实工作流收敛</p><small>IT之家、Solidot、量子位</small></article><article class="theme-pill" style="--accent:#8f9bb8;"><div class="theme-pill__top"><span>云 / 大厂 / 生态</span><strong>9</strong></div><p>平台与生态的整合能力决定扩散半径</p><small>IT之家、Solidot、量子位</small></article><article class="theme-pill" style="--accent:#8aa4b1;"><div class="theme-pill__top"><span>具身 / 机器人 / 智驾</span><strong>6</strong></div><p>物理世界里的 AI 仍在拼落地速度</p><small>IT之家、Solidot、量子位</small></article><article class="theme-pill" style="--accent:#b67b72;"><div class="theme-pill__top"><span>数据 / 安全 / 合规 / 社会议题</span><strong>5</strong></div><p>效率之外，治理与边界问题变得更紧迫</p><small>IT之家、Solidot</small></article><article class="theme-pill" style="--accent:#bea06d;"><div class="theme-pill__top"><span>产业 / 投融资 / 活动</span><strong>4</strong></div><p>资本、合作与大会正在放大行业方向感</p><small>IT之家、Solidot</small></article><article class="theme-pill" style="--accent:#97a19a;"><div class="theme-pill__top"><span>其他 AI 科技动态</span><strong>3</strong></div><p>零散动态中仍有值得继续跟踪的信号</p><small>Solidot、量子位</small></article><article class="theme-pill" style="--accent:#9f8a68;"><div class="theme-pill__top"><span>芯片 / 算力 / 推理</span><strong>3</strong></div><p>基础设施的效率叙事持续升温</p><small>IT之家</small></article></div>
+      </section>
+
+      <section class="section-card" id="insights">
+        <div class="section-head"><h2>模型总结</h2><span>作为导读，不替代原始新闻</span></div>
+        <div class="insight-columns">
+          <div>
+            <div class="insight-grid"><article class="insight-card"><h3>智能体与具身模型加速落地</h3><p>具身模型在零样本泛化和效率上给出新指标，元点机器人宣布5000台消费级人形机器人量产交付，高德发布具身仿真平台并披露真机补拣货成功率超90%，小米推出通用机器人基座模型。智能体方面，周鸿祎判断智能体将成为网络攻防主体，360推出AI全自动防御体系。整体显示行业正从模型能力展示转向任务泛化、量产交付与安全防御等更贴近落地的环节。</p></article><article class="insight-card"><h3>大厂生态与AI硬件预期升温</h3><p>阿里发布新一代语音模型Qwen-Audio-4，称语音合成登顶全球第一；《金融时报》预计2027年将成为AI硬件之年，苹果、OpenAI等竞逐智能手机替代赛道，CES 2027或成重要观察窗口。三星16英寸Googlebook安卓笔记本证件照曝光，显示安卓生态向笔记本形态延伸。大厂正围绕语音、终端形态和操作系统生态提前卡位。</p></article><article class="insight-card"><h3>安全、合规与社会影响进入前台</h3><p>Anthropic CEO阿莫迪表示2027年将把安全放在首位，即使牺牲模型研发速度；Google确认Gemini 4 Hydrogen和Carbon模型代码在云测试环境被拷贝；NSA等五家美国联邦机构联合声明称ECC、DSA和Diffie-Hellman加密技术存在弱点。社会层面，AI短剧对老年人日常生活的深度占据引发家庭关系讨论；Meta因裁员中过度依赖AI工具被前员工起诉，法院驳回暂时复职申请。AI治理正从企业自律扩展到司法与公共安全议题。</p></article><article class="insight-card"><h3>算力供应链与产业投资继续加码</h3><p>消息称英伟达将斥资9万亿韩元支持三星电机扩产AI半导体封装基板，协议预计2027年1月签署，反映算力竞争正向上游封装材料延伸。LG宣布将在CES 2027推出原生AI整车解决方案品牌LG Onspire，车企AI化从功能叠加转向整车架构重构。OpenAI Codex负责人就12月产品发布过密、用量限额反复重置致歉，显示头部厂商在高速迭代与用户体验之间仍面临节奏管理问题。</p></article></div>
+          </div>
+          <div class="insight-side">
+            <article class="insight-card">
+              <h3>影响观察</h3>
+              <ul><li>具身智能的竞争焦点正从单点演示转向量产交付、仿真训练闭环和真实场景成功率，供应链与工程化能力将决定落地速度。</li><li>AI硬件被普遍视为2027年的重要变量，但当前仍处于预期与产品定义阶段，CES 2027将是验证厂商进展的关键节点。</li><li>模型代码与云测试环境安全事件表明，AI资产保护需要覆盖开发、测试和供应链全链路，企业凭证管理仍是薄弱环节。</li><li>加密算法弱点联合声明可能推动企业提前评估后量子与替代加密方案，安全合规预算或进一步上升。</li></ul>
+            </article>
+            <article class="insight-card">
+              <h3>持续关注</h3>
+              <ul><li>CES 2027上苹果智能眼镜、OpenAI硬件及LG Onspire等AI原生出行方案的进展</li><li>英伟达与三星电机封装基板投资协议的正式签署及产能落地节奏</li><li>Anthropic安全优先策略对模型发布节奏和行业竞争格局的实际影响</li><li>Google Gemini模型代码被盗事件的后续调查与云测试环境安全整改</li></ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-card" id="大模型-应用-智能体"><div class="section-head"><h2>大模型 / 应用 / 智能体</h2><span>11 条</span></div><p class="section-note">模型与应用正快速向真实工作流收敛</p><div class="stories-grid"><article class="story-card"><div class="story-card__source">量子位</div><h3>200+任务零样本泛化、89倍效率硬刚GPT-Ada！具身模型“支楞”起来了</h3><a href="https://www.qbitai.com/2026/12/520277.html" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">量子位</div><h3>周鸿祎：智能体将成未来网络攻防主体，360推出AI全自动防御体系</h3><a href="https://www.qbitai.com/2026/12/520070.html" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">IT之家</div><h3>2026 年最后一次？OpenAI Codex 负责人 Tibo 称 12 月产品发布太密，承认还要再重置一次</h3><p>IT之家 12 月 31 日消息，OpenAI Codex 负责人 Thibault Sottiaux（Tibo）今日发文，就 Codex 用量限额反复重置一事道歉。 他表示，OpenAI 本月产品发布节奏过密，以及缺乏透明度。据介绍，OpenAI 在 12 月几周内接连上线 GPT-6.3 Astra、原生音视频理解、Codex 持久模式、Skydive、GPT-Live-1.2 和 GPT-Ada，“确实有些操之过急”，OpenAI“本应更加透明”。 据称，他在宣布“年内最后一次重置”时，实际上已经排好了下一次重置，但最后依然还预告“明天见”。 公开报道显示，GPT-6.3 Astra 于 12 月 11 日发布，付费用户额度被提高到上一代 Astra 的 3 倍；Codex 持久模式随 Astra 一同上线；Skydive 于 12 月 14 日发布，GPT-Live-1.2 于 12 月 18 日发布，GPT-Ada 则于 12 月 21 日作为 Voyager 计划的首个模型向部分合作伙伴开放。 关于重置机制，Tibo 明确否认是技术故障。他表示，重置 Codex…</p><a href="https://www.ithome.com/1/050/524.htm" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">IT之家</div><h3>《金融时报》：2027 年将成 AI 硬件之年，苹果、OpenAI 等竞逐智能手机替代赛道</h3><p>IT之家 12 月 31 日消息，英国《金融时报》今日发文称，2027 年全球市场将迎来一大批搭载 AI 技术的新设备，各大厂商希望借此让虚拟助手走出智能手机，融入人们日常生活的更多场景。 AI 硬件有望成为明年 1 月在美国拉斯维加斯举行的 CES 国际消费电子展的一大看点。备受期待的苹果智能眼镜和 OpenAI 首款消费电子设备预计也将在明年陆续亮相。 过去 20 年里，智能手机不断整合相机、音乐播放器、GPS 导航仪、游戏机乃至电视等独立设备的功能。如今，随着 iPhone 即将迈入第三个十年，智能手机市场趋于饱和，这一趋势正在发生逆转。 AI 技术为有意挑战苹果和谷歌移动市场主导地位的企业提供了新的机会。 Nothing 创始人兼 CEO 裴宇（Carl Pei）认为，硬件行业正在迎来复兴。几年前，业界一度认为智能手机已经是消费电子设备的终极形态，如今人们又开始重新探索其他可能性。 Arm AI 设备业务负责人克里斯・伯吉（Chris Bergey）表示，能够在后台默默收集数据的“环境计算”设备，是本届 CES 开幕前最受关注的方向，未来将出现许多无需紧盯屏幕的应用场景。…</p><a href="https://www.ithome.com/1/050/405.htm" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">IT之家</div><h3>Anthropic CEO 阿莫迪：2027 年将把安全放在首位，哪怕牺牲 AI 模型研发速度</h3><p>IT之家 12 月 31 日消息，Anthropic 联合创始人兼 CEO 达里奥・阿莫迪（Dario Amodei）于美国东部时间 12 月 30 日 18:32（北京时间 12 月 31 日 7:32）在 X 平台发文，宣布将安全列为公司新一年的首要任务，即使这意味着放缓 AI 模型的研发进度。 阿莫迪透露，过去几个月里，Anthropic 已将部分最优秀的模型能力研发人员调往安全部门，并已取得显著进展。公司计划于明年 1 月进一步加大对安全工作的投入。 他还证实， Anthropic 成功抵御了本周发生的网络攻击，但他坦言，其中也存在相当大的运气成分。 此次表态源于阿莫迪对美国作家凯尔西・派珀（Kelsey Piper）一则帖文的回应。后者认为，以目前 AI 企业的安全防护水平，开发更强大的 AI 几乎无法带来任何地缘政治优势。 阿莫迪表示，认同批评者的观点，即如果知识产权和模型可以轻易被窃取，那么领先就毫无意义。 他呼吁整个 AI 行业同步加大安全投入，在提升安全水平方面展开良性竞争。 Anthropic 还原则上支持通过立法，将企业可用于 AI 研发的算力规模与明确的安全目标或标准挂钩…</p><a href="https://www.ithome.com/1/050/401.htm" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">IT之家</div><h3>Claude 偷偷采集“电脑指纹”，Anthropic 遭用户起诉</h3><p>IT之家 12 月 31 日消息，据 MLQ.ai 报道，两名 Claude 订阅用户于当地时间 2026 年 12 月 30 日向美国加州北区联邦地区法院旧金山分院提起拟议集体诉讼，起诉 Anthropic。案号为 3:26-cv-17205，案件由原告律所 Hall Attorneys 等提交，核心争议直指 Anthropic 于 12 月在 Claude 桌面端暗中运行的隐藏设备检测程序“Umber Finch”。 根据原告律所 Hall Attorneys 公布的盖章起诉书副本，两名原告分别是来自得克萨斯州科利维尔的瑞安・博斯韦尔（Ryan Boswell）与来自密歇根州弗拉特罗克的詹姆斯・唐尼（James Downey）。诉状指控称，Anthropic 借助 Claude 桌面端的例行更新，在用户电脑中安装了一个可检查本机信息并回传报告的程序。 “在运行检查之前，Claude Desktop 曾请求许可。它问的是 Anthropic，却从未问过用户。” 诉状在开篇写道。律所同时在案件页面注明，目前起诉书内容仅属原告指控，法院尚未作出事实认定，也未认证任何集体。 这份长达 56 页的起诉书在很大程度上援引了…</p><a href="https://www.ithome.com/1/050/394.htm" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">IT之家</div><h3>LG 将在 CES 2027 推出 LG Onspire，打造原生 AI 整车解决方案</h3><p>IT之家 12 月 31 日消息，LG 电子于美东时间 2026 年 12 月 30 日通过美通社（PR Newswire）发布新闻稿宣布， 将在 CES 2027 上推出旗下 AI 原生出行解决方案（AI Native Mobility Solutions）的全新统一品牌“LG Onspire” ，旨在帮助车企从“在车内叠加 AI 功能”迈向“从头围绕 AI 造车”。 通过将车载 AI、硬件与软件整合在同一品牌之下，LG Onspire 打通了车辆“感知 — 决策 — 执行”的全链路。随着汽车行业从软件定义汽车（SDV）向 AI 定义汽车（AIDV）演进，LG 车辆解决方案事业部（Vehicle Solution Company，简称 VS）也将自身愿景从“车轮上的生活空间”升级为“车轮上的鲜活智能”。在这一愿景中，汽车不再只是一个移动空间，而是能够理解乘员与周围环境、处理信息并协同驾驶与座舱体验的智能体。 “LG Onspire”一名由代表智能随时待命响应的“On”与寓意丰富每一段出行时刻的“Inspire”组合而成。该品牌在 LG 既有 SDV 平台、中间件及网络安全能力的基础上，通过 AI…</p><a href="https://www.ithome.com/1/050/367.htm" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">Solidot</div><h3>NSA 证实 ECC、DSA 和 Diffie-Hellman 加密技术存在弱点</h3><p>美国国家情报总监办公室（ODNI）、国家网络总监办公室（ONCD）、国家安全局（NSA）、网络安全与基础设施安全局（CISA）以及国家标准与技术研究院（NIST）五个美国联邦机构发表联合声明，称 AI 实验室分享了对现有公钥加密体系构成风险的新发现，呼吁加快过渡到后量子加密技术。声明列出了存在弱点需要加快更换的加密技术名单，其中包括：DSA（Digital Signature Algorithm），已弃用的 Diffie-Hellman（DH）参数组（如 IKE 第 22、23 和 24 组），除 P-384 或 P-521 之外的 ECC 密码学如 EC DH P-256、EC DSA P-256 或 Ed25519。其中椭圆曲线 ECC 加密技术的影响范围最为广泛，P-256 是很多 TLS 连接和数字证书的基础，Ed25519 则常用于 SSH 密钥和软件签名。</p><a href="https://www.solidot.org/story?sid=86304" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">Solidot</div><h3>SpaceX 利用 Anthropic 蒸馏训练 Grok</h3><p>SpaceX 的现任和前任员工透露，该公司工程师在日常工作和编写代码时严重依赖 Anthropic 的 Claude 及其它 AI 工具。其中两人表示，SpaceX 的工程师还曾秘密利用 Anthropic 的模型训练其 Grok 聊天机器人。使用一个 AI 模型的回答训练另一个模型的被称为“蒸馏”，这已成为科技行业普遍的做法。Anthropic 的服务条款禁止这种行为。当 Anthropic 的高层得知 SpaceX 工程师的行为程度时，他们向 SpaceX 的领导层提出了投诉。随后 SpaceX 切断了其员工的访问权限，特斯拉员工也随之失去了访问权限。SpaceX 还叫停了涉及数百名员工利用 Anthropic 的 AI 训练 Grok 的项目。一年多来，SpaceX 一直在使用 Anthropic 的模型改进 Grok，每当 Anthropic 切断其访问权限时，SpaceX 就会寻找新的变通方法。这种拉锯战表明，尽管科技公司彼此之间已形成深度依赖，但为了在 AI 竞赛中保持竞争力，它们仍不惜代价。</p><a href="https://www.solidot.org/story?sid=86303" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">Solidot</div><h3>Google 称其 Gemini 4 Hydrogen 和 Carbon 代码被盗</h3><p>Google 官方博客称，12 月 24-25 日该公司一个托管 Gemini 模型的独立云测试环境遭到入侵，攻击者利用涉及一个员工凭证的漏洞拷贝了 Gemini 4 Hydrogen 和 Gemini 4 Carbon 模型代码的副本。Google 已经切断了攻击者的访问，目前没有迹象表明模型遭到篡改、有内部人员参与，或客户数据、用户数据及训练数据被未经授权访问，也没有发现任何证据表明攻击者接触过其它模型，包括尚未发布的下一代模型产品。Google 正与执法部门合作对此次事件展开调查，查明攻击者身份。</p><a href="https://www.solidot.org/story?sid=86291" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">Solidot</div><h3>主流媒体的评论版面出现越来越多的 AI 生成内容</h3><p>美国媒体的观点与评论版面（Op-Ed）出现越来越多的 AI 生成内容。今年夏天，亿万富翁、前对冲基金经理 Stanley Druckenmille 拒绝为一篇投稿给《华尔街日报》的 AI 生成评论《Let the Bond Market Speak》道歉，在读者发现该文的语言风格与大模型如出一辙之后，Druckenmiller 回应说他现在写什么都用 AI，就像做数学题用计算器。那么各大媒体的评论版面有多少内容是由 AI 生成的？对《华盛顿邮报》、《华尔街日报》、《纽约时报》、《金融时报》、《经济学人》和《大西洋月刊》六大媒体发表于 2025 年 9 月 1 日至 2026 年 11 月 19 日之间的 13,743 篇评论文章的分析显示：5.5% 的文章被标记为 AI 或混合（如用 AI 润色），352 篇文章完全由 AI 生成，其中包括 Druckenmiller 的专栏文章。标记为 AI 的比例从 2025 年秋季的 2.1% 上升至 2026 年春季的 4.2%，但近几个月有所下降。《华尔街日报》被标记为完全由 AI 生成的评论文章数量最多，高达 148 篇，占 352 篇的 42%。</p><a href="https://www.solidot.org/story?sid=86289" target="_blank" rel="noreferrer">查看原文</a></article></div></section><section class="section-card" id="云-大厂-生态"><div class="section-head"><h2>云 / 大厂 / 生态</h2><span>9 条</span></div><p class="section-note">平台与生态的整合能力决定扩散半径</p><div class="stories-grid"><article class="story-card"><div class="story-card__source">量子位</div><h3>阿里发布新一代语音模型Qwen-Audio-4，语音合成登顶全球第一</h3><a href="https://www.qbitai.com/2026/12/520085.html" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">IT之家</div><h3>2027 年 2 月 1 日起，原优酷移动相关虚拟运营商业务将由阿里通信承接运营</h3><p>IT之家 12 月 31 日消息，阿里通信今日发布公告， 自 2027 年 2 月 1 日起，原优酷移动相关虚拟运营商业务，将由阿里通信承接运营 。 IT之家附公告原文如下： 关于承接优酷移动转售业务的公告 尊敬的用户： 为进一步优化业务资源配置、提升用户服务体验，自 2027 年 2 月 1 日起，原优酷移动相关虚拟运营商业务，将由阿里通信承接运营。 业务承接期间，阿里通信与优酷将全力做好服务衔接工作，用户号码、套餐及各项业务服务的使用不受影响，广大用户的各项权益将得到切实保障。 如有疑问，可通过优酷通信及阿里通信官方旗舰店咨询，或拨打客服热线 10029。 感谢您一直以来的信任与支持。 延伸阅读 阿里通信是阿里巴巴集团旗下的虚拟运营商品牌，2014 年 5 月推出“亲心”品牌并开放 1709 号段预约，其客服热线 10029 采用了与基础电信运营商 100xx 形式一致的号码，主要面向淘宝、天猫等阿里平台用户提供服务。 优酷移动则是合一集团（优酷土豆）于 2015 年推出的通信业务品牌，2015 年 10 月 13 日首次开放官网抢号，使用 170 开头、联通制式的号卡，并将手机号与优酷土豆黄金会员等权益绑定。…</p><a href="https://www.ithome.com/1/050/510.htm" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">IT之家</div><h3>《金融时报》：2027 年将成 AI 硬件之年，苹果、OpenAI 等竞逐智能手机替代赛道</h3><p>IT之家 12 月 31 日消息，英国《金融时报》今日发文称，2027 年全球市场将迎来一大批搭载 AI 技术的新设备，各大厂商希望借此让虚拟助手走出智能手机，融入人们日常生活的更多场景。 AI 硬件有望成为明年 1 月在美国拉斯维加斯举行的 CES 国际消费电子展的一大看点。备受期待的苹果智能眼镜和 OpenAI 首款消费电子设备预计也将在明年陆续亮相。 过去 20 年里，智能手机不断整合相机、音乐播放器、GPS 导航仪、游戏机乃至电视等独立设备的功能。如今，随着 iPhone 即将迈入第三个十年，智能手机市场趋于饱和，这一趋势正在发生逆转。 AI 技术为有意挑战苹果和谷歌移动市场主导地位的企业提供了新的机会。 Nothing 创始人兼 CEO 裴宇（Carl Pei）认为，硬件行业正在迎来复兴。几年前，业界一度认为智能手机已经是消费电子设备的终极形态，如今人们又开始重新探索其他可能性。 Arm AI 设备业务负责人克里斯・伯吉（Chris Bergey）表示，能够在后台默默收集数据的“环境计算”设备，是本届 CES 开幕前最受关注的方向，未来将出现许多无需紧盯屏幕的应用场景。…</p><a href="https://www.ithome.com/1/050/405.htm" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">IT之家</div><h3>“大号安卓手机”：三星 16 英寸 Googlebook 笔记本证件照首曝</h3><p>IT之家 12 月 31 日消息，科技媒体 SamMobile 今天（12 月 31 日）发布博文， 称在韩国 Safety Korea 数据库中发现三星 16 英寸 Googlebook 安卓笔记本的踪迹，型号为 XE960XSA。 系统方面，这款安卓笔记本搭载基于安卓的 Googlebook OS 平台，三星可能会在原版基础上略作定制，并加入 One UI 的界面与功能。 配置方面，该机预计采用高通骁龙 X Elite 系列处理器，配备 16GB 内存，并支持 6GHz 频段的 Wi-Fi，即 Wi-Fi 6E 或 Wi-Fi 7。 电池方面，IT之家此前报道，贸易记录显示， 16 英寸版本的电池额定容量为 60.6Wh ，与 Galaxy Book 4 Edge（16 英寸）相同，预估上市后宣传的典型值为 61.8Wh。 外观上，从认证图片来看，新机沿用了 Galaxy Book 6 Pro 与 Galaxy Book 6 Ultra 的极简设计语言，顶盖上方仅有一枚小巧的三星 Logo，配色为银色。 相关阅读： 《 三星 16 英寸 Googlebook 安卓笔记本曝光，额定 60.6Wh 电池 》</p><a href="https://www.ithome.com/1/050/396.htm" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">IT之家</div><h3>LG 将在 CES 2027 推出 LG Onspire，打造原生 AI 整车解决方案</h3><p>IT之家 12 月 31 日消息，LG 电子于美东时间 2026 年 12 月 30 日通过美通社（PR Newswire）发布新闻稿宣布， 将在 CES 2027 上推出旗下 AI 原生出行解决方案（AI Native Mobility Solutions）的全新统一品牌“LG Onspire” ，旨在帮助车企从“在车内叠加 AI 功能”迈向“从头围绕 AI 造车”。 通过将车载 AI、硬件与软件整合在同一品牌之下，LG Onspire 打通了车辆“感知 — 决策 — 执行”的全链路。随着汽车行业从软件定义汽车（SDV）向 AI 定义汽车（AIDV）演进，LG 车辆解决方案事业部（Vehicle Solution Company，简称 VS）也将自身愿景从“车轮上的生活空间”升级为“车轮上的鲜活智能”。在这一愿景中，汽车不再只是一个移动空间，而是能够理解乘员与周围环境、处理信息并协同驾驶与座舱体验的智能体。 “LG Onspire”一名由代表智能随时待命响应的“On”与寓意丰富每一段出行时刻的“Inspire”组合而成。该品牌在 LG 既有 SDV 平台、中间件及网络安全能力的基础上，通过 AI…</p><a href="https://www.ithome.com/1/050/367.htm" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">IT之家</div><h3>Meta 被指借 AI 开展裁员，25 名前员工申请暂时复职却遭法院驳回</h3><p>IT之家 12 月 31 日消息，据路透社报道，当地时间 30 日，美国加利福尼亚州奥克兰联邦地区法官威廉 · 奥里克驳回了 25 名 Meta 员工要求暂时复职的申请。这些员工指控 Meta 在挑选裁员对象时过度依赖 AI 工具，导致残障员工和休过病假的员工遭受歧视。 报道指出，这起诉讼始于今年 7 月， 是最早对雇主使用 AI 软件提出法律挑战的案件之一 。此次裁决也折射出劳动者因企业使用 AI 而诉诸法律时可能面临的维权难题。 奥里克认为，原告未能证明 Meta 之所以将自身列入裁员名单，是因为他们休过家庭假或病假，而非出于工作绩效方面的考量，“ 原告拿出的证据，还远不足以证明他们有望在这场官司中胜诉 。” Meta 和原告律师均未立即回应置评请求。Meta 此前否认存在不当行为， 强调裁员决定由人作出 。 今年 5 月，大举加码 AI 投资的 Meta 向 近 8000 名员工发出裁员通知 ，涉及人数约占全球员工总数的 10%。据IT之家了解，由于员工反对，Meta 随后小幅缩减了裁员规模。 原告指控，Meta 在决定裁撤哪些岗位时，借助 AI 工具 衡量员工的工作效率和 AI Token 消耗量…</p><a href="https://www.ithome.com/1/050/363.htm" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">Solidot</div><h3>NSA 证实 ECC、DSA 和 Diffie-Hellman 加密技术存在弱点</h3><p>美国国家情报总监办公室（ODNI）、国家网络总监办公室（ONCD）、国家安全局（NSA）、网络安全与基础设施安全局（CISA）以及国家标准与技术研究院（NIST）五个美国联邦机构发表联合声明，称 AI 实验室分享了对现有公钥加密体系构成风险的新发现，呼吁加快过渡到后量子加密技术。声明列出了存在弱点需要加快更换的加密技术名单，其中包括：DSA（Digital Signature Algorithm），已弃用的 Diffie-Hellman（DH）参数组（如 IKE 第 22、23 和 24 组），除 P-384 或 P-521 之外的 ECC 密码学如 EC DH P-256、EC DSA P-256 或 Ed25519。其中椭圆曲线 ECC 加密技术的影响范围最为广泛，P-256 是很多 TLS 连接和数字证书的基础，Ed25519 则常用于 SSH 密钥和软件签名。</p><a href="https://www.solidot.org/story?sid=86304" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">Solidot</div><h3>Meta AI 负责人汪滔在闭门会议称人类相对于 AI 而言是蠢货</h3><p>根据《纽约时报》获得并验证过的一份录音，Meta 首席 AI 官汪滔在今年夏天的一个闭门会上告诉与座的硅谷创业公司创始人，“总有一天，在座的各位都会明白，资本主义从根本上说是一种错误的追求。真正能推动社会走向良性发展、让整个社会真正运转起来的，必然是某种截然不同的东西，绝非仅仅怀揣着理想主义的愿景去创办一家企业。”汪滔去年被扎克伯格（Mark Zuckerberg）挑选出来去领导该公司的 AI 实验室 Meta Superintelligence Labs。他在会上反复强调，AI 作为一种技术将取代人类劳动者，可能会对社会造成伤害。“我们将意识到，AI 在赚钱上显然比我们更强。我们简直是蠢货。人类太蠢了。在做生意上 AI 绝对会比人类更胜一筹。”他表示加入 Meta 是因为该公司属于少数几家将掌控全球经济的 AI 实验室之一。他称自己有“不祥的预感”：少数科技巨头将变成一个虹吸管，一点点掏空整个人类社会与经济，就像在吸食骨髓。与其在事后变成一具枯骨，不如加入参与这一人类历史事件。他认为，AI 所创造的巨大财富将促使各国政府转型为福利国家。而在由 AI…</p><a href="https://www.solidot.org/story?sid=86297" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">Solidot</div><h3>Google 称其 Gemini 4 Hydrogen 和 Carbon 代码被盗</h3><p>Google 官方博客称，12 月 24-25 日该公司一个托管 Gemini 模型的独立云测试环境遭到入侵，攻击者利用涉及一个员工凭证的漏洞拷贝了 Gemini 4 Hydrogen 和 Gemini 4 Carbon 模型代码的副本。Google 已经切断了攻击者的访问，目前没有迹象表明模型遭到篡改、有内部人员参与，或客户数据、用户数据及训练数据被未经授权访问，也没有发现任何证据表明攻击者接触过其它模型，包括尚未发布的下一代模型产品。Google 正与执法部门合作对此次事件展开调查，查明攻击者身份。</p><a href="https://www.solidot.org/story?sid=86291" target="_blank" rel="noreferrer">查看原文</a></article></div></section><section class="section-card" id="具身-机器人-智驾"><div class="section-head"><h2>具身 / 机器人 / 智驾</h2><span>6 条</span></div><p class="section-note">物理世界里的 AI 仍在拼落地速度</p><div class="stories-grid"><article class="story-card"><div class="story-card__source">量子位</div><h3>200+任务零样本泛化、89倍效率硬刚GPT-Ada！具身模型“支楞”起来了</h3><a href="https://www.qbitai.com/2026/12/520277.html" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">量子位</div><h3>元点机器人达成全球首个5000台消费级人形机器人量产交付，全球首度开放消费级人形机器人量产工厂</h3><p>12 月 29 日，乐享科技旗下元点机器人在苏州举行M1人形机器人5000台量产下线交付仪式</p><a href="https://www.qbitai.com/2026/12/520116.html" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">量子位</div><h3>高德发布具身仿真平台ABot-Sim 0，打通具身仿真训练全链路，真机补拣货成功率超90%</h3><a href="https://www.qbitai.com/2026/12/520106.html" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">量子位</div><h3>小米发布Xiaomi-Robotics-2，走向真实世界的通用机器人基座模型</h3><a href="https://www.qbitai.com/2026/12/520099.html" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">IT之家</div><h3>机器人送外卖上楼，骑手都发愁的 9000 户超大型小区打通配送“最后一百米”</h3><p>IT之家 12 月 31 日消息，面对占地广、楼栋分散的大型社区，快递、外卖如何更快送到居民家门口？据央视新闻今日报道，在四川成都， 一批配送机器人开始接手社区配送的“最后一百米” ，让末端配送更高效。 在成都市温江区的一个小区里，多台智能配送机器人正穿梭于楼栋之间。依靠自主导航、智能避障，以及与电梯、门禁系统联动，机器人可自主完成从小区入口到居民家门口的配送。 这个小区共有 50 栋住宅楼、约 9000 户住户，每天有近 1000 单外卖需要配送。由于楼栋分布分散，外卖骑手、快递员在找楼栋、等待电梯等环节往往要消耗大量时间。 外卖骑手朱正春：42 栋走到 17 栋，甚至 5 栋， 来回差不多半小时 ，单子多，根本送不过来。 为解决这一难题，今年 9 月开始，小区物业引入智能配送机器人。过去由骑手全程完成的配送，逐渐变成骑手与机器人分段接力。机器人可实现 24 小时运行，雨雪天气也能正常工作。 目前，机器人在该小区的日均配送订单超过 500 单 。 IT之家查询发现， 还有成都企业研发了全球首款智能垃圾上门清收机器人 ，用户可以通过手机…</p><a href="https://www.ithome.com/1/050/465.htm" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">Solidot</div><h3>SpaceX 利用 Anthropic 蒸馏训练 Grok</h3><p>SpaceX 的现任和前任员工透露，该公司工程师在日常工作和编写代码时严重依赖 Anthropic 的 Claude 及其它 AI 工具。其中两人表示，SpaceX 的工程师还曾秘密利用 Anthropic 的模型训练其 Grok 聊天机器人。使用一个 AI 模型的回答训练另一个模型的被称为“蒸馏”，这已成为科技行业普遍的做法。Anthropic 的服务条款禁止这种行为。当 Anthropic 的高层得知 SpaceX 工程师的行为程度时，他们向 SpaceX 的领导层提出了投诉。随后 SpaceX 切断了其员工的访问权限，特斯拉员工也随之失去了访问权限。SpaceX 还叫停了涉及数百名员工利用 Anthropic 的 AI 训练 Grok 的项目。一年多来，SpaceX 一直在使用 Anthropic 的模型改进 Grok，每当 Anthropic 切断其访问权限时，SpaceX 就会寻找新的变通方法。这种拉锯战表明，尽管科技公司彼此之间已形成深度依赖，但为了在 AI 竞赛中保持竞争力，它们仍不惜代价。</p><a href="https://www.solidot.org/story?sid=86303" target="_blank" rel="noreferrer">查看原文</a></article></div></section><section class="section-card" id="数据-安全-合规-社会议题"><div class="section-head"><h2>数据 / 安全 / 合规 / 社会议题</h2><span>5 条</span></div><p class="section-note">效率之外，治理与边界问题变得更紧迫</p><div class="stories-grid"><article class="story-card"><div class="story-card__source">IT之家</div><h3>“我爸刷 AI 短剧刷魔怔了”：父亲把亲女儿当“心机女”、把女婿当“抢房贼”</h3><p>IT之家 12 月 31 日消息，广州日报本月报道，AI 短剧正越来越多地占据部分老年人的日常生活。有人每天观看四五个小时，有人刷到凌晨一两点。 还有人把剧中的婆媳矛盾、家产争夺和“逆袭”情节带入现实，与家人产生隔阂。 案例一：68 岁阿姨每天花四五个小时刷短剧 68 岁的徐姨几年前从北方来到南方，帮忙照看孙辈。随着孙辈长大，电视被占用，她转向手机，看短剧的时间从每天一两个小时增至四五个小时。 她曾向儿子展示一条 AI 短剧的宣传视频，暗示“婆婆被儿媳欺负”。儿子解释这是 AI 生成的，她却半信半疑。 案例二：父亲把女儿当成剧中的“心机女”，女婿是图谋房车的“假想敌” 博主张静（化名）的父亲退休后开始看短剧，至今约一年。前半年看的是真人短剧，后半年转向 AI 短剧。 渐渐地，他分不清剧情和生活。在他眼里，女儿成了觊觎家产的“心机女”，又像是被丈夫家暴、却反过来帮着欺负父母的人。女婿则被他当成图谋房车和钱财的“假想敌”。 张静说“我爸刷 AI 短剧刷魔怔了”，父亲变得急躁易怒，过去能好好商量的事，如今很难沟通。 曾经亲密的父女关系，也一点点冷淡了下来。 案例三：曾经把“家和万事兴”挂在嘴边的父亲变了…</p><a href="https://www.ithome.com/1/050/412.htm" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">IT之家</div><h3>Anthropic CEO 阿莫迪：2027 年将把安全放在首位，哪怕牺牲 AI 模型研发速度</h3><p>IT之家 12 月 31 日消息，Anthropic 联合创始人兼 CEO 达里奥・阿莫迪（Dario Amodei）于美国东部时间 12 月 30 日 18:32（北京时间 12 月 31 日 7:32）在 X 平台发文，宣布将安全列为公司新一年的首要任务，即使这意味着放缓 AI 模型的研发进度。 阿莫迪透露，过去几个月里，Anthropic 已将部分最优秀的模型能力研发人员调往安全部门，并已取得显著进展。公司计划于明年 1 月进一步加大对安全工作的投入。 他还证实， Anthropic 成功抵御了本周发生的网络攻击，但他坦言，其中也存在相当大的运气成分。 此次表态源于阿莫迪对美国作家凯尔西・派珀（Kelsey Piper）一则帖文的回应。后者认为，以目前 AI 企业的安全防护水平，开发更强大的 AI 几乎无法带来任何地缘政治优势。 阿莫迪表示，认同批评者的观点，即如果知识产权和模型可以轻易被窃取，那么领先就毫无意义。 他呼吁整个 AI 行业同步加大安全投入，在提升安全水平方面展开良性竞争。 Anthropic 还原则上支持通过立法，将企业可用于 AI 研发的算力规模与明确的安全目标或标准挂钩…</p><a href="https://www.ithome.com/1/050/401.htm" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">IT之家</div><h3>LG 将在 CES 2027 推出 LG Onspire，打造原生 AI 整车解决方案</h3><p>IT之家 12 月 31 日消息，LG 电子于美东时间 2026 年 12 月 30 日通过美通社（PR Newswire）发布新闻稿宣布， 将在 CES 2027 上推出旗下 AI 原生出行解决方案（AI Native Mobility Solutions）的全新统一品牌“LG Onspire” ，旨在帮助车企从“在车内叠加 AI 功能”迈向“从头围绕 AI 造车”。 通过将车载 AI、硬件与软件整合在同一品牌之下，LG Onspire 打通了车辆“感知 — 决策 — 执行”的全链路。随着汽车行业从软件定义汽车（SDV）向 AI 定义汽车（AIDV）演进，LG 车辆解决方案事业部（Vehicle Solution Company，简称 VS）也将自身愿景从“车轮上的生活空间”升级为“车轮上的鲜活智能”。在这一愿景中，汽车不再只是一个移动空间，而是能够理解乘员与周围环境、处理信息并协同驾驶与座舱体验的智能体。 “LG Onspire”一名由代表智能随时待命响应的“On”与寓意丰富每一段出行时刻的“Inspire”组合而成。该品牌在 LG 既有 SDV 平台、中间件及网络安全能力的基础上，通过 AI…</p><a href="https://www.ithome.com/1/050/367.htm" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">Solidot</div><h3>NSA 证实 ECC、DSA 和 Diffie-Hellman 加密技术存在弱点</h3><p>美国国家情报总监办公室（ODNI）、国家网络总监办公室（ONCD）、国家安全局（NSA）、网络安全与基础设施安全局（CISA）以及国家标准与技术研究院（NIST）五个美国联邦机构发表联合声明，称 AI 实验室分享了对现有公钥加密体系构成风险的新发现，呼吁加快过渡到后量子加密技术。声明列出了存在弱点需要加快更换的加密技术名单，其中包括：DSA（Digital Signature Algorithm），已弃用的 Diffie-Hellman（DH）参数组（如 IKE 第 22、23 和 24 组），除 P-384 或 P-521 之外的 ECC 密码学如 EC DH P-256、EC DSA P-256 或 Ed25519。其中椭圆曲线 ECC 加密技术的影响范围最为广泛，P-256 是很多 TLS 连接和数字证书的基础，Ed25519 则常用于 SSH 密钥和软件签名。</p><a href="https://www.solidot.org/story?sid=86304" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">Solidot</div><h3>主流媒体的评论版面出现越来越多的 AI 生成内容</h3><p>美国媒体的观点与评论版面（Op-Ed）出现越来越多的 AI 生成内容。今年夏天，亿万富翁、前对冲基金经理 Stanley Druckenmille 拒绝为一篇投稿给《华尔街日报》的 AI 生成评论《Let the Bond Market Speak》道歉，在读者发现该文的语言风格与大模型如出一辙之后，Druckenmiller 回应说他现在写什么都用 AI，就像做数学题用计算器。那么各大媒体的评论版面有多少内容是由 AI 生成的？对《华盛顿邮报》、《华尔街日报》、《纽约时报》、《金融时报》、《经济学人》和《大西洋月刊》六大媒体发表于 2025 年 9 月 1 日至 2026 年 11 月 19 日之间的 13,743 篇评论文章的分析显示：5.5% 的文章被标记为 AI 或混合（如用 AI 润色），352 篇文章完全由 AI 生成，其中包括 Druckenmiller 的专栏文章。标记为 AI 的比例从 2025 年秋季的 2.1% 上升至 2026 年春季的 4.2%，但近几个月有所下降。《华尔街日报》被标记为完全由 AI 生成的评论文章数量最多，高达 148 篇，占 352 篇的 42%。</p><a href="https://www.solidot.org/story?sid=86289" target="_blank" rel="noreferrer">查看原文</a></article></div></section><section class="section-card" id="产业-投融资-活动"><div class="section-head"><h2>产业 / 投融资 / 活动</h2><span>4 条</span></div><p class="section-note">资本、合作与大会正在放大行业方向感</p><div class="stories-grid"><article class="story-card"><div class="story-card__source">IT之家</div><h3>2026 年最后一次？OpenAI Codex 负责人 Tibo 称 12 月产品发布太密，承认还要再重置一次</h3><p>IT之家 12 月 31 日消息，OpenAI Codex 负责人 Thibault Sottiaux（Tibo）今日发文，就 Codex 用量限额反复重置一事道歉。 他表示，OpenAI 本月产品发布节奏过密，以及缺乏透明度。据介绍，OpenAI 在 12 月几周内接连上线 GPT-6.3 Astra、原生音视频理解、Codex 持久模式、Skydive、GPT-Live-1.2 和 GPT-Ada，“确实有些操之过急”，OpenAI“本应更加透明”。 据称，他在宣布“年内最后一次重置”时，实际上已经排好了下一次重置，但最后依然还预告“明天见”。 公开报道显示，GPT-6.3 Astra 于 12 月 11 日发布，付费用户额度被提高到上一代 Astra 的 3 倍；Codex 持久模式随 Astra 一同上线；Skydive 于 12 月 14 日发布，GPT-Live-1.2 于 12 月 18 日发布，GPT-Ada 则于 12 月 21 日作为 Voyager 计划的首个模型向部分合作伙伴开放。 关于重置机制，Tibo 明确否认是技术故障。他表示，重置 Codex…</p><a href="https://www.ithome.com/1/050/524.htm" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">IT之家</div><h3>确保芯片基板供应：消息称英伟达将斥资 9 万亿韩元支持三星电机扩产</h3><p>IT之家 12 月 31 日消息，《韩国经济日报》当地时间今日报道称，NVIDIA（英伟达）计划对三星电机 (SEM) 的 AI 半导体封装基板扩产项目 进行合计 9 万亿韩元 （IT之家注：现汇率约合 451.44 亿元人民币） 的投资 ，相关协议预计于 2027 年 1 月正式签署。 三星电机与英伟达于今年 10 月建立战略业务合作伙伴关系。 两家企业将共同出资提升三星电机位于韩国世宗市和釜山市的两座生产基地的基板产能 ，目标 2029 年建成全面量产系统。报道指出，世宗项目将获得 7 万亿韩元的英伟达投资，另外 2 万亿韩元则分配给釜山项目。 三星电机上周 举行了英伟达 Rubin GPU 用 ABF 封装基板的样品装载仪式 ，标志着这一基板正式进入样品验证过程，预计 2027 年下半年实现量产。 这并非英伟达支持基板供应商的首个案例 ：该企业已宣布向中国台湾地区半导体封装基板制造商景硕 (Kinsus) 投资超 10 亿美元现金，购买设备支持景硕桃园幼狮厂的扩产计划。 参考 https://www.hankyung.com/article/202612313542i</p><a href="https://www.ithome.com/1/050/370.htm" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">IT之家</div><h3>Meta 被指借 AI 开展裁员，25 名前员工申请暂时复职却遭法院驳回</h3><p>IT之家 12 月 31 日消息，据路透社报道，当地时间 30 日，美国加利福尼亚州奥克兰联邦地区法官威廉 · 奥里克驳回了 25 名 Meta 员工要求暂时复职的申请。这些员工指控 Meta 在挑选裁员对象时过度依赖 AI 工具，导致残障员工和休过病假的员工遭受歧视。 报道指出，这起诉讼始于今年 7 月， 是最早对雇主使用 AI 软件提出法律挑战的案件之一 。此次裁决也折射出劳动者因企业使用 AI 而诉诸法律时可能面临的维权难题。 奥里克认为，原告未能证明 Meta 之所以将自身列入裁员名单，是因为他们休过家庭假或病假，而非出于工作绩效方面的考量，“ 原告拿出的证据，还远不足以证明他们有望在这场官司中胜诉 。” Meta 和原告律师均未立即回应置评请求。Meta 此前否认存在不当行为， 强调裁员决定由人作出 。 今年 5 月，大举加码 AI 投资的 Meta 向 近 8000 名员工发出裁员通知 ，涉及人数约占全球员工总数的 10%。据IT之家了解，由于员工反对，Meta 随后小幅缩减了裁员规模。 原告指控，Meta 在决定裁撤哪些岗位时，借助 AI 工具 衡量员工的工作效率和 AI Token 消耗量…</p><a href="https://www.ithome.com/1/050/363.htm" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">Solidot</div><h3>Google 称其 Gemini 4 Hydrogen 和 Carbon 代码被盗</h3><p>Google 官方博客称，12 月 24-25 日该公司一个托管 Gemini 模型的独立云测试环境遭到入侵，攻击者利用涉及一个员工凭证的漏洞拷贝了 Gemini 4 Hydrogen 和 Gemini 4 Carbon 模型代码的副本。Google 已经切断了攻击者的访问，目前没有迹象表明模型遭到篡改、有内部人员参与，或客户数据、用户数据及训练数据被未经授权访问，也没有发现任何证据表明攻击者接触过其它模型，包括尚未发布的下一代模型产品。Google 正与执法部门合作对此次事件展开调查，查明攻击者身份。</p><a href="https://www.solidot.org/story?sid=86291" target="_blank" rel="noreferrer">查看原文</a></article></div></section><section class="section-card" id="其他-ai-科技动态"><div class="section-head"><h2>其他 AI 科技动态</h2><span>3 条</span></div><p class="section-note">零散动态中仍有值得继续跟踪的信号</p><div class="stories-grid"><article class="story-card"><div class="story-card__source">量子位</div><h3>威云创达Day 0支持Sand.ai新一代模型MAGI-2本地部署，加速AI视频创作技术落地</h3><a href="https://www.qbitai.com/2026/12/520260.html" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">量子位</div><h3>B站「AI无限竞技场」年度测评趋势：00后创作者占比超五成、生活兴趣测评更受青睐</h3><p>12月30日，B站「AI无限竞技场」发布2026 AI测评趋势观察，同步升级模型测评榜单</p><a href="https://www.qbitai.com/2026/12/520088.html" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">Solidot</div><h3>AI 音乐人在 Spotify 上大量流失听众</h3><p>对音乐流媒体平台 Spotify 上 18 位 AI 音乐人的跟踪显示，他们的听众数量过去半年大幅下降了 66%。在六月份他们有 1430 万听众，12 月跌至了 490 万。与此同时，Spotify 的用户数仍然在增长：根据该公司三季度财报，月活用户数从 6 月底的 7.77 亿增至 9 月底的 7.88 亿。人类音乐人也在流失听众，但下滑幅度没有如此巨大，有 1 万以上听众的人类音乐人的平均降幅为 19%，只有 2 位人类音乐人的听众数流失了一半甚至更多。AI 音乐的数量比以往任何时候都要多，但听众并没有转移到新的 AI 音乐人。</p><a href="https://www.solidot.org/story?sid=86295" target="_blank" rel="noreferrer">查看原文</a></article></div></section><section class="section-card" id="芯片-算力-推理"><div class="section-head"><h2>芯片 / 算力 / 推理</h2><span>3 条</span></div><p class="section-note">基础设施的效率叙事持续升温</p><div class="stories-grid"><article class="story-card"><div class="story-card__source">IT之家</div><h3>Anthropic CEO 阿莫迪：2027 年将把安全放在首位，哪怕牺牲 AI 模型研发速度</h3><p>IT之家 12 月 31 日消息，Anthropic 联合创始人兼 CEO 达里奥・阿莫迪（Dario Amodei）于美国东部时间 12 月 30 日 18:32（北京时间 12 月 31 日 7:32）在 X 平台发文，宣布将安全列为公司新一年的首要任务，即使这意味着放缓 AI 模型的研发进度。 阿莫迪透露，过去几个月里，Anthropic 已将部分最优秀的模型能力研发人员调往安全部门，并已取得显著进展。公司计划于明年 1 月进一步加大对安全工作的投入。 他还证实， Anthropic 成功抵御了本周发生的网络攻击，但他坦言，其中也存在相当大的运气成分。 此次表态源于阿莫迪对美国作家凯尔西・派珀（Kelsey Piper）一则帖文的回应。后者认为，以目前 AI 企业的安全防护水平，开发更强大的 AI 几乎无法带来任何地缘政治优势。 阿莫迪表示，认同批评者的观点，即如果知识产权和模型可以轻易被窃取，那么领先就毫无意义。 他呼吁整个 AI 行业同步加大安全投入，在提升安全水平方面展开良性竞争。 Anthropic 还原则上支持通过立法，将企业可用于 AI 研发的算力规模与明确的安全目标或标准挂钩…</p><a href="https://www.ithome.com/1/050/401.htm" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">IT之家</div><h3>七彩虹将推《凡人修仙传》动画联名 iGame AMD 主板</h3><p>IT之家 12 月 31 日消息，七彩虹 (Colorful) 今日预热了 iGame × 《凡人修仙传》动画联名产品系列中的主板产品。从右上角的图标可以确认， 这款主板基于 AMD 芯片组 。 如果仔细观察预热媒体资源中的这款主板，可以发现其 右上角散热装甲处印有《凡人修仙传》主题图案 ，同时其外形规格至少达到 Micro-ATX 水平。 结合主板电池位置、左下角电容排布，内存插槽反光、右下侧单一 SATA 接口凸出等细节来看，这款联名主板 有可能基于 iGame B850M ULTRA-OC V14 打造 ，当然也有可能基于全新设计。 ▲ iGame B850M ULTRA-OC V14 相关阅读： 《 七彩虹预热〈凡人修仙传〉动画联名 iGame 硬件，包含整机、显卡 》</p><a href="https://www.ithome.com/1/050/392.htm" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">IT之家</div><h3>确保芯片基板供应：消息称英伟达将斥资 9 万亿韩元支持三星电机扩产</h3><p>IT之家 12 月 31 日消息，《韩国经济日报》当地时间今日报道称，NVIDIA（英伟达）计划对三星电机 (SEM) 的 AI 半导体封装基板扩产项目 进行合计 9 万亿韩元 （IT之家注：现汇率约合 451.44 亿元人民币） 的投资 ，相关协议预计于 2027 年 1 月正式签署。 三星电机与英伟达于今年 10 月建立战略业务合作伙伴关系。 两家企业将共同出资提升三星电机位于韩国世宗市和釜山市的两座生产基地的基板产能 ，目标 2029 年建成全面量产系统。报道指出，世宗项目将获得 7 万亿韩元的英伟达投资，另外 2 万亿韩元则分配给釜山项目。 三星电机上周 举行了英伟达 Rubin GPU 用 ABF 封装基板的样品装载仪式 ，标志着这一基板正式进入样品验证过程，预计 2027 年下半年实现量产。 这并非英伟达支持基板供应商的首个案例 ：该企业已宣布向中国台湾地区半导体封装基板制造商景硕 (Kinsus) 投资超 10 亿美元现金，购买设备支持景硕桃园幼狮厂的扩产计划。 参考 https://www.hankyung.com/article/202612313542i</p><a href="https://www.ithome.com/1/050/370.htm" target="_blank" rel="noreferrer">查看原文</a></article></div></section>
+
+      <section class="section-card" id="timeline">
+        <div class="section-head"><h2>分源原文索引</h2><span>保留完整时间线，便于回查</span></div>
+        <p class="section-note">这里按媒体来源展开，方便从编辑部视角或来源可靠性视角回看当天信息流。</p>
+        <section class="section-card section-card--source" id="source-量子位"><div class="section-head"><h2>量子位</h2></div><div class="source-list"><article class="source-item"><div class="source-meta">Thu, 31 Dec 2026 03:41:23 +0000</div><h3>200+任务零样本泛化、89倍效率硬刚GPT-Ada！具身模型“支楞”起来了</h3><a href="https://www.qbitai.com/2026/12/520277.html" target="_blank" rel="noreferrer">原文链接</a></article><article class="source-item"><div class="source-meta">Thu, 31 Dec 2026 03:16:53 +0000</div><h3>威云创达Day 0支持Sand.ai新一代模型MAGI-2本地部署，加速AI视频创作技术落地</h3><a href="https://www.qbitai.com/2026/12/520260.html" target="_blank" rel="noreferrer">原文链接</a></article><article class="source-item"><div class="source-meta">Wed, 30 Dec 2026 10:13:28 +0000</div><h3>元点机器人达成全球首个5000台消费级人形机器人量产交付，全球首度开放消费级人形机器人量产工厂</h3><p>12 月 29 日，乐享科技旗下元点机器人在苏州举行M1人形机器人5000台量产下线交付仪式</p><a href="https://www.qbitai.com/2026/12/520116.html" target="_blank" rel="noreferrer">原文链接</a></article><article class="source-item"><div class="source-meta">Wed, 30 Dec 2026 08:09:17 +0000</div><h3>高德发布具身仿真平台ABot-Sim 0，打通具身仿真训练全链路，真机补拣货成功率超90%</h3><a href="https://www.qbitai.com/2026/12/520106.html" target="_blank" rel="noreferrer">原文链接</a></article><article class="source-item"><div class="source-meta">Wed, 30 Dec 2026 07:52:09 +0000</div><h3>小米发布Xiaomi-Robotics-2，走向真实世界的通用机器人基座模型</h3><a href="https://www.qbitai.com/2026/12/520099.html" target="_blank" rel="noreferrer">原文链接</a></article><article class="source-item"><div class="source-meta">Wed, 30 Dec 2026 06:13:28 +0000</div><h3>B站「AI无限竞技场」年度测评趋势：00后创作者占比超五成、生活兴趣测评更受青睐</h3><p>12月30日，B站「AI无限竞技场」发布2026 AI测评趋势观察，同步升级模型测评榜单</p><a href="https://www.qbitai.com/2026/12/520088.html" target="_blank" rel="noreferrer">原文链接</a></article><article class="source-item"><div class="source-meta">Wed, 30 Dec 2026 06:06:28 +0000</div><h3>阿里发布新一代语音模型Qwen-Audio-4，语音合成登顶全球第一</h3><a href="https://www.qbitai.com/2026/12/520085.html" target="_blank" rel="noreferrer">原文链接</a></article><article class="source-item"><div class="source-meta">Tue, 29 Dec 2026 09:43:52 +0000</div><h3>周鸿祎：智能体将成未来网络攻防主体，360推出AI全自动防御体系</h3><a href="https://www.qbitai.com/2026/12/520070.html" target="_blank" rel="noreferrer">原文链接</a></article></div></section><section class="section-card section-card--source" id="source-雷锋网"><div class="section-head"><h2>雷锋网</h2></div><div class="source-list"><article class="source-item"><h3>[抓取失败] https://www.leiphone.com/feed</h3><p>HTTP Error 403: Forbidden</p></article></div></section><section class="section-card section-card--source" id="source-36氪"><div class="section-head"><h2>36氪</h2></div><div class="source-list"><article class="source-item"><h3>[解析失败] https://36kr.com/feed</h3><p>not well-formed (invalid token): line 10, column 168</p></article></div></section><section class="section-card section-card--source" id="source-it之家"><div class="section-head"><h2>IT之家</h2></div><div class="source-list"><article class="source-item"><div class="source-meta">Thu, 31 Dec 2026 09:41:30 GMT</div><h3>2026 年最后一次？OpenAI Codex 负责人 Tibo 称 12 月产品发布太密，承认还要再重置一次</h3><p>IT之家 12 月 31 日消息，OpenAI Codex 负责人 Thibault Sottiaux（Tibo）今日发文，就 Codex 用量限额反复重置一事道歉。 他表示，OpenAI 本月产品发布节奏过密，以及缺乏透明度。据介绍，OpenAI 在 12 月几周内接连上线 GPT-6.3 Astra、原生音视频理解、Codex 持久模式、Skydive、GPT-Live-1.2 和 GPT-Ada，“确实有些操之过急”，OpenAI“本应更加透明”。 据称，他在宣布“年内最后一次重置”时，实际上已经排好了下一次重置，但最后依然还预告“明天见”。 公开报道显示，GPT-6.3 Astra 于 12 月 11 日发布，付费用户额度被提高到上一代 Astra 的 3 倍；Codex 持久模式随 Astra 一同上线；Skydive 于 12 月 14 日发布，GPT-Live-1.2 于 12 月 18 日发布，GPT-Ada 则于 12 月 21 日作为 Voyager 计划的首个模型向部分合作伙伴开放。 关于重置机制，Tibo 明确否认是技术故障。他表示，重置 Codex…</p><a href="https://www.ithome.com/1/050/524.htm" target="_blank" rel="noreferrer">原文链接</a></article><article class="source-item"><div class="source-meta">Thu, 31 Dec 2026 09:20:52 GMT</div><h3>2027 年 2 月 1 日起，原优酷移动相关虚拟运营商业务将由阿里通信承接运营</h3><p>IT之家 12 月 31 日消息，阿里通信今日发布公告， 自 2027 年 2 月 1 日起，原优酷移动相关虚拟运营商业务，将由阿里通信承接运营 。 IT之家附公告原文如下： 关于承接优酷移动转售业务的公告 尊敬的用户： 为进一步优化业务资源配置、提升用户服务体验，自 2027 年 2 月 1 日起，原优酷移动相关虚拟运营商业务，将由阿里通信承接运营。 业务承接期间，阿里通信与优酷将全力做好服务衔接工作，用户号码、套餐及各项业务服务的使用不受影响，广大用户的各项权益将得到切实保障。 如有疑问，可通过优酷通信及阿里通信官方旗舰店咨询，或拨打客服热线 10029。 感谢您一直以来的信任与支持。 延伸阅读 阿里通信是阿里巴巴集团旗下的虚拟运营商品牌，2014 年 5 月推出“亲心”品牌并开放 1709 号段预约，其客服热线 10029 采用了与基础电信运营商 100xx 形式一致的号码，主要面向淘宝、天猫等阿里平台用户提供服务。 优酷移动则是合一集团（优酷土豆）于 2015 年推出的通信业务品牌，2015 年 10 月 13 日首次开放官网抢号，使用 170 开头、联通制式的号卡，并将手机号与优酷土豆黄金会员等权益绑定。…</p><a href="https://www.ithome.com/1/050/510.htm" target="_blank" rel="noreferrer">原文链接</a></article><article class="source-item"><div class="source-meta">Thu, 31 Dec 2026 09:05:04 GMT</div><h3>机器人送外卖上楼，骑手都发愁的 9000 户超大型小区打通配送“最后一百米”</h3><p>IT之家 12 月 31 日消息，面对占地广、楼栋分散的大型社区，快递、外卖如何更快送到居民家门口？据央视新闻今日报道，在四川成都， 一批配送机器人开始接手社区配送的“最后一百米” ，让末端配送更高效。 在成都市温江区的一个小区里，多台智能配送机器人正穿梭于楼栋之间。依靠自主导航、智能避障，以及与电梯、门禁系统联动，机器人可自主完成从小区入口到居民家门口的配送。 这个小区共有 50 栋住宅楼、约 9000 户住户，每天有近 1000 单外卖需要配送。由于楼栋分布分散，外卖骑手、快递员在找楼栋、等待电梯等环节往往要消耗大量时间。 外卖骑手朱正春：42 栋走到 17 栋，甚至 5 栋， 来回差不多半小时 ，单子多，根本送不过来。 为解决这一难题，今年 9 月开始，小区物业引入智能配送机器人。过去由骑手全程完成的配送，逐渐变成骑手与机器人分段接力。机器人可实现 24 小时运行，雨雪天气也能正常工作。 目前，机器人在该小区的日均配送订单超过 500 单 。 IT之家查询发现， 还有成都企业研发了全球首款智能垃圾上门清收机器人 ，用户可以通过手机…</p><a href="https://www.ithome.com/1/050/465.htm" target="_blank" rel="noreferrer">原文链接</a></article><article class="source-item"><div class="source-meta">Thu, 31 Dec 2026 08:40:58 GMT</div><h3>“我爸刷 AI 短剧刷魔怔了”：父亲把亲女儿当“心机女”、把女婿当“抢房贼”</h3><p>IT之家 12 月 31 日消息，广州日报本月报道，AI 短剧正越来越多地占据部分老年人的日常生活。有人每天观看四五个小时，有人刷到凌晨一两点。 还有人把剧中的婆媳矛盾、家产争夺和“逆袭”情节带入现实，与家人产生隔阂。 案例一：68 岁阿姨每天花四五个小时刷短剧 68 岁的徐姨几年前从北方来到南方，帮忙照看孙辈。随着孙辈长大，电视被占用，她转向手机，看短剧的时间从每天一两个小时增至四五个小时。 她曾向儿子展示一条 AI 短剧的宣传视频，暗示“婆婆被儿媳欺负”。儿子解释这是 AI 生成的，她却半信半疑。 案例二：父亲把女儿当成剧中的“心机女”，女婿是图谋房车的“假想敌” 博主张静（化名）的父亲退休后开始看短剧，至今约一年。前半年看的是真人短剧，后半年转向 AI 短剧。 渐渐地，他分不清剧情和生活。在他眼里，女儿成了觊觎家产的“心机女”，又像是被丈夫家暴、却反过来帮着欺负父母的人。女婿则被他当成图谋房车和钱财的“假想敌”。 张静说“我爸刷 AI 短剧刷魔怔了”，父亲变得急躁易怒，过去能好好商量的事，如今很难沟通。 曾经亲密的父女关系，也一点点冷淡了下来。 案例三：曾经把“家和万事兴”挂在嘴边的父亲变了…</p><a href="https://www.ithome.com/1/050/412.htm" target="_blank" rel="noreferrer">原文链接</a></article><article class="source-item"><div class="source-meta">Thu, 31 Dec 2026 08:38:14 GMT</div><h3>《金融时报》：2027 年将成 AI 硬件之年，苹果、OpenAI 等竞逐智能手机替代赛道</h3><p>IT之家 12 月 31 日消息，英国《金融时报》今日发文称，2027 年全球市场将迎来一大批搭载 AI 技术的新设备，各大厂商希望借此让虚拟助手走出智能手机，融入人们日常生活的更多场景。 AI 硬件有望成为明年 1 月在美国拉斯维加斯举行的 CES 国际消费电子展的一大看点。备受期待的苹果智能眼镜和 OpenAI 首款消费电子设备预计也将在明年陆续亮相。 过去 20 年里，智能手机不断整合相机、音乐播放器、GPS 导航仪、游戏机乃至电视等独立设备的功能。如今，随着 iPhone 即将迈入第三个十年，智能手机市场趋于饱和，这一趋势正在发生逆转。 AI 技术为有意挑战苹果和谷歌移动市场主导地位的企业提供了新的机会。 Nothing 创始人兼 CEO 裴宇（Carl Pei）认为，硬件行业正在迎来复兴。几年前，业界一度认为智能手机已经是消费电子设备的终极形态，如今人们又开始重新探索其他可能性。 Arm AI 设备业务负责人克里斯・伯吉（Chris Bergey）表示，能够在后台默默收集数据的“环境计算”设备，是本届 CES 开幕前最受关注的方向，未来将出现许多无需紧盯屏幕的应用场景。…</p><a href="https://www.ithome.com/1/050/405.htm" target="_blank" rel="noreferrer">原文链接</a></article><article class="source-item"><div class="source-meta">Thu, 31 Dec 2026 08:23:21 GMT</div><h3>Anthropic CEO 阿莫迪：2027 年将把安全放在首位，哪怕牺牲 AI 模型研发速度</h3><p>IT之家 12 月 31 日消息，Anthropic 联合创始人兼 CEO 达里奥・阿莫迪（Dario Amodei）于美国东部时间 12 月 30 日 18:32（北京时间 12 月 31 日 7:32）在 X 平台发文，宣布将安全列为公司新一年的首要任务，即使这意味着放缓 AI 模型的研发进度。 阿莫迪透露，过去几个月里，Anthropic 已将部分最优秀的模型能力研发人员调往安全部门，并已取得显著进展。公司计划于明年 1 月进一步加大对安全工作的投入。 他还证实， Anthropic 成功抵御了本周发生的网络攻击，但他坦言，其中也存在相当大的运气成分。 此次表态源于阿莫迪对美国作家凯尔西・派珀（Kelsey Piper）一则帖文的回应。后者认为，以目前 AI 企业的安全防护水平，开发更强大的 AI 几乎无法带来任何地缘政治优势。 阿莫迪表示，认同批评者的观点，即如果知识产权和模型可以轻易被窃取，那么领先就毫无意义。 他呼吁整个 AI 行业同步加大安全投入，在提升安全水平方面展开良性竞争。 Anthropic 还原则上支持通过立法，将企业可用于 AI 研发的算力规模与明确的安全目标或标准挂钩…</p><a href="https://www.ithome.com/1/050/401.htm" target="_blank" rel="noreferrer">原文链接</a></article><article class="source-item"><div class="source-meta">Thu, 31 Dec 2026 08:10:48 GMT</div><h3>“大号安卓手机”：三星 16 英寸 Googlebook 笔记本证件照首曝</h3><p>IT之家 12 月 31 日消息，科技媒体 SamMobile 今天（12 月 31 日）发布博文， 称在韩国 Safety Korea 数据库中发现三星 16 英寸 Googlebook 安卓笔记本的踪迹，型号为 XE960XSA。 系统方面，这款安卓笔记本搭载基于安卓的 Googlebook OS 平台，三星可能会在原版基础上略作定制，并加入 One UI 的界面与功能。 配置方面，该机预计采用高通骁龙 X Elite 系列处理器，配备 16GB 内存，并支持 6GHz 频段的 Wi-Fi，即 Wi-Fi 6E 或 Wi-Fi 7。 电池方面，IT之家此前报道，贸易记录显示， 16 英寸版本的电池额定容量为 60.6Wh ，与 Galaxy Book 4 Edge（16 英寸）相同，预估上市后宣传的典型值为 61.8Wh。 外观上，从认证图片来看，新机沿用了 Galaxy Book 6 Pro 与 Galaxy Book 6 Ultra 的极简设计语言，顶盖上方仅有一枚小巧的三星 Logo，配色为银色。 相关阅读： 《 三星 16 英寸 Googlebook 安卓笔记本曝光，额定 60.6Wh 电池 》</p><a href="https://www.ithome.com/1/050/396.htm" target="_blank" rel="noreferrer">原文链接</a></article><article class="source-item"><div class="source-meta">Thu, 31 Dec 2026 08:00:10 GMT</div><h3>Claude 偷偷采集“电脑指纹”，Anthropic 遭用户起诉</h3><p>IT之家 12 月 31 日消息，据 MLQ.ai 报道，两名 Claude 订阅用户于当地时间 2026 年 12 月 30 日向美国加州北区联邦地区法院旧金山分院提起拟议集体诉讼，起诉 Anthropic。案号为 3:26-cv-17205，案件由原告律所 Hall Attorneys 等提交，核心争议直指 Anthropic 于 12 月在 Claude 桌面端暗中运行的隐藏设备检测程序“Umber Finch”。 根据原告律所 Hall Attorneys 公布的盖章起诉书副本，两名原告分别是来自得克萨斯州科利维尔的瑞安・博斯韦尔（Ryan Boswell）与来自密歇根州弗拉特罗克的詹姆斯・唐尼（James Downey）。诉状指控称，Anthropic 借助 Claude 桌面端的例行更新，在用户电脑中安装了一个可检查本机信息并回传报告的程序。 “在运行检查之前，Claude Desktop 曾请求许可。它问的是 Anthropic，却从未问过用户。” 诉状在开篇写道。律所同时在案件页面注明，目前起诉书内容仅属原告指控，法院尚未作出事实认定，也未认证任何集体。 这份长达 56 页的起诉书在很大程度上援引了…</p><a href="https://www.ithome.com/1/050/394.htm" target="_blank" rel="noreferrer">原文链接</a></article><article class="source-item"><div class="source-meta">Thu, 31 Dec 2026 07:47:38 GMT</div><h3>七彩虹将推《凡人修仙传》动画联名 iGame AMD 主板</h3><p>IT之家 12 月 31 日消息，七彩虹 (Colorful) 今日预热了 iGame × 《凡人修仙传》动画联名产品系列中的主板产品。从右上角的图标可以确认， 这款主板基于 AMD 芯片组 。 如果仔细观察预热媒体资源中的这款主板，可以发现其 右上角散热装甲处印有《凡人修仙传》主题图案 ，同时其外形规格至少达到 Micro-ATX 水平。 结合主板电池位置、左下角电容排布，内存插槽反光、右下侧单一 SATA 接口凸出等细节来看，这款联名主板 有可能基于 iGame B850M ULTRA-OC V14 打造 ，当然也有可能基于全新设计。 ▲ iGame B850M ULTRA-OC V14 相关阅读： 《 七彩虹预热〈凡人修仙传〉动画联名 iGame 硬件，包含整机、显卡 》</p><a href="https://www.ithome.com/1/050/392.htm" target="_blank" rel="noreferrer">原文链接</a></article><article class="source-item"><div class="source-meta">Thu, 31 Dec 2026 07:10:04 GMT</div><h3>确保芯片基板供应：消息称英伟达将斥资 9 万亿韩元支持三星电机扩产</h3><p>IT之家 12 月 31 日消息，《韩国经济日报》当地时间今日报道称，NVIDIA（英伟达）计划对三星电机 (SEM) 的 AI 半导体封装基板扩产项目 进行合计 9 万亿韩元 （IT之家注：现汇率约合 451.44 亿元人民币） 的投资 ，相关协议预计于 2027 年 1 月正式签署。 三星电机与英伟达于今年 10 月建立战略业务合作伙伴关系。 两家企业将共同出资提升三星电机位于韩国世宗市和釜山市的两座生产基地的基板产能 ，目标 2029 年建成全面量产系统。报道指出，世宗项目将获得 7 万亿韩元的英伟达投资，另外 2 万亿韩元则分配给釜山项目。 三星电机上周 举行了英伟达 Rubin GPU 用 ABF 封装基板的样品装载仪式 ，标志着这一基板正式进入样品验证过程，预计 2027 年下半年实现量产。 这并非英伟达支持基板供应商的首个案例 ：该企业已宣布向中国台湾地区半导体封装基板制造商景硕 (Kinsus) 投资超 10 亿美元现金，购买设备支持景硕桃园幼狮厂的扩产计划。 参考 https://www.hankyung.com/article/202612313542i</p><a href="https://www.ithome.com/1/050/370.htm" target="_blank" rel="noreferrer">原文链接</a></article><article class="source-item"><div class="source-meta">Thu, 31 Dec 2026 07:09:42 GMT</div><h3>LG 将在 CES 2027 推出 LG Onspire，打造原生 AI 整车解决方案</h3><p>IT之家 12 月 31 日消息，LG 电子于美东时间 2026 年 12 月 30 日通过美通社（PR Newswire）发布新闻稿宣布， 将在 CES 2027 上推出旗下 AI 原生出行解决方案（AI Native Mobility Solutions）的全新统一品牌“LG Onspire” ，旨在帮助车企从“在车内叠加 AI 功能”迈向“从头围绕 AI 造车”。 通过将车载 AI、硬件与软件整合在同一品牌之下，LG Onspire 打通了车辆“感知 — 决策 — 执行”的全链路。随着汽车行业从软件定义汽车（SDV）向 AI 定义汽车（AIDV）演进，LG 车辆解决方案事业部（Vehicle Solution Company，简称 VS）也将自身愿景从“车轮上的生活空间”升级为“车轮上的鲜活智能”。在这一愿景中，汽车不再只是一个移动空间，而是能够理解乘员与周围环境、处理信息并协同驾驶与座舱体验的智能体。 “LG Onspire”一名由代表智能随时待命响应的“On”与寓意丰富每一段出行时刻的“Inspire”组合而成。该品牌在 LG 既有 SDV 平台、中间件及网络安全能力的基础上，通过 AI…</p><a href="https://www.ithome.com/1/050/367.htm" target="_blank" rel="noreferrer">原文链接</a></article><article class="source-item"><div class="source-meta">Thu, 31 Dec 2026 07:03:14 GMT</div><h3>Meta 被指借 AI 开展裁员，25 名前员工申请暂时复职却遭法院驳回</h3><p>IT之家 12 月 31 日消息，据路透社报道，当地时间 30 日，美国加利福尼亚州奥克兰联邦地区法官威廉 · 奥里克驳回了 25 名 Meta 员工要求暂时复职的申请。这些员工指控 Meta 在挑选裁员对象时过度依赖 AI 工具，导致残障员工和休过病假的员工遭受歧视。 报道指出，这起诉讼始于今年 7 月， 是最早对雇主使用 AI 软件提出法律挑战的案件之一 。此次裁决也折射出劳动者因企业使用 AI 而诉诸法律时可能面临的维权难题。 奥里克认为，原告未能证明 Meta 之所以将自身列入裁员名单，是因为他们休过家庭假或病假，而非出于工作绩效方面的考量，“ 原告拿出的证据，还远不足以证明他们有望在这场官司中胜诉 。” Meta 和原告律师均未立即回应置评请求。Meta 此前否认存在不当行为， 强调裁员决定由人作出 。 今年 5 月，大举加码 AI 投资的 Meta 向 近 8000 名员工发出裁员通知 ，涉及人数约占全球员工总数的 10%。据IT之家了解，由于员工反对，Meta 随后小幅缩减了裁员规模。 原告指控，Meta 在决定裁撤哪些岗位时，借助 AI 工具 衡量员工的工作效率和 AI Token 消耗量…</p><a href="https://www.ithome.com/1/050/363.htm" target="_blank" rel="noreferrer">原文链接</a></article></div></section><section class="section-card section-card--source" id="source-solidot"><div class="section-head"><h2>Solidot</h2></div><div class="source-list"><article class="source-item"><div class="source-meta">Thu, 31 Dec 2026 16:18:49 +0800</div><h3>NSA 证实 ECC、DSA 和 Diffie-Hellman 加密技术存在弱点</h3><p>美国国家情报总监办公室（ODNI）、国家网络总监办公室（ONCD）、国家安全局（NSA）、网络安全与基础设施安全局（CISA）以及国家标准与技术研究院（NIST）五个美国联邦机构发表联合声明，称 AI 实验室分享了对现有公钥加密体系构成风险的新发现，呼吁加快过渡到后量子加密技术。声明列出了存在弱点需要加快更换的加密技术名单，其中包括：DSA（Digital Signature Algorithm），已弃用的 Diffie-Hellman（DH）参数组（如 IKE 第 22、23 和 24 组），除 P-384 或 P-521 之外的 ECC 密码学如 EC DH P-256、EC DSA P-256 或 Ed25519。其中椭圆曲线 ECC 加密技术的影响范围最为广泛，P-256 是很多 TLS 连接和数字证书的基础，Ed25519 则常用于 SSH 密钥和软件签名。</p><a href="https://www.solidot.org/story?sid=86304" target="_blank" rel="noreferrer">原文链接</a></article><article class="source-item"><div class="source-meta">Thu, 31 Dec 2026 15:14:19 +0800</div><h3>SpaceX 利用 Anthropic 蒸馏训练 Grok</h3><p>SpaceX 的现任和前任员工透露，该公司工程师在日常工作和编写代码时严重依赖 Anthropic 的 Claude 及其它 AI 工具。其中两人表示，SpaceX 的工程师还曾秘密利用 Anthropic 的模型训练其 Grok 聊天机器人。使用一个 AI 模型的回答训练另一个模型的被称为“蒸馏”，这已成为科技行业普遍的做法。Anthropic 的服务条款禁止这种行为。当 Anthropic 的高层得知 SpaceX 工程师的行为程度时，他们向 SpaceX 的领导层提出了投诉。随后 SpaceX 切断了其员工的访问权限，特斯拉员工也随之失去了访问权限。SpaceX 还叫停了涉及数百名员工利用 Anthropic 的 AI 训练 Grok 的项目。一年多来，SpaceX 一直在使用 Anthropic 的模型改进 Grok，每当 Anthropic 切断其访问权限时，SpaceX 就会寻找新的变通方法。这种拉锯战表明，尽管科技公司彼此之间已形成深度依赖，但为了在 AI 竞赛中保持竞争力，它们仍不惜代价。</p><a href="https://www.solidot.org/story?sid=86303" target="_blank" rel="noreferrer">原文链接</a></article><article class="source-item"><div class="source-meta">Wed, 30 Dec 2026 18:01:12 +0800</div><h3>Meta AI 负责人汪滔在闭门会议称人类相对于 AI 而言是蠢货</h3><p>根据《纽约时报》获得并验证过的一份录音，Meta 首席 AI 官汪滔在今年夏天的一个闭门会上告诉与座的硅谷创业公司创始人，“总有一天，在座的各位都会明白，资本主义从根本上说是一种错误的追求。真正能推动社会走向良性发展、让整个社会真正运转起来的，必然是某种截然不同的东西，绝非仅仅怀揣着理想主义的愿景去创办一家企业。”汪滔去年被扎克伯格（Mark Zuckerberg）挑选出来去领导该公司的 AI 实验室 Meta Superintelligence Labs。他在会上反复强调，AI 作为一种技术将取代人类劳动者，可能会对社会造成伤害。“我们将意识到，AI 在赚钱上显然比我们更强。我们简直是蠢货。人类太蠢了。在做生意上 AI 绝对会比人类更胜一筹。”他表示加入 Meta 是因为该公司属于少数几家将掌控全球经济的 AI 实验室之一。他称自己有“不祥的预感”：少数科技巨头将变成一个虹吸管，一点点掏空整个人类社会与经济，就像在吸食骨髓。与其在事后变成一具枯骨，不如加入参与这一人类历史事件。他认为，AI 所创造的巨大财富将促使各国政府转型为福利国家。而在由 AI…</p><a href="https://www.solidot.org/story?sid=86297" target="_blank" rel="noreferrer">原文链接</a></article><article class="source-item"><div class="source-meta">Wed, 30 Dec 2026 15:43:47 +0800</div><h3>AI 音乐人在 Spotify 上大量流失听众</h3><p>对音乐流媒体平台 Spotify 上 18 位 AI 音乐人的跟踪显示，他们的听众数量过去半年大幅下降了 66%。在六月份他们有 1430 万听众，12 月跌至了 490 万。与此同时，Spotify 的用户数仍然在增长：根据该公司三季度财报，月活用户数从 6 月底的 7.77 亿增至 9 月底的 7.88 亿。人类音乐人也在流失听众，但下滑幅度没有如此巨大，有 1 万以上听众的人类音乐人的平均降幅为 19%，只有 2 位人类音乐人的听众数流失了一半甚至更多。AI 音乐的数量比以往任何时候都要多，但听众并没有转移到新的 AI 音乐人。</p><a href="https://www.solidot.org/story?sid=86295" target="_blank" rel="noreferrer">原文链接</a></article><article class="source-item"><div class="source-meta">Tue, 29 Dec 2026 23:02:49 +0800</div><h3>Google 称其 Gemini 4 Hydrogen 和 Carbon 代码被盗</h3><p>Google 官方博客称，12 月 24-25 日该公司一个托管 Gemini 模型的独立云测试环境遭到入侵，攻击者利用涉及一个员工凭证的漏洞拷贝了 Gemini 4 Hydrogen 和 Gemini 4 Carbon 模型代码的副本。Google 已经切断了攻击者的访问，目前没有迹象表明模型遭到篡改、有内部人员参与，或客户数据、用户数据及训练数据被未经授权访问，也没有发现任何证据表明攻击者接触过其它模型，包括尚未发布的下一代模型产品。Google 正与执法部门合作对此次事件展开调查，查明攻击者身份。</p><a href="https://www.solidot.org/story?sid=86291" target="_blank" rel="noreferrer">原文链接</a></article><article class="source-item"><div class="source-meta">Tue, 29 Dec 2026 21:16:11 +0800</div><h3>主流媒体的评论版面出现越来越多的 AI 生成内容</h3><p>美国媒体的观点与评论版面（Op-Ed）出现越来越多的 AI 生成内容。今年夏天，亿万富翁、前对冲基金经理 Stanley Druckenmille 拒绝为一篇投稿给《华尔街日报》的 AI 生成评论《Let the Bond Market Speak》道歉，在读者发现该文的语言风格与大模型如出一辙之后，Druckenmiller 回应说他现在写什么都用 AI，就像做数学题用计算器。那么各大媒体的评论版面有多少内容是由 AI 生成的？对《华盛顿邮报》、《华尔街日报》、《纽约时报》、《金融时报》、《经济学人》和《大西洋月刊》六大媒体发表于 2025 年 9 月 1 日至 2026 年 11 月 19 日之间的 13,743 篇评论文章的分析显示：5.5% 的文章被标记为 AI 或混合（如用 AI 润色），352 篇文章完全由 AI 生成，其中包括 Druckenmiller 的专栏文章。标记为 AI 的比例从 2025 年秋季的 2.1% 上升至 2026 年春季的 4.2%，但近几个月有所下降。《华尔街日报》被标记为完全由 AI 生成的评论文章数量最多，高达 148 篇，占 352 篇的 42%。</p><a href="https://www.solidot.org/story?sid=86289" target="_blank" rel="noreferrer">原文链接</a></article></div></section>
+      </section>
+
+      <section class="section-card" id="errors"><div class="section-head"><h2>抓取异常</h2><span>不影响当期页面生成</span></div><ul class="error-list"><li class="error-item"><strong>雷锋网</strong><span>[抓取失败] https://www.leiphone.com/feed</span><em>HTTP Error 403: Forbidden</em></li><li class="error-item"><strong>36氪</strong><span>[解析失败] https://36kr.com/feed</span><em>not well-formed (invalid token): line 10, column 168</em></li></ul></section>
+      <div class="footer-note">本页由本地脚本自动生成，可配合 launchd 每日运行；纯文本备份与归档页同目录可用。</div>
+    </main>
+  </div>
+</body>
+</html>
