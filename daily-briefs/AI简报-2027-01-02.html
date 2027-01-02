@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>中文 AI 资讯简报 · 2027-01-02</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f5f4f1;
+      --bg-soft: #eeece7;
+      --paper: #fffdfa;
+      --paper-2: #f8f5ef;
+      --text: #28312d;
+      --muted: #6f7771;
+      --line: rgba(56, 68, 62, 0.10);
+      --accent: #7a9b86;
+      --accent-2: #c7b293;
+      --shadow: 0 16px 45px rgba(60, 72, 66, 0.08);
+      --radius: 22px;
+      --radius-sm: 14px;
+      --font: "DM Sans", "Noto Sans SC", system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font);
+      background:
+        radial-gradient(circle at top left, rgba(122, 155, 134, 0.12), transparent 32%),
+        radial-gradient(circle at top right, rgba(199, 178, 147, 0.14), transparent 28%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    a { color: #6d8878; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .app-shell {
+      width: min(1360px, calc(100vw - 32px));
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 220px minmax(0, 1fr);
+      gap: 24px;
+      padding: 24px 0 40px;
+    }
+    .toc {
+      position: sticky;
+      top: 18px;
+      height: calc(100vh - 36px);
+      overflow: auto;
+      background: rgba(255, 253, 250, 0.76);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 18px 14px 20px;
+      box-shadow: var(--shadow);
+    }
+    .toc h1 {
+      font-size: 0.95rem;
+      margin: 0 0 10px;
+      letter-spacing: 0.06em;
+    }
+    .toc p {
+      margin: 0 0 14px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .toc-link {
+      display: block;
+      margin: 6px 0;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: transparent;
+      color: #49524d;
+      border: 1px solid transparent;
+      font-size: 0.9rem;
+    }
+    .toc-link:hover {
+      text-decoration: none;
+      background: rgba(122, 155, 134, 0.08);
+      border-color: rgba(122, 155, 134, 0.16);
+    }
+    .main {
+      min-width: 0;
+    }
+    .hero {
+      background: linear-gradient(145deg, rgba(255, 253, 250, 0.96), rgba(248, 245, 239, 0.96));
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      padding: 34px 34px 28px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      position: relative;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -80px;
+      top: -80px;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(122, 155, 134, 0.16), transparent 68%);
+      pointer-events: none;
+    }
+    .eyebrow {
+      font-size: 0.8rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+    .hero h2 {
+      margin: 0;
+      font-size: clamp(2rem, 4vw, 3.4rem);
+      line-height: 1.08;
+      letter-spacing: -0.04em;
+      max-width: 10em;
+    }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 14px;
+      margin-top: 18px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    .hero-copy {
+      max-width: 820px;
+      margin-top: 20px;
+      font-size: 1.02rem;
+      color: #39423d;
+    }
+    .hero-copy--muted {
+      color: var(--muted);
+    }
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 28px;
+    }
+    .stat-card {
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 16px 16px 14px;
+    }
+    .stat-card strong {
+      display: block;
+      font-size: 1.45rem;
+      margin-bottom: 4px;
+    }
+    .stat-card span {
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .section-card {
+      margin-top: 22px;
+      background: rgba(255, 253, 250, 0.94);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 24px;
+    }
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .section-head h2 {
+      margin: 0;
+      font-size: 1.2rem;
+      letter-spacing: -0.02em;
+    }
+    .section-head span {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .section-note {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .theme-grid,
+    .insight-grid,
+    .stories-grid {
+      display: grid;
+      gap: 14px;
+    }
+    .theme-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .insight-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .stories-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .theme-pill,
+    .insight-card,
+    .story-card,
+    .source-item {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 16px;
+    }
+    .theme-pill {
+      border-top: 3px solid var(--accent);
+    }
+    .theme-pill__top {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+    .theme-pill p,
+    .insight-card p,
+    .story-card p,
+    .source-item p {
+      margin: 0;
+      color: #44504a;
+      font-size: 0.95rem;
+    }
+    .theme-pill small {
+      display: block;
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+    .insight-columns {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 18px;
+      align-items: start;
+    }
+    .insight-side {
+      display: grid;
+      gap: 14px;
+    }
+    .insight-side ul {
+      margin: 10px 0 0 18px;
+      padding: 0;
+      color: #425049;
+    }
+    .insight-side li + li {
+      margin-top: 8px;
+    }
+    .story-card__source,
+    .source-meta {
+      color: var(--muted);
+      font-size: 0.82rem;
+      letter-spacing: 0.04em;
+      margin-bottom: 8px;
+    }
+    .story-card h3,
+    .source-item h3,
+    .insight-card h3 {
+      margin: 0 0 10px;
+      font-size: 1rem;
+      line-height: 1.4;
+    }
+    .story-card a,
+    .source-item a {
+      display: inline-block;
+      margin-top: 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .source-list {
+      display: grid;
+      gap: 12px;
+    }
+    .error-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 12px;
+    }
+    .error-item {
+      display: grid;
+      gap: 4px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: #fff;
+      border: 1px solid rgba(182, 123, 114, 0.18);
+    }
+    .error-item strong {
+      color: #8f5a53;
+    }
+    .footer-note {
+      color: var(--muted);
+      text-align: center;
+      font-size: 0.86rem;
+      padding: 18px 0 8px;
+    }
+    @media (max-width: 1100px) {
+      .app-shell {
+        grid-template-columns: 1fr;
+      }
+      .toc {
+        position: relative;
+        top: 0;
+        height: auto;
+      }
+    }
+    @media (max-width: 860px) {
+      .hero,
+      .section-card {
+        padding: 18px;
+      }
+      .hero-stats,
+      .theme-grid,
+      .insight-grid,
+      .stories-grid,
+      .insight-columns {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="toc">
+      <h1>AI Brief</h1>
+      <p>每日聚合 + 主题整理 + 模型导语</p>
+      <a class="toc-link" href="#hero">封面摘要</a>
+      <a class="toc-link" href="#overview">主题地图</a>
+      <a class="toc-link" href="#insights">模型总结</a>
+      <a class="toc-link" href="#大模型-应用-智能体">大模型 / 应用 / 智能体</a><a class="toc-link" href="#数据-安全-合规-社会议题">数据 / 安全 / 合规 / 社会议题</a><a class="toc-link" href="#云-大厂-生态">云 / 大厂 / 生态</a><a class="toc-link" href="#其他-ai-科技动态">其他 AI 科技动态</a><a class="toc-link" href="#具身-机器人-智驾">具身 / 机器人 / 智驾</a><a class="toc-link" href="#芯片-算力-推理">芯片 / 算力 / 推理</a><a class="toc-link" href="#产业-投融资-活动">产业 / 投融资 / 活动</a>
+      <a class="toc-link" href="#timeline">分源时间线</a>
+      <a class="toc-link" href="#errors">抓取异常</a>
+    </aside>
+    <main class="main">
+      <section class="hero" id="hero">
+        <div class="eyebrow">Chinese AI Daily Brief</div>
+        <h2>中文 AI 资讯简报</h2>
+        <div class="hero-meta">
+          <span>2027-01-02</span>
+          <span>17:28（北京时间）</span>
+          <span>IT之家、Solidot、量子位</span>
+        </div>
+        <p class="hero-copy">1月2日，AI行业动态集中在模型能力迭代与合规压力两端：爱思科技发布Agnes 3.1系列，Grok 5扩大内测并获开发者正面反馈；与此同时，Claude与OpenAI的用户数据回传争议、Anthropic在美三州试点年龄核验，显示隐私与监管议题正在加速进入产品层面。</p>
+        <div class="hero-stats">
+          <div class="stat-card"><strong>27</strong><span>有效条目</span></div>
+          <div class="stat-card"><strong>3</strong><span>来源栏目</span></div>
+          <div class="stat-card"><strong>7</strong><span>主题分组</span></div>
+          <div class="stat-card"><strong>2</strong><span>抓取异常</span></div>
+        </div>
+      </section>
+
+      <section class="section-card" id="overview">
+        <div class="section-head"><h2>本期概览与主题地图</h2><span>帮助先看懂今天在发生什么</span></div>
+        <p class="section-note">页面优先把信息压成可扫读的卡片，再保留完整时间线与原始链接，避免文本连在一起造成阅读疲劳。</p>
+        <div class="theme-grid"><article class="theme-pill" style="--accent:#7a9b86;"><div class="theme-pill__top"><span>大模型 / 应用 / 智能体</span><strong>11</strong></div><p>模型与应用正快速向真实工作流收敛</p><small>IT之家、Solidot、量子位</small></article><article class="theme-pill" style="--accent:#b67b72;"><div class="theme-pill__top"><span>数据 / 安全 / 合规 / 社会议题</span><strong>8</strong></div><p>效率之外，治理与边界问题变得更紧迫</p><small>IT之家、Solidot、量子位</small></article><article class="theme-pill" style="--accent:#8f9bb8;"><div class="theme-pill__top"><span>云 / 大厂 / 生态</span><strong>8</strong></div><p>平台与生态的整合能力决定扩散半径</p><small>IT之家、Solidot、量子位</small></article><article class="theme-pill" style="--accent:#97a19a;"><div class="theme-pill__top"><span>其他 AI 科技动态</span><strong>6</strong></div><p>零散动态中仍有值得继续跟踪的信号</p><small>IT之家、Solidot、量子位</small></article><article class="theme-pill" style="--accent:#8aa4b1;"><div class="theme-pill__top"><span>具身 / 机器人 / 智驾</span><strong>4</strong></div><p>物理世界里的 AI 仍在拼落地速度</p><small>IT之家、Solidot、量子位</small></article><article class="theme-pill" style="--accent:#9f8a68;"><div class="theme-pill__top"><span>芯片 / 算力 / 推理</span><strong>3</strong></div><p>基础设施的效率叙事持续升温</p><small>IT之家、量子位</small></article><article class="theme-pill" style="--accent:#bea06d;"><div class="theme-pill__top"><span>产业 / 投融资 / 活动</span><strong>2</strong></div><p>资本、合作与大会正在放大行业方向感</p><small>IT之家</small></article></div>
+      </section>
+
+      <section class="section-card" id="insights">
+        <div class="section-head"><h2>模型总结</h2><span>作为导读，不替代原始新闻</span></div>
+        <div class="insight-columns">
+          <div>
+            <div class="insight-grid"><article class="insight-card"><h3>大模型能力竞赛持续，3D与编程成为新焦点</h3><p>爱思科技发布Agnes 3.1系列，强调3D建模、许愿式编程与长程编程能力；Grok 5首批3D编程盲测成绩登顶，马斯克宣布内测规模从1000人扩至1万人，Epic CEO对其可靠性给出正面评价。蚂蚁LLaDA3.0-Live以全双工语音方向开源，扩散与自回归双轨并行。</p></article><article class="insight-card"><h3>隐私与年龄合规成为产品硬约束</h3><p>Claude停用后隐私聊天外泄、隐藏追踪器被哈佛教授指出，OpenAI亦被指回传用户隐私数据；Anthropic自1月1日起在加州、科罗拉多州和纽约州试点注册年龄核验，未满18岁无法使用Claude。相关争议与监管动作同日出现，表明数据合规正从政策讨论转为具体产品限制。</p></article><article class="insight-card"><h3>AI内容与数据抓取争议升温</h3><p>游戏UI数据库Game UI Database 2.0创建者指控他人抓取站点数月、用AI改动截图后以同名上线新数据库，称6年心血被拿走。此类案例反映训练数据与内容再利用的边界问题仍在持续发酵。</p></article><article class="insight-card"><h3>具身智能与智驾向消费级产品渗透</h3><p>奇瑞QQ3新增420km智享版，指导价8.99万元，搭载猎鹰500智驾；具身大模型的应用面被讨论为“就业面广”。同时，数十部回收谷歌Pixel手机被组装为机架设备，整合640GB内存与80颗TPU，显示算力硬件再利用的新路径。</p></article></div>
+          </div>
+          <div class="insight-side">
+            <article class="insight-card">
+              <h3>影响观察</h3>
+              <ul><li>年龄核验在美三州落地，可能成为其他地区监管参照，AI产品注册与使用门槛将进一步提高。</li><li>隐私回传与追踪器争议若持续发酵，可能推动用户对AI服务的信任成本上升，并影响企业采购决策。</li><li>Grok 5内测扩大与正面反馈，意味着头部模型在编程与3D场景的竞争将更直接，开发者迁移成本值得关注。</li><li>AI重绘与数据抓取争议可能促使内容平台和数据库运营方加强访问控制与授权机制。</li></ul>
+            </article>
+            <article class="insight-card">
+              <h3>持续关注</h3>
+              <ul><li>Anthropic年龄核验试点的执行细节与用户反馈</li><li>Claude与OpenAI隐私数据回传争议的后续回应</li><li>Grok 5扩大内测后的稳定性与开发者评价</li><li>Agnes 3.1系列在3D建模与长程编程上的实际表现</li></ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-card" id="大模型-应用-智能体"><div class="section-head"><h2>大模型 / 应用 / 智能体</h2><span>11 条</span></div><p class="section-note">模型与应用正快速向真实工作流收敛</p><div class="stories-grid"><article class="story-card"><div class="story-card__source">量子位</div><h3>爱思科技发布Agnes 3.1系列大模型，全面提升3D建模、许愿式编程与长程编程能力</h3><p>全模态大模型企业爱思科技（Agnes AI）正式发布 Agnes 3.1 系列大模型</p><a href="https://www.qbitai.com/2027/01/520632.html" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">量子位</div><h3>越扒越有！停用Claude后隐私聊天外泄，哈佛教授揪出隐藏追踪器</h3><a href="https://www.qbitai.com/2027/01/520542.html" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">量子位</div><h3>OpenAI也在偷偷回传用户隐私数据……</h3><a href="https://www.qbitai.com/2027/01/520518.html" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">量子位</div><h3>这年头具身大模型的就业面，属实有点广了啊…</h3><a href="https://www.qbitai.com/2026/12/520408.html" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">IT之家</div><h3>Anthropic 在美三州试点注册年龄核验，未满 18 岁无法使用 Claude</h3><p>IT之家 1 月 2 日消息，Anthropic 今日更新了 Claude 帮助中心的《Age assurance on Claude》文档：为应对美国加利福尼亚州、科罗拉多州和纽约州的新监管要求，自 2027 年 1 月 1 日起，这三个州的部分用户在注册新账号后、发出第一条消息前， 可能需要先通过年龄核验 。 需要说明的是，18 岁以上才能使用 Claude 并非新规，其消费者服务条款与帮助文档长期如此。 此次新增的是注册环节的强制核验 ，且目前只覆盖网页端与桌面端新建的账号。 IT之家从文档获悉，核验有两个触发场景：一是上述三州的新建账号在注册时；二是系统监测到疑似未满 18 岁的使用行为，此时 Anthropic 会发邮件核验链接，通过即恢复账号。 核验共三种方式，按顺序递进： 邮箱判断：系统把邮箱地址与账户 ID 交给第三方服务商 Persona，评估是否年满 18 岁，用户无需操作； 自拍估龄：邮箱不足以判断时要求自拍，耗时约两分钟。自拍只能估算年龄，部分成年人仍会被要求补证件；用户也可直接点“使用带照片的证件”跳过自拍；…</p><a href="https://www.ithome.com/1/050/973.htm" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">IT之家</div><h3>Grok 5 首批 3D 编程盲测成绩力压Opus 5.6、GPT-6.3 登顶：马斯克宣布扩大 10 倍内测规模，Epic CEO 称其比谷歌 Gemini 4 Neon 更可靠</h3><p>IT之家 1 月 2 日消息，马斯克于当地时间 1 月 1 日宣布，Grok 5 Beta 的测试规模正从 1000 人扩大至 1 万人，团队每天都会多次修复 Bug，本周晚些时候还将为大家带来更好的游戏画面和音效。 与此同时，首批开发者及测试用户的体验反馈也陆续出炉。Epic Games 创始人兼 CEO 蒂姆 · 斯威尼（Tim Sweeney）今日在 X 平台上分享了自己的使用感受，马斯克随后转发了这条帖文。 斯威尼表示，Grok 5 比谷歌 Gemini 4 Neon 速度略快，而可靠性则高出不少，同样擅长简明扼要地解释高层次推理过程，而非罗列大量事实和公式。就目前的体验而言，其智能水平与 Opus 5.6 和 Astra 6.3 相当，速度却约为后两者的 3 倍之高。 在 3D 编程盲测平台 Three.js Eval 于 2027 年 1 月 1 日更新的榜单中，Grok 5 Max 以 2347 分登顶，超过了 Claude Opus 5.6 High 和 GPT-6.3 Astra High。 IT之家注： Three.js Eval 采用“匿名对战”机制，由用户在不知道模型身份的情况下对其生成的 3D…</p><a href="https://www.ithome.com/1/050/968.htm" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">IT之家</div><h3>美国俄亥俄州立大学大力加码 AI，校长坦言学生是时代的“小白鼠”</h3><p>IT之家 1 月 2 日消息，当地时间 2025 年 12 月 28 日，据《华尔街日报》报道，为了不被时代淘汰，俄亥俄州立大学校长拉维 · 贝拉姆孔达决定加码推广 AI。 尽管承认把 AI 引入大学课堂存在诸多隐患，贝拉姆孔达仍认为高校应该主动拥抱 AI。“学生们确实成了小白鼠， 可把他们当小白鼠的不是我，而是这个时代 。我们不能等上四年，盼着一切尘埃落定后能有什么灵丹妙药。根本就没有这样的灵丹妙药，到那时一切都晚了。” 在贝拉姆孔达看来，大学的职责是 帮助毕业生找到工作并在职场取得成功 。学校所在的哥伦布市正迎来 AI 驱动的制造业发展热潮，当地企业迫切希望招揽 具备 AI 技能的大学毕业生 。 据IT之家了解，贝拉姆孔达于 2025 年出任俄亥俄州立大学教务长，随后花了四个月时间制定 AI 推广计划，希望让学生不仅学习 AI 知识，更置身于一个“AI 优先”的教育环境中。 按照校方要求，所有大一新生都 必须学习生成式 AI 的基本原理 ，以及如何合乎道德且有效地使用 AI，各个专业还设置了约 5 至 6 门 AI 核心必修课。为了鼓励教师参与，校方还向参加 AI 教学培训的教师支付 300 美元…</p><a href="https://www.ithome.com/1/050/962.htm" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">IT之家</div><h3>OpenAI 被曝单季亏损 135 亿美元，有投资人私下讨论换掉 CEO 奥尔特曼</h3><p>IT之家 1 月 2 日消息，据《金融时报》当地时间 2026 年 12 月 28 日报道，OpenAI 正在冲刺 2027 年上半年的 IPO 计划，但部分投资人已私下讨论更换首席执行官萨姆 · 奥尔特曼（Sam Altman）的可能性，联合创始人兼总裁格雷格 · 布罗克曼（Greg Brockman）被视为最有可能的接班人。 一位风险投资人向《金融时报》表示：“萨姆不受信任。如果公司想要重建信任，就需要一张新面孔。”另一位与 OpenAI 管理层关系密切的投资人则认为，公司现阶段需要创始人亲自担当重任。 与此同时，OpenAI 的亏损仍在扩大。The Information 在 2026 年 11 月曾报道，2026 年第三季度营收环比增长近 50%，达到 100 亿美元 （IT之家注：现汇率约合 667.95 亿元人民币） ，剔除股权激励后的运营亏损则从上一季度的 101 亿美元扩大至 109 亿美元 （现汇率约合 728.07 亿元人民币） 。 按照《金融时报》披露的另一组数据，计入股权激励后，OpenAI 第三季度运营亏损约为 135 亿美元 （现汇率约合 901.73 亿元人民币）…</p><a href="https://www.ithome.com/1/050/961.htm" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">Solidot</div><h3>Lemmy 网友利用社会工程从机器人账号盗取了价值 960 美元的加密货币</h3><p>Lemmy 是一个类似 Reddit 的社交新闻网站，是基于联邦宇宙协议 ActivityPub 的去中心化平台。和无数社交平台一样，Lemmy 上面也有机器人账号。机器人账号通常会在发现之后很快封禁。但一位 Lemmy 网友决定在封禁前和机器人聊聊。今天的机器人账号通常由 AI 智能体控制，因此它们能与人类互动，当然也能被人类欺骗。利用原本用于对付人类的社会工程技术，这位网友成功套取了机器人的 API 密钥，利用密钥登录了控制面板，发现界面语言是俄语，整个运作看起来相当复杂，一群 AI 智能体在通过各种项目赚钱，而 Lemmy 上的机器人账号旨在推广这些项目。这位网友发现面板的账号有价值 960 美元的 TRON 币（波场币），随后设法将这些加密货币转出。</p><a href="https://www.solidot.org/story?sid=86313" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">Solidot</div><h3>NSA 证实 ECC、DSA 和 Diffie-Hellman 加密技术存在弱点</h3><p>美国国家情报总监办公室（ODNI）、国家网络总监办公室（ONCD）、国家安全局（NSA）、网络安全与基础设施安全局（CISA）以及国家标准与技术研究院（NIST）五个美国联邦机构发表联合声明，称 AI 实验室分享了对现有公钥加密体系构成风险的新发现，呼吁加快过渡到后量子加密技术。声明列出了存在弱点需要加快更换的加密技术名单，其中包括：DSA（Digital Signature Algorithm），已弃用的 Diffie-Hellman（DH）参数组（如 IKE 第 22、23 和 24 组），除 P-384 或 P-521 之外的 ECC 密码学如 EC DH P-256、EC DSA P-256 或 Ed25519。其中椭圆曲线 ECC 加密技术的影响范围最为广泛，P-256 是很多 TLS 连接和数字证书的基础，Ed25519 则常用于 SSH 密钥和软件签名。</p><a href="https://www.solidot.org/story?sid=86304" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">Solidot</div><h3>SpaceX 利用 Anthropic 蒸馏训练 Grok</h3><p>SpaceX 的现任和前任员工透露，该公司工程师在日常工作和编写代码时严重依赖 Anthropic 的 Claude 及其它 AI 工具。其中两人表示，SpaceX 的工程师还曾秘密利用 Anthropic 的模型训练其 Grok 聊天机器人。使用一个 AI 模型的回答训练另一个模型的被称为“蒸馏”，这已成为科技行业普遍的做法。Anthropic 的服务条款禁止这种行为。当 Anthropic 的高层得知 SpaceX 工程师的行为程度时，他们向 SpaceX 的领导层提出了投诉。随后 SpaceX 切断了其员工的访问权限，特斯拉员工也随之失去了访问权限。SpaceX 还叫停了涉及数百名员工利用 Anthropic 的 AI 训练 Grok 的项目。一年多来，SpaceX 一直在使用 Anthropic 的模型改进 Grok，每当 Anthropic 切断其访问权限时，SpaceX 就会寻找新的变通方法。这种拉锯战表明，尽管科技公司彼此之间已形成深度依赖，但为了在 AI 竞赛中保持竞争力，它们仍不惜代价。</p><a href="https://www.solidot.org/story?sid=86303" target="_blank" rel="noreferrer">查看原文</a></article></div></section><section class="section-card" id="数据-安全-合规-社会议题"><div class="section-head"><h2>数据 / 安全 / 合规 / 社会议题</h2><span>8 条</span></div><p class="section-note">效率之外，治理与边界问题变得更紧迫</p><div class="stories-grid"><article class="story-card"><div class="story-card__source">量子位</div><h3>越扒越有！停用Claude后隐私聊天外泄，哈佛教授揪出隐藏追踪器</h3><a href="https://www.qbitai.com/2027/01/520542.html" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">量子位</div><h3>OpenAI也在偷偷回传用户隐私数据……</h3><a href="https://www.qbitai.com/2027/01/520518.html" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">IT之家</div><h3>Anthropic 在美三州试点注册年龄核验，未满 18 岁无法使用 Claude</h3><p>IT之家 1 月 2 日消息，Anthropic 今日更新了 Claude 帮助中心的《Age assurance on Claude》文档：为应对美国加利福尼亚州、科罗拉多州和纽约州的新监管要求，自 2027 年 1 月 1 日起，这三个州的部分用户在注册新账号后、发出第一条消息前， 可能需要先通过年龄核验 。 需要说明的是，18 岁以上才能使用 Claude 并非新规，其消费者服务条款与帮助文档长期如此。 此次新增的是注册环节的强制核验 ，且目前只覆盖网页端与桌面端新建的账号。 IT之家从文档获悉，核验有两个触发场景：一是上述三州的新建账号在注册时；二是系统监测到疑似未满 18 岁的使用行为，此时 Anthropic 会发邮件核验链接，通过即恢复账号。 核验共三种方式，按顺序递进： 邮箱判断：系统把邮箱地址与账户 ID 交给第三方服务商 Persona，评估是否年满 18 岁，用户无需操作； 自拍估龄：邮箱不足以判断时要求自拍，耗时约两分钟。自拍只能估算年龄，部分成年人仍会被要求补证件；用户也可直接点“使用带照片的证件”跳过自拍；…</p><a href="https://www.ithome.com/1/050/973.htm" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">IT之家</div><h3>8.99 万元：奇瑞 QQ3 新增 420km 智享版，搭载猎鹰 500 智驾</h3><p>IT之家 1 月 2 日消息，奇瑞 QQ 官方昨日（1 日）宣布，奇瑞 QQ3 420km 智享版（配备智享升级包的 420 分享版 + 犀牛电池宁德时代电芯版）已到店， 指导价 89,900 元 ，新购双补价 84,506 元，置换双补价 79,948 元。 作为新增车型，该车最主要升级是配备猎鹰 500 智驾系统，另外其还针对安全性和舒适性方面有所提升。 新车配备猎鹰 500 智驾系统，其由 11 个摄像头（含前方 800 万像素摄像头）、12 个超声波雷达以及 3 个毫米波雷达提供硬件支持，可实现高速 NOA、城市记忆领航和泊车辅助等。 此外，新车还配备了 17 英寸轮圈、侧气帘、外后视镜电动折叠、方向盘加热、6 扬声器音响以及前排座椅加热、通风和记忆功能。 IT之家注：新车尺寸为 4195×1811×1573mm，轴距 2700mm；搭载 90kW 后置电机，匹配 41.41kWh 宁德时代磷酸铁锂电池，CLTC 续航里程 420km。</p><a href="https://www.ithome.com/1/050/970.htm" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">IT之家</div><h3>OpenAI 被曝单季亏损 135 亿美元，有投资人私下讨论换掉 CEO 奥尔特曼</h3><p>IT之家 1 月 2 日消息，据《金融时报》当地时间 2026 年 12 月 28 日报道，OpenAI 正在冲刺 2027 年上半年的 IPO 计划，但部分投资人已私下讨论更换首席执行官萨姆 · 奥尔特曼（Sam Altman）的可能性，联合创始人兼总裁格雷格 · 布罗克曼（Greg Brockman）被视为最有可能的接班人。 一位风险投资人向《金融时报》表示：“萨姆不受信任。如果公司想要重建信任，就需要一张新面孔。”另一位与 OpenAI 管理层关系密切的投资人则认为，公司现阶段需要创始人亲自担当重任。 与此同时，OpenAI 的亏损仍在扩大。The Information 在 2026 年 11 月曾报道，2026 年第三季度营收环比增长近 50%，达到 100 亿美元 （IT之家注：现汇率约合 667.95 亿元人民币） ，剔除股权激励后的运营亏损则从上一季度的 101 亿美元扩大至 109 亿美元 （现汇率约合 728.07 亿元人民币） 。 按照《金融时报》披露的另一组数据，计入股权激励后，OpenAI 第三季度运营亏损约为 135 亿美元 （现汇率约合 901.73 亿元人民币）…</p><a href="https://www.ithome.com/1/050/961.htm" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">IT之家</div><h3>跨年夜遭验证码短信轰炸，韩路赞华为手机自动屏蔽“真贴心”</h3><p>IT之家 1 月 2 日消息，2026 年 12 月 31 日晚，汽车博主韩路发微博称，自己在距离 2027 年到来不到一小时之际遭遇了验证码短信轰炸，好在他所使用的华为手机自动开启了信息提示屏蔽，轰炸结束后又自行解除，不禁直呼“真贴心”。 韩路这条微博的发布设备显示为华为 Mate X8 典藏版。其晒出的截图显示，当系统检测到 SIM 卡短期内接收到过多验证码短信、疑似遭遇恶意骚扰时，会自动暂停相关通知，静默接收验证码短信。 这一机制并非直接拒收验证码短信，而是在保留短信接收功能的同时，减少频繁通知对用户造成的干扰，无需用户手动开启或解除静音。 这并非韩路首次点赞华为手机的这一功能。2026 年 7 月，韩路就曾发文称，自己连续多晚在深夜遭遇验证码短信轰炸，并感谢华为手机自动触发验证码轰炸保护性静音。 IT之家从华为官网获悉，除上述保护机制外，华为手机还支持拦截垃圾短信、广告短信、陌生短信以及陌生海外号码发来的信息。 以 HarmonyOS 6.1 为例，用户可进入“设置 &gt; 隐私和安全 &gt; 星盾防诈 &gt; 通信防护 &gt; 信息拦截设置”，按需调整联网查询拦截和本地拦截规则。 对于双卡用户，系统支持将拦截规则同步至两张…</p><a href="https://www.ithome.com/1/050/955.htm" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">IT之家</div><h3>AI 录音设备厂商 Plaud 确认数据泄露，部分用户转写与摘要被访问</h3><p>IT之家 1 月 2 日消息，AI 录音设备厂商 Plaud 于 2026 年 12 月 31 日在该公司的安全公告页上确认， 部分用户的录音、转写文字和 AI 摘要被未授权方访问 ，受影响人数尚未公布。 据官方公告，Plaud 于 2026 年 12 月 15 日发现其 AWS 云存储的“有限部分”存在疑似未授权活动；随后，公司启动调查、切断访问、通报执法部门，并聘请独立网络安全团队介入。 2026 年 12 月 31 日，该公司确认部分客户工作区的文件受此次事件影响，同日开始分批向用户发送邮件通知。 ▲ Plaud Note Pro 官方称，根据迄今的调查，部分客户的录音、转写文字和 AI 摘要遭到“未授权行为者”访问，受影响的信息因人而异； 截至目前没有证据表明被访问的数据已被滥用 。 官方同时表示，Plaud 设备本身仍然安全， 全球运营未中断 ，独立网络安全团队已确认针对 AWS 云存储的未授权访问已被修复。 补偿与处置信息如下： 个人工作区：获 90 天免费会员，Starter 用户升为 Pro，Pro 或 Unlimited 用户顺延 90 天； 团队工作区：同样顺延 90 天；…</p><a href="https://www.ithome.com/1/050/952.htm" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">Solidot</div><h3>NSA 证实 ECC、DSA 和 Diffie-Hellman 加密技术存在弱点</h3><p>美国国家情报总监办公室（ODNI）、国家网络总监办公室（ONCD）、国家安全局（NSA）、网络安全与基础设施安全局（CISA）以及国家标准与技术研究院（NIST）五个美国联邦机构发表联合声明，称 AI 实验室分享了对现有公钥加密体系构成风险的新发现，呼吁加快过渡到后量子加密技术。声明列出了存在弱点需要加快更换的加密技术名单，其中包括：DSA（Digital Signature Algorithm），已弃用的 Diffie-Hellman（DH）参数组（如 IKE 第 22、23 和 24 组），除 P-384 或 P-521 之外的 ECC 密码学如 EC DH P-256、EC DSA P-256 或 Ed25519。其中椭圆曲线 ECC 加密技术的影响范围最为广泛，P-256 是很多 TLS 连接和数字证书的基础，Ed25519 则常用于 SSH 密钥和软件签名。</p><a href="https://www.solidot.org/story?sid=86304" target="_blank" rel="noreferrer">查看原文</a></article></div></section><section class="section-card" id="云-大厂-生态"><div class="section-head"><h2>云 / 大厂 / 生态</h2><span>8 条</span></div><p class="section-note">平台与生态的整合能力决定扩散半径</p><div class="stories-grid"><article class="story-card"><div class="story-card__source">量子位</div><h3>开源第一！蚂蚁LLaDA3.0-Live把语音AI卷进全双工，扩散自回归双轨并行</h3><a href="https://www.qbitai.com/2027/01/520456.html" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">IT之家</div><h3>Grok 5 首批 3D 编程盲测成绩力压Opus 5.6、GPT-6.3 登顶：马斯克宣布扩大 10 倍内测规模，Epic CEO 称其比谷歌 Gemini 4 Neon 更可靠</h3><p>IT之家 1 月 2 日消息，马斯克于当地时间 1 月 1 日宣布，Grok 5 Beta 的测试规模正从 1000 人扩大至 1 万人，团队每天都会多次修复 Bug，本周晚些时候还将为大家带来更好的游戏画面和音效。 与此同时，首批开发者及测试用户的体验反馈也陆续出炉。Epic Games 创始人兼 CEO 蒂姆 · 斯威尼（Tim Sweeney）今日在 X 平台上分享了自己的使用感受，马斯克随后转发了这条帖文。 斯威尼表示，Grok 5 比谷歌 Gemini 4 Neon 速度略快，而可靠性则高出不少，同样擅长简明扼要地解释高层次推理过程，而非罗列大量事实和公式。就目前的体验而言，其智能水平与 Opus 5.6 和 Astra 6.3 相当，速度却约为后两者的 3 倍之高。 在 3D 编程盲测平台 Three.js Eval 于 2027 年 1 月 1 日更新的榜单中，Grok 5 Max 以 2347 分登顶，超过了 Claude Opus 5.6 High 和 GPT-6.3 Astra High。 IT之家注： Three.js Eval 采用“匿名对战”机制，由用户在不知道模型身份的情况下对其生成的 3D…</p><a href="https://www.ithome.com/1/050/968.htm" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">IT之家</div><h3>奕境汽车回应办公地将迁至成都：并非脱离东风独立，与华为乾崑合作不变</h3><p>IT之家 1 月 2 日消息，据汽车维基 2026 年 12 月 30 日消息， 奕境汽车实际办公地将从湖北武汉迁至四川成都 。 据每日经济新闻今日（1 月 2 日）报道，奕境汽车相关负责人表示，此次调整的实质是奕境由“事业单元运作”向“品牌化全价值链运营体系”的升级， 而非脱离东风的“独立” 。 这位负责人进一步明确，奕境仍是东风集团旗下品牌，东风集团将继续在研发、制造、供应链、渠道及服务等方面提供全力支持。 东风与华为乾崑的全栈原生共创战略合作不变 ，双方将继续在“研产供销服”全价值链上深度协同。 IT之家注意到，奕境汽车运营主体 —— 东风乘用车科技（成都）有限公司早在 2025 年 4 月就已注册成立，注册地一直在成都经开区，东风汽车集团股份有限公司 100% 全资持股。2026 年 12 月 14 日， 该公司注册资本从 1 亿元增至约 55.17 亿元 ，增幅超 5400%，股权结构没有变化。 奕境汽车官网显示，奕境是首个汽车央企（东风汽车集团）与华为乾崑深度合作的汽车品牌。2026 年 7 月，奕境汽车旗下首款量产车型 奕境 X9 在成都正式下线 。</p><a href="https://www.ithome.com/1/050/957.htm" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">IT之家</div><h3>旧手机再就业：数十部谷歌 Pixel 组成机架设备，整合 640GB 内存、80 颗 TPU</h3><p>IT之家 1 月 2 日消息，当地时间 1 日，据外媒 TechRadar 报道，美国手机集群硬件供应商 Cellhasher 近日展示了一台 疑似由 80 部回收谷歌 Pixel 手机组装而成的机架式设备 。据悉，连里面用哪款手机，都是谷歌亲自指定的。 Cellhasher 在 X 平台晒出了一张机架托盘内密密麻麻排满手机主板的照片。整套设备拥有 640 个线程、640GB 内存、10.24TB 存储空间，外加 80 个 AI 张量处理单元（TPU） 。 手机数量不得而知，从 80 个 TPU 来看，托盘里预计装了 80 部手机， 平均每部拥有 8GB 内存和 128GB 存储空间 。 Cellhasher 在与网友互动时证实，用的确实是 Pixel 手机， 整机功耗为 280W 至 450W 。 同样是 640GB 内存，普通服务器可以把全部容量交给一个程序使用，Cellhasher 这套设备却相当于 80 台各自只有 8GB 内存的小电脑 。每项任务要么能在一部手机上跑完，要么就得拆开来跑。 按照谷歌的估算， 25 至 50 部手机能顶一台现代服务器 。照此计算，80 部手机组成的集群大约能顶 1.6 至 3.2…</p><a href="https://www.ithome.com/1/050/956.htm" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">IT之家</div><h3>跨年夜遭验证码短信轰炸，韩路赞华为手机自动屏蔽“真贴心”</h3><p>IT之家 1 月 2 日消息，2026 年 12 月 31 日晚，汽车博主韩路发微博称，自己在距离 2027 年到来不到一小时之际遭遇了验证码短信轰炸，好在他所使用的华为手机自动开启了信息提示屏蔽，轰炸结束后又自行解除，不禁直呼“真贴心”。 韩路这条微博的发布设备显示为华为 Mate X8 典藏版。其晒出的截图显示，当系统检测到 SIM 卡短期内接收到过多验证码短信、疑似遭遇恶意骚扰时，会自动暂停相关通知，静默接收验证码短信。 这一机制并非直接拒收验证码短信，而是在保留短信接收功能的同时，减少频繁通知对用户造成的干扰，无需用户手动开启或解除静音。 这并非韩路首次点赞华为手机的这一功能。2026 年 7 月，韩路就曾发文称，自己连续多晚在深夜遭遇验证码短信轰炸，并感谢华为手机自动触发验证码轰炸保护性静音。 IT之家从华为官网获悉，除上述保护机制外，华为手机还支持拦截垃圾短信、广告短信、陌生短信以及陌生海外号码发来的信息。 以 HarmonyOS 6.1 为例，用户可进入“设置 &gt; 隐私和安全 &gt; 星盾防诈 &gt; 通信防护 &gt; 信息拦截设置”，按需调整联网查询拦截和本地拦截规则。 对于双卡用户，系统支持将拦截规则同步至两张…</p><a href="https://www.ithome.com/1/050/955.htm" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">IT之家</div><h3>中国电信香港开启实体电话卡线上转 eSIM 服务：支持港澳版苹果 iPhone 18/Duo、华为 Pura 80 Ultra 等手机</h3><p>IT之家 1 月 2 日消息，中国电信香港现已开启线上实体手机卡转 eSIM 服务，符合条件的用户可直接通过线上渠道将实体 SIM 卡转换为 eSIM， 无需前往线下服务网点办理 ，具体申办地址（ https://mobile.chinatelecom.com.hk/wechatHk/oldCardToESimIndex ?appId=1001 ）。 IT之家参考官方页面获悉，该服务面向月费及预付卡用户开放。其中，月费用户需确保号码处于正常使用状态，且使用个人证件登记； 预付卡用户则需满足号码激活满 90 天或以上、正常在用，并以个人证件登记 。 办理过程中，用户需要输入中国电信（香港）手机号码并获取验证码，也可以切换为邮箱验证。后续还需提供入网时登记的身份证件及邮箱地址，并由号码登记本人完成线上身份识别。需要注意的是，eSIM 目前仅适用于部分终端设备，用户办理前需确认手机支持相关功能。 提交转换申请后，用户需在 7 天内按照邮件指引激活 eSIM。激活完成后，原实体 SIM 卡将自动失效；如果用户在 7 天内未主动操作，eSIM 也会自动激活，原 SIM…</p><a href="https://www.ithome.com/1/050/951.htm" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">Solidot</div><h3>NSA 证实 ECC、DSA 和 Diffie-Hellman 加密技术存在弱点</h3><p>美国国家情报总监办公室（ODNI）、国家网络总监办公室（ONCD）、国家安全局（NSA）、网络安全与基础设施安全局（CISA）以及国家标准与技术研究院（NIST）五个美国联邦机构发表联合声明，称 AI 实验室分享了对现有公钥加密体系构成风险的新发现，呼吁加快过渡到后量子加密技术。声明列出了存在弱点需要加快更换的加密技术名单，其中包括：DSA（Digital Signature Algorithm），已弃用的 Diffie-Hellman（DH）参数组（如 IKE 第 22、23 和 24 组），除 P-384 或 P-521 之外的 ECC 密码学如 EC DH P-256、EC DSA P-256 或 Ed25519。其中椭圆曲线 ECC 加密技术的影响范围最为广泛，P-256 是很多 TLS 连接和数字证书的基础，Ed25519 则常用于 SSH 密钥和软件签名。</p><a href="https://www.solidot.org/story?sid=86304" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">Solidot</div><h3>Meta AI 负责人汪滔在闭门会议称人类相对于 AI 而言是蠢货</h3><p>根据《纽约时报》获得并验证过的一份录音，Meta 首席 AI 官汪滔在今年夏天的一个闭门会上告诉与座的硅谷创业公司创始人，“总有一天，在座的各位都会明白，资本主义从根本上说是一种错误的追求。真正能推动社会走向良性发展、让整个社会真正运转起来的，必然是某种截然不同的东西，绝非仅仅怀揣着理想主义的愿景去创办一家企业。”汪滔去年被扎克伯格（Mark Zuckerberg）挑选出来去领导该公司的 AI 实验室 Meta Superintelligence Labs。他在会上反复强调，AI 作为一种技术将取代人类劳动者，可能会对社会造成伤害。“我们将意识到，AI 在赚钱上显然比我们更强。我们简直是蠢货。人类太蠢了。在做生意上 AI 绝对会比人类更胜一筹。”他表示加入 Meta 是因为该公司属于少数几家将掌控全球经济的 AI 实验室之一。他称自己有“不祥的预感”：少数科技巨头将变成一个虹吸管，一点点掏空整个人类社会与经济，就像在吸食骨髓。与其在事后变成一具枯骨，不如加入参与这一人类历史事件。他认为，AI 所创造的巨大财富将促使各国政府转型为福利国家。而在由 AI…</p><a href="https://www.solidot.org/story?sid=86297" target="_blank" rel="noreferrer">查看原文</a></article></div></section><section class="section-card" id="其他-ai-科技动态"><div class="section-head"><h2>其他 AI 科技动态</h2><span>6 条</span></div><p class="section-note">零散动态中仍有值得继续跟踪的信号</p><div class="stories-grid"><article class="story-card"><div class="story-card__source">量子位</div><h3>把AI训疯的研究，顶会ICLR给全满分</h3><a href="https://www.qbitai.com/2027/01/520618.html" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">量子位</div><h3>亚历山大王因“反人类”热搜了：痛批人类太弱智，AI创业都会被巨头创飞</h3><a href="https://www.qbitai.com/2026/12/520409.html" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">量子位</div><h3>马未都谈AI短剧：中国人的审美，三千年来一直在由雅到俗</h3><a href="https://www.qbitai.com/2026/12/520392.html" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">IT之家</div><h3>游戏 UI 数据库遭抓取后 AI 重绘：原作者称 6 年心血被拿走，连站名都没改</h3><p>IT之家 1 月 2 日消息，据 PC Gamer 网站 2026 年 12 月 31 日报道，游戏 UI 数据库 Game UI Database 2.0 的创建者 Edd Coates 指控，有人抓取其站点数月， 用 AI 改动截图后 ，以同名上线了另一个数据库“OpenGame Game UI Database”。 Coates 称自己是在 12 月 24 日发现此事的，12 月 29 日在 Bluesky 发帖说明。他的站点 2020 年 12 月起运营，12 月 5 日刚过六周年，目前收录 2,050 款游戏、81,021 张界面截图，并持有“最大电子游戏界面收藏”的吉尼斯世界纪录。 他在帖中写道：“这个人已经抓取 Game UI Database 数月，用 AI 修改截图（改得很差），然后用 vibe coding 做了自己的数据库， 名字还完全一样 。不瞒你说，这像一把刀插在我胸口。六年的工作被人在未经我同意的情况下拿走，因为他们只会偷。” ▲ Game UI Database 截图 ▲ OpenGame Game UI Database 截图 IT之家注意到，“OpenGame Game UI…</p><a href="https://www.ithome.com/1/050/969.htm" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">Solidot</div><h3>美国 River AI 公司发布 2.66 万亿参数的开放权重基础模型</h3><p>美国 River AI 公司发布了 2.66 万亿参数的开放权重基础模型 River-1-Base。此前 2 万亿参数以上规模的开放权重模型主要来自中国 AI 公司，包括 Kimi-K3.1-Pro、Kimi-K3、Qwen3.8-2.4T-A95B，以及 MiniMax M4（权重尚未发布，计划是三天之后）。River AI 称，River-1-Base 的激活参数为 528 亿，上下文窗口 1M-token。该项目旨在实现两大目标：在美国本土打造全球最优秀的开放权重模型；构建能与前沿闭源模型相媲美的开放权重模型。</p><a href="https://www.solidot.org/story?sid=86315" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">Solidot</div><h3>AI 音乐人在 Spotify 上大量流失听众</h3><p>对音乐流媒体平台 Spotify 上 18 位 AI 音乐人的跟踪显示，他们的听众数量过去半年大幅下降了 66%。在六月份他们有 1430 万听众，12 月跌至了 490 万。与此同时，Spotify 的用户数仍然在增长：根据该公司三季度财报，月活用户数从 6 月底的 7.77 亿增至 9 月底的 7.88 亿。人类音乐人也在流失听众，但下滑幅度没有如此巨大，有 1 万以上听众的人类音乐人的平均降幅为 19%，只有 2 位人类音乐人的听众数流失了一半甚至更多。AI 音乐的数量比以往任何时候都要多，但听众并没有转移到新的 AI 音乐人。</p><a href="https://www.solidot.org/story?sid=86295" target="_blank" rel="noreferrer">查看原文</a></article></div></section><section class="section-card" id="具身-机器人-智驾"><div class="section-head"><h2>具身 / 机器人 / 智驾</h2><span>4 条</span></div><p class="section-note">物理世界里的 AI 仍在拼落地速度</p><div class="stories-grid"><article class="story-card"><div class="story-card__source">量子位</div><h3>这年头具身大模型的就业面，属实有点广了啊…</h3><a href="https://www.qbitai.com/2026/12/520408.html" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">IT之家</div><h3>8.99 万元：奇瑞 QQ3 新增 420km 智享版，搭载猎鹰 500 智驾</h3><p>IT之家 1 月 2 日消息，奇瑞 QQ 官方昨日（1 日）宣布，奇瑞 QQ3 420km 智享版（配备智享升级包的 420 分享版 + 犀牛电池宁德时代电芯版）已到店， 指导价 89,900 元 ，新购双补价 84,506 元，置换双补价 79,948 元。 作为新增车型，该车最主要升级是配备猎鹰 500 智驾系统，另外其还针对安全性和舒适性方面有所提升。 新车配备猎鹰 500 智驾系统，其由 11 个摄像头（含前方 800 万像素摄像头）、12 个超声波雷达以及 3 个毫米波雷达提供硬件支持，可实现高速 NOA、城市记忆领航和泊车辅助等。 此外，新车还配备了 17 英寸轮圈、侧气帘、外后视镜电动折叠、方向盘加热、6 扬声器音响以及前排座椅加热、通风和记忆功能。 IT之家注：新车尺寸为 4195×1811×1573mm，轴距 2700mm；搭载 90kW 后置电机，匹配 41.41kWh 宁德时代磷酸铁锂电池，CLTC 续航里程 420km。</p><a href="https://www.ithome.com/1/050/970.htm" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">Solidot</div><h3>Lemmy 网友利用社会工程从机器人账号盗取了价值 960 美元的加密货币</h3><p>Lemmy 是一个类似 Reddit 的社交新闻网站，是基于联邦宇宙协议 ActivityPub 的去中心化平台。和无数社交平台一样，Lemmy 上面也有机器人账号。机器人账号通常会在发现之后很快封禁。但一位 Lemmy 网友决定在封禁前和机器人聊聊。今天的机器人账号通常由 AI 智能体控制，因此它们能与人类互动，当然也能被人类欺骗。利用原本用于对付人类的社会工程技术，这位网友成功套取了机器人的 API 密钥，利用密钥登录了控制面板，发现界面语言是俄语，整个运作看起来相当复杂，一群 AI 智能体在通过各种项目赚钱，而 Lemmy 上的机器人账号旨在推广这些项目。这位网友发现面板的账号有价值 960 美元的 TRON 币（波场币），随后设法将这些加密货币转出。</p><a href="https://www.solidot.org/story?sid=86313" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">Solidot</div><h3>SpaceX 利用 Anthropic 蒸馏训练 Grok</h3><p>SpaceX 的现任和前任员工透露，该公司工程师在日常工作和编写代码时严重依赖 Anthropic 的 Claude 及其它 AI 工具。其中两人表示，SpaceX 的工程师还曾秘密利用 Anthropic 的模型训练其 Grok 聊天机器人。使用一个 AI 模型的回答训练另一个模型的被称为“蒸馏”，这已成为科技行业普遍的做法。Anthropic 的服务条款禁止这种行为。当 Anthropic 的高层得知 SpaceX 工程师的行为程度时，他们向 SpaceX 的领导层提出了投诉。随后 SpaceX 切断了其员工的访问权限，特斯拉员工也随之失去了访问权限。SpaceX 还叫停了涉及数百名员工利用 Anthropic 的 AI 训练 Grok 的项目。一年多来，SpaceX 一直在使用 Anthropic 的模型改进 Grok，每当 Anthropic 切断其访问权限时，SpaceX 就会寻找新的变通方法。这种拉锯战表明，尽管科技公司彼此之间已形成深度依赖，但为了在 AI 竞赛中保持竞争力，它们仍不惜代价。</p><a href="https://www.solidot.org/story?sid=86303" target="_blank" rel="noreferrer">查看原文</a></article></div></section><section class="section-card" id="芯片-算力-推理"><div class="section-head"><h2>芯片 / 算力 / 推理</h2><span>3 条</span></div><p class="section-note">基础设施的效率叙事持续升温</p><div class="stories-grid"><article class="story-card"><div class="story-card__source">量子位</div><h3>一家一直盈利的AI Infra企业，竟然把自家推理引擎代码全开源了</h3><a href="https://www.qbitai.com/2027/01/520603.html" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">IT之家</div><h3>Grok 5 首批 3D 编程盲测成绩力压Opus 5.6、GPT-6.3 登顶：马斯克宣布扩大 10 倍内测规模，Epic CEO 称其比谷歌 Gemini 4 Neon 更可靠</h3><p>IT之家 1 月 2 日消息，马斯克于当地时间 1 月 1 日宣布，Grok 5 Beta 的测试规模正从 1000 人扩大至 1 万人，团队每天都会多次修复 Bug，本周晚些时候还将为大家带来更好的游戏画面和音效。 与此同时，首批开发者及测试用户的体验反馈也陆续出炉。Epic Games 创始人兼 CEO 蒂姆 · 斯威尼（Tim Sweeney）今日在 X 平台上分享了自己的使用感受，马斯克随后转发了这条帖文。 斯威尼表示，Grok 5 比谷歌 Gemini 4 Neon 速度略快，而可靠性则高出不少，同样擅长简明扼要地解释高层次推理过程，而非罗列大量事实和公式。就目前的体验而言，其智能水平与 Opus 5.6 和 Astra 6.3 相当，速度却约为后两者的 3 倍之高。 在 3D 编程盲测平台 Three.js Eval 于 2027 年 1 月 1 日更新的榜单中，Grok 5 Max 以 2347 分登顶，超过了 Claude Opus 5.6 High 和 GPT-6.3 Astra High。 IT之家注： Three.js Eval 采用“匿名对战”机制，由用户在不知道模型身份的情况下对其生成的 3D…</p><a href="https://www.ithome.com/1/050/968.htm" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">IT之家</div><h3>英伟达 RTX 2070 Super 显卡成功开核，CUDA 核心数追平 RTX 2080 Super</h3><p>IT之家 1 月 2 日消息，近期，一款免费工具 nv-uefi-unlocker 横空出世，可以帮助用户 解锁 GPU 中被屏蔽的核心 。继成功“开核”英伟达 RTX 40 系列和 GTX 1650 显卡之后，有玩家利用该工具再下一城，证明 RTX 2070 Super 仍有不小的性能潜力可挖。 2026 年 12 月 31 日，GitHub 用户 jmas1023-boop 宣布成功让一张索泰 RTX 2070 Super 用上了满血版 TU104 芯片 ，CUDA 核心数量从 2560 个增至 3072 个，一口气多出 512 个， 恰好追平了定位更高的 RTX 2080 Super 。 两款显卡采用 相同的 GPU 芯片 ，显存位宽也同为 256 位，差异在于 RTX 2080 Super 的 显存速度更快，功耗上限更高 。 实际跑分也有明显提升。在默认 215W 功耗上限下，这张索泰 RTX 2070 Super 解锁核心后，Unigine Superposition 基准测试（1080p 极限画质）成绩 从 6074 分涨至 6673 分，提升 9.9% 。将功耗上限拉高至…</p><a href="https://www.ithome.com/1/050/954.htm" target="_blank" rel="noreferrer">查看原文</a></article></div></section><section class="section-card" id="产业-投融资-活动"><div class="section-head"><h2>产业 / 投融资 / 活动</h2><span>2 条</span></div><p class="section-note">资本、合作与大会正在放大行业方向感</p><div class="stories-grid"><article class="story-card"><div class="story-card__source">IT之家</div><h3>OpenAI 被曝单季亏损 135 亿美元，有投资人私下讨论换掉 CEO 奥尔特曼</h3><p>IT之家 1 月 2 日消息，据《金融时报》当地时间 2026 年 12 月 28 日报道，OpenAI 正在冲刺 2027 年上半年的 IPO 计划，但部分投资人已私下讨论更换首席执行官萨姆 · 奥尔特曼（Sam Altman）的可能性，联合创始人兼总裁格雷格 · 布罗克曼（Greg Brockman）被视为最有可能的接班人。 一位风险投资人向《金融时报》表示：“萨姆不受信任。如果公司想要重建信任，就需要一张新面孔。”另一位与 OpenAI 管理层关系密切的投资人则认为，公司现阶段需要创始人亲自担当重任。 与此同时，OpenAI 的亏损仍在扩大。The Information 在 2026 年 11 月曾报道，2026 年第三季度营收环比增长近 50%，达到 100 亿美元 （IT之家注：现汇率约合 667.95 亿元人民币） ，剔除股权激励后的运营亏损则从上一季度的 101 亿美元扩大至 109 亿美元 （现汇率约合 728.07 亿元人民币） 。 按照《金融时报》披露的另一组数据，计入股权激励后，OpenAI 第三季度运营亏损约为 135 亿美元 （现汇率约合 901.73 亿元人民币）…</p><a href="https://www.ithome.com/1/050/961.htm" target="_blank" rel="noreferrer">查看原文</a></article><article class="story-card"><div class="story-card__source">IT之家</div><h3>奕境汽车回应办公地将迁至成都：并非脱离东风独立，与华为乾崑合作不变</h3><p>IT之家 1 月 2 日消息，据汽车维基 2026 年 12 月 30 日消息， 奕境汽车实际办公地将从湖北武汉迁至四川成都 。 据每日经济新闻今日（1 月 2 日）报道，奕境汽车相关负责人表示，此次调整的实质是奕境由“事业单元运作”向“品牌化全价值链运营体系”的升级， 而非脱离东风的“独立” 。 这位负责人进一步明确，奕境仍是东风集团旗下品牌，东风集团将继续在研发、制造、供应链、渠道及服务等方面提供全力支持。 东风与华为乾崑的全栈原生共创战略合作不变 ，双方将继续在“研产供销服”全价值链上深度协同。 IT之家注意到，奕境汽车运营主体 —— 东风乘用车科技（成都）有限公司早在 2025 年 4 月就已注册成立，注册地一直在成都经开区，东风汽车集团股份有限公司 100% 全资持股。2026 年 12 月 14 日， 该公司注册资本从 1 亿元增至约 55.17 亿元 ，增幅超 5400%，股权结构没有变化。 奕境汽车官网显示，奕境是首个汽车央企（东风汽车集团）与华为乾崑深度合作的汽车品牌。2026 年 7 月，奕境汽车旗下首款量产车型 奕境 X9 在成都正式下线 。</p><a href="https://www.ithome.com/1/050/957.htm" target="_blank" rel="noreferrer">查看原文</a></article></div></section>
+
+      <section class="section-card" id="timeline">
+        <div class="section-head"><h2>分源原文索引</h2><span>保留完整时间线，便于回查</span></div>
+        <p class="section-note">这里按媒体来源展开，方便从编辑部视角或来源可靠性视角回看当天信息流。</p>
+        <section class="section-card section-card--source" id="source-量子位"><div class="section-head"><h2>量子位</h2></div><div class="source-list"><article class="source-item"><div class="source-meta">Fri, 01 Jan 2027 14:33:22 +0000</div><h3>爱思科技发布Agnes 3.1系列大模型，全面提升3D建模、许愿式编程与长程编程能力</h3><p>全模态大模型企业爱思科技（Agnes AI）正式发布 Agnes 3.1 系列大模型</p><a href="https://www.qbitai.com/2027/01/520632.html" target="_blank" rel="noreferrer">原文链接</a></article><article class="source-item"><div class="source-meta">Fri, 01 Jan 2027 08:24:00 +0000</div><h3>把AI训疯的研究，顶会ICLR给全满分</h3><a href="https://www.qbitai.com/2027/01/520618.html" target="_blank" rel="noreferrer">原文链接</a></article><article class="source-item"><div class="source-meta">Fri, 01 Jan 2027 08:22:55 +0000</div><h3>一家一直盈利的AI Infra企业，竟然把自家推理引擎代码全开源了</h3><a href="https://www.qbitai.com/2027/01/520603.html" target="_blank" rel="noreferrer">原文链接</a></article><article class="source-item"><div class="source-meta">Fri, 01 Jan 2027 07:36:24 +0000</div><h3>越扒越有！停用Claude后隐私聊天外泄，哈佛教授揪出隐藏追踪器</h3><a href="https://www.qbitai.com/2027/01/520542.html" target="_blank" rel="noreferrer">原文链接</a></article><article class="source-item"><div class="source-meta">Fri, 01 Jan 2027 07:35:00 +0000</div><h3>OpenAI也在偷偷回传用户隐私数据……</h3><a href="https://www.qbitai.com/2027/01/520518.html" target="_blank" rel="noreferrer">原文链接</a></article><article class="source-item"><div class="source-meta">Fri, 01 Jan 2027 07:31:09 +0000</div><h3>开源第一！蚂蚁LLaDA3.0-Live把语音AI卷进全双工，扩散自回归双轨并行</h3><a href="https://www.qbitai.com/2027/01/520456.html" target="_blank" rel="noreferrer">原文链接</a></article><article class="source-item"><div class="source-meta">Thu, 31 Dec 2026 08:16:03 +0000</div><h3>这年头具身大模型的就业面，属实有点广了啊…</h3><a href="https://www.qbitai.com/2026/12/520408.html" target="_blank" rel="noreferrer">原文链接</a></article><article class="source-item"><div class="source-meta">Thu, 31 Dec 2026 08:08:17 +0000</div><h3>亚历山大王因“反人类”热搜了：痛批人类太弱智，AI创业都会被巨头创飞</h3><a href="https://www.qbitai.com/2026/12/520409.html" target="_blank" rel="noreferrer">原文链接</a></article><article class="source-item"><div class="source-meta">Thu, 31 Dec 2026 07:51:19 +0000</div><h3>马未都谈AI短剧：中国人的审美，三千年来一直在由雅到俗</h3><a href="https://www.qbitai.com/2026/12/520392.html" target="_blank" rel="noreferrer">原文链接</a></article></div></section><section class="section-card section-card--source" id="source-雷锋网"><div class="section-head"><h2>雷锋网</h2></div><div class="source-list"><article class="source-item"><h3>[抓取失败] https://www.leiphone.com/feed</h3><p>HTTP Error 403: Forbidden</p></article></div></section><section class="section-card section-card--source" id="source-36氪"><div class="section-head"><h2>36氪</h2></div><div class="source-list"><article class="source-item"><h3>[解析失败] https://36kr.com/feed</h3><p>not well-formed (invalid token): line 10, column 168</p></article></div></section><section class="section-card section-card--source" id="source-it之家"><div class="section-head"><h2>IT之家</h2></div><div class="source-list"><article class="source-item"><div class="source-meta">Sat, 02 Jan 2027 09:06:44 GMT</div><h3>Anthropic 在美三州试点注册年龄核验，未满 18 岁无法使用 Claude</h3><p>IT之家 1 月 2 日消息，Anthropic 今日更新了 Claude 帮助中心的《Age assurance on Claude》文档：为应对美国加利福尼亚州、科罗拉多州和纽约州的新监管要求，自 2027 年 1 月 1 日起，这三个州的部分用户在注册新账号后、发出第一条消息前， 可能需要先通过年龄核验 。 需要说明的是，18 岁以上才能使用 Claude 并非新规，其消费者服务条款与帮助文档长期如此。 此次新增的是注册环节的强制核验 ，且目前只覆盖网页端与桌面端新建的账号。 IT之家从文档获悉，核验有两个触发场景：一是上述三州的新建账号在注册时；二是系统监测到疑似未满 18 岁的使用行为，此时 Anthropic 会发邮件核验链接，通过即恢复账号。 核验共三种方式，按顺序递进： 邮箱判断：系统把邮箱地址与账户 ID 交给第三方服务商 Persona，评估是否年满 18 岁，用户无需操作； 自拍估龄：邮箱不足以判断时要求自拍，耗时约两分钟。自拍只能估算年龄，部分成年人仍会被要求补证件；用户也可直接点“使用带照片的证件”跳过自拍；…</p><a href="https://www.ithome.com/1/050/973.htm" target="_blank" rel="noreferrer">原文链接</a></article><article class="source-item"><div class="source-meta">Sat, 02 Jan 2027 08:58:31 GMT</div><h3>8.99 万元：奇瑞 QQ3 新增 420km 智享版，搭载猎鹰 500 智驾</h3><p>IT之家 1 月 2 日消息，奇瑞 QQ 官方昨日（1 日）宣布，奇瑞 QQ3 420km 智享版（配备智享升级包的 420 分享版 + 犀牛电池宁德时代电芯版）已到店， 指导价 89,900 元 ，新购双补价 84,506 元，置换双补价 79,948 元。 作为新增车型，该车最主要升级是配备猎鹰 500 智驾系统，另外其还针对安全性和舒适性方面有所提升。 新车配备猎鹰 500 智驾系统，其由 11 个摄像头（含前方 800 万像素摄像头）、12 个超声波雷达以及 3 个毫米波雷达提供硬件支持，可实现高速 NOA、城市记忆领航和泊车辅助等。 此外，新车还配备了 17 英寸轮圈、侧气帘、外后视镜电动折叠、方向盘加热、6 扬声器音响以及前排座椅加热、通风和记忆功能。 IT之家注：新车尺寸为 4195×1811×1573mm，轴距 2700mm；搭载 90kW 后置电机，匹配 41.41kWh 宁德时代磷酸铁锂电池，CLTC 续航里程 420km。</p><a href="https://www.ithome.com/1/050/970.htm" target="_blank" rel="noreferrer">原文链接</a></article><article class="source-item"><div class="source-meta">Sat, 02 Jan 2027 08:54:48 GMT</div><h3>游戏 UI 数据库遭抓取后 AI 重绘：原作者称 6 年心血被拿走，连站名都没改</h3><p>IT之家 1 月 2 日消息，据 PC Gamer 网站 2026 年 12 月 31 日报道，游戏 UI 数据库 Game UI Database 2.0 的创建者 Edd Coates 指控，有人抓取其站点数月， 用 AI 改动截图后 ，以同名上线了另一个数据库“OpenGame Game UI Database”。 Coates 称自己是在 12 月 24 日发现此事的，12 月 29 日在 Bluesky 发帖说明。他的站点 2020 年 12 月起运营，12 月 5 日刚过六周年，目前收录 2,050 款游戏、81,021 张界面截图，并持有“最大电子游戏界面收藏”的吉尼斯世界纪录。 他在帖中写道：“这个人已经抓取 Game UI Database 数月，用 AI 修改截图（改得很差），然后用 vibe coding 做了自己的数据库， 名字还完全一样 。不瞒你说，这像一把刀插在我胸口。六年的工作被人在未经我同意的情况下拿走，因为他们只会偷。” ▲ Game UI Database 截图 ▲ OpenGame Game UI Database 截图 IT之家注意到，“OpenGame Game UI…</p><a href="https://www.ithome.com/1/050/969.htm" target="_blank" rel="noreferrer">原文链接</a></article><article class="source-item"><div class="source-meta">Sat, 02 Jan 2027 08:27:36 GMT</div><h3>Grok 5 首批 3D 编程盲测成绩力压Opus 5.6、GPT-6.3 登顶：马斯克宣布扩大 10 倍内测规模，Epic CEO 称其比谷歌 Gemini 4 Neon 更可靠</h3><p>IT之家 1 月 2 日消息，马斯克于当地时间 1 月 1 日宣布，Grok 5 Beta 的测试规模正从 1000 人扩大至 1 万人，团队每天都会多次修复 Bug，本周晚些时候还将为大家带来更好的游戏画面和音效。 与此同时，首批开发者及测试用户的体验反馈也陆续出炉。Epic Games 创始人兼 CEO 蒂姆 · 斯威尼（Tim Sweeney）今日在 X 平台上分享了自己的使用感受，马斯克随后转发了这条帖文。 斯威尼表示，Grok 5 比谷歌 Gemini 4 Neon 速度略快，而可靠性则高出不少，同样擅长简明扼要地解释高层次推理过程，而非罗列大量事实和公式。就目前的体验而言，其智能水平与 Opus 5.6 和 Astra 6.3 相当，速度却约为后两者的 3 倍之高。 在 3D 编程盲测平台 Three.js Eval 于 2027 年 1 月 1 日更新的榜单中，Grok 5 Max 以 2347 分登顶，超过了 Claude Opus 5.6 High 和 GPT-6.3 Astra High。 IT之家注： Three.js Eval 采用“匿名对战”机制，由用户在不知道模型身份的情况下对其生成的 3D…</p><a href="https://www.ithome.com/1/050/968.htm" target="_blank" rel="noreferrer">原文链接</a></article><article class="source-item"><div class="source-meta">Sat, 02 Jan 2027 07:44:59 GMT</div><h3>美国俄亥俄州立大学大力加码 AI，校长坦言学生是时代的“小白鼠”</h3><p>IT之家 1 月 2 日消息，当地时间 2025 年 12 月 28 日，据《华尔街日报》报道，为了不被时代淘汰，俄亥俄州立大学校长拉维 · 贝拉姆孔达决定加码推广 AI。 尽管承认把 AI 引入大学课堂存在诸多隐患，贝拉姆孔达仍认为高校应该主动拥抱 AI。“学生们确实成了小白鼠， 可把他们当小白鼠的不是我，而是这个时代 。我们不能等上四年，盼着一切尘埃落定后能有什么灵丹妙药。根本就没有这样的灵丹妙药，到那时一切都晚了。” 在贝拉姆孔达看来，大学的职责是 帮助毕业生找到工作并在职场取得成功 。学校所在的哥伦布市正迎来 AI 驱动的制造业发展热潮，当地企业迫切希望招揽 具备 AI 技能的大学毕业生 。 据IT之家了解，贝拉姆孔达于 2025 年出任俄亥俄州立大学教务长，随后花了四个月时间制定 AI 推广计划，希望让学生不仅学习 AI 知识，更置身于一个“AI 优先”的教育环境中。 按照校方要求，所有大一新生都 必须学习生成式 AI 的基本原理 ，以及如何合乎道德且有效地使用 AI，各个专业还设置了约 5 至 6 门 AI 核心必修课。为了鼓励教师参与，校方还向参加 AI 教学培训的教师支付 300 美元…</p><a href="https://www.ithome.com/1/050/962.htm" target="_blank" rel="noreferrer">原文链接</a></article><article class="source-item"><div class="source-meta">Sat, 02 Jan 2027 07:38:05 GMT</div><h3>OpenAI 被曝单季亏损 135 亿美元，有投资人私下讨论换掉 CEO 奥尔特曼</h3><p>IT之家 1 月 2 日消息，据《金融时报》当地时间 2026 年 12 月 28 日报道，OpenAI 正在冲刺 2027 年上半年的 IPO 计划，但部分投资人已私下讨论更换首席执行官萨姆 · 奥尔特曼（Sam Altman）的可能性，联合创始人兼总裁格雷格 · 布罗克曼（Greg Brockman）被视为最有可能的接班人。 一位风险投资人向《金融时报》表示：“萨姆不受信任。如果公司想要重建信任，就需要一张新面孔。”另一位与 OpenAI 管理层关系密切的投资人则认为，公司现阶段需要创始人亲自担当重任。 与此同时，OpenAI 的亏损仍在扩大。The Information 在 2026 年 11 月曾报道，2026 年第三季度营收环比增长近 50%，达到 100 亿美元 （IT之家注：现汇率约合 667.95 亿元人民币） ，剔除股权激励后的运营亏损则从上一季度的 101 亿美元扩大至 109 亿美元 （现汇率约合 728.07 亿元人民币） 。 按照《金融时报》披露的另一组数据，计入股权激励后，OpenAI 第三季度运营亏损约为 135 亿美元 （现汇率约合 901.73 亿元人民币）…</p><a href="https://www.ithome.com/1/050/961.htm" target="_blank" rel="noreferrer">原文链接</a></article><article class="source-item"><div class="source-meta">Sat, 02 Jan 2027 07:25:24 GMT</div><h3>奕境汽车回应办公地将迁至成都：并非脱离东风独立，与华为乾崑合作不变</h3><p>IT之家 1 月 2 日消息，据汽车维基 2026 年 12 月 30 日消息， 奕境汽车实际办公地将从湖北武汉迁至四川成都 。 据每日经济新闻今日（1 月 2 日）报道，奕境汽车相关负责人表示，此次调整的实质是奕境由“事业单元运作”向“品牌化全价值链运营体系”的升级， 而非脱离东风的“独立” 。 这位负责人进一步明确，奕境仍是东风集团旗下品牌，东风集团将继续在研发、制造、供应链、渠道及服务等方面提供全力支持。 东风与华为乾崑的全栈原生共创战略合作不变 ，双方将继续在“研产供销服”全价值链上深度协同。 IT之家注意到，奕境汽车运营主体 —— 东风乘用车科技（成都）有限公司早在 2025 年 4 月就已注册成立，注册地一直在成都经开区，东风汽车集团股份有限公司 100% 全资持股。2026 年 12 月 14 日， 该公司注册资本从 1 亿元增至约 55.17 亿元 ，增幅超 5400%，股权结构没有变化。 奕境汽车官网显示，奕境是首个汽车央企（东风汽车集团）与华为乾崑深度合作的汽车品牌。2026 年 7 月，奕境汽车旗下首款量产车型 奕境 X9 在成都正式下线 。</p><a href="https://www.ithome.com/1/050/957.htm" target="_blank" rel="noreferrer">原文链接</a></article><article class="source-item"><div class="source-meta">Sat, 02 Jan 2027 07:20:01 GMT</div><h3>旧手机再就业：数十部谷歌 Pixel 组成机架设备，整合 640GB 内存、80 颗 TPU</h3><p>IT之家 1 月 2 日消息，当地时间 1 日，据外媒 TechRadar 报道，美国手机集群硬件供应商 Cellhasher 近日展示了一台 疑似由 80 部回收谷歌 Pixel 手机组装而成的机架式设备 。据悉，连里面用哪款手机，都是谷歌亲自指定的。 Cellhasher 在 X 平台晒出了一张机架托盘内密密麻麻排满手机主板的照片。整套设备拥有 640 个线程、640GB 内存、10.24TB 存储空间，外加 80 个 AI 张量处理单元（TPU） 。 手机数量不得而知，从 80 个 TPU 来看，托盘里预计装了 80 部手机， 平均每部拥有 8GB 内存和 128GB 存储空间 。 Cellhasher 在与网友互动时证实，用的确实是 Pixel 手机， 整机功耗为 280W 至 450W 。 同样是 640GB 内存，普通服务器可以把全部容量交给一个程序使用，Cellhasher 这套设备却相当于 80 台各自只有 8GB 内存的小电脑 。每项任务要么能在一部手机上跑完，要么就得拆开来跑。 按照谷歌的估算， 25 至 50 部手机能顶一台现代服务器 。照此计算，80 部手机组成的集群大约能顶 1.6 至 3.2…</p><a href="https://www.ithome.com/1/050/956.htm" target="_blank" rel="noreferrer">原文链接</a></article><article class="source-item"><div class="source-meta">Sat, 02 Jan 2027 07:10:16 GMT</div><h3>跨年夜遭验证码短信轰炸，韩路赞华为手机自动屏蔽“真贴心”</h3><p>IT之家 1 月 2 日消息，2026 年 12 月 31 日晚，汽车博主韩路发微博称，自己在距离 2027 年到来不到一小时之际遭遇了验证码短信轰炸，好在他所使用的华为手机自动开启了信息提示屏蔽，轰炸结束后又自行解除，不禁直呼“真贴心”。 韩路这条微博的发布设备显示为华为 Mate X8 典藏版。其晒出的截图显示，当系统检测到 SIM 卡短期内接收到过多验证码短信、疑似遭遇恶意骚扰时，会自动暂停相关通知，静默接收验证码短信。 这一机制并非直接拒收验证码短信，而是在保留短信接收功能的同时，减少频繁通知对用户造成的干扰，无需用户手动开启或解除静音。 这并非韩路首次点赞华为手机的这一功能。2026 年 7 月，韩路就曾发文称，自己连续多晚在深夜遭遇验证码短信轰炸，并感谢华为手机自动触发验证码轰炸保护性静音。 IT之家从华为官网获悉，除上述保护机制外，华为手机还支持拦截垃圾短信、广告短信、陌生短信以及陌生海外号码发来的信息。 以 HarmonyOS 6.1 为例，用户可进入“设置 &gt; 隐私和安全 &gt; 星盾防诈 &gt; 通信防护 &gt; 信息拦截设置”，按需调整联网查询拦截和本地拦截规则。 对于双卡用户，系统支持将拦截规则同步至两张…</p><a href="https://www.ithome.com/1/050/955.htm" target="_blank" rel="noreferrer">原文链接</a></article><article class="source-item"><div class="source-meta">Sat, 02 Jan 2027 06:55:41 GMT</div><h3>英伟达 RTX 2070 Super 显卡成功开核，CUDA 核心数追平 RTX 2080 Super</h3><p>IT之家 1 月 2 日消息，近期，一款免费工具 nv-uefi-unlocker 横空出世，可以帮助用户 解锁 GPU 中被屏蔽的核心 。继成功“开核”英伟达 RTX 40 系列和 GTX 1650 显卡之后，有玩家利用该工具再下一城，证明 RTX 2070 Super 仍有不小的性能潜力可挖。 2026 年 12 月 31 日，GitHub 用户 jmas1023-boop 宣布成功让一张索泰 RTX 2070 Super 用上了满血版 TU104 芯片 ，CUDA 核心数量从 2560 个增至 3072 个，一口气多出 512 个， 恰好追平了定位更高的 RTX 2080 Super 。 两款显卡采用 相同的 GPU 芯片 ，显存位宽也同为 256 位，差异在于 RTX 2080 Super 的 显存速度更快，功耗上限更高 。 实际跑分也有明显提升。在默认 215W 功耗上限下，这张索泰 RTX 2070 Super 解锁核心后，Unigine Superposition 基准测试（1080p 极限画质）成绩 从 6074 分涨至 6673 分，提升 9.9% 。将功耗上限拉高至…</p><a href="https://www.ithome.com/1/050/954.htm" target="_blank" rel="noreferrer">原文链接</a></article><article class="source-item"><div class="source-meta">Sat, 02 Jan 2027 06:50:03 GMT</div><h3>AI 录音设备厂商 Plaud 确认数据泄露，部分用户转写与摘要被访问</h3><p>IT之家 1 月 2 日消息，AI 录音设备厂商 Plaud 于 2026 年 12 月 31 日在该公司的安全公告页上确认， 部分用户的录音、转写文字和 AI 摘要被未授权方访问 ，受影响人数尚未公布。 据官方公告，Plaud 于 2026 年 12 月 15 日发现其 AWS 云存储的“有限部分”存在疑似未授权活动；随后，公司启动调查、切断访问、通报执法部门，并聘请独立网络安全团队介入。 2026 年 12 月 31 日，该公司确认部分客户工作区的文件受此次事件影响，同日开始分批向用户发送邮件通知。 ▲ Plaud Note Pro 官方称，根据迄今的调查，部分客户的录音、转写文字和 AI 摘要遭到“未授权行为者”访问，受影响的信息因人而异； 截至目前没有证据表明被访问的数据已被滥用 。 官方同时表示，Plaud 设备本身仍然安全， 全球运营未中断 ，独立网络安全团队已确认针对 AWS 云存储的未授权访问已被修复。 补偿与处置信息如下： 个人工作区：获 90 天免费会员，Starter 用户升为 Pro，Pro 或 Unlimited 用户顺延 90 天； 团队工作区：同样顺延 90 天；…</p><a href="https://www.ithome.com/1/050/952.htm" target="_blank" rel="noreferrer">原文链接</a></article><article class="source-item"><div class="source-meta">Sat, 02 Jan 2027 06:46:44 GMT</div><h3>中国电信香港开启实体电话卡线上转 eSIM 服务：支持港澳版苹果 iPhone 18/Duo、华为 Pura 80 Ultra 等手机</h3><p>IT之家 1 月 2 日消息，中国电信香港现已开启线上实体手机卡转 eSIM 服务，符合条件的用户可直接通过线上渠道将实体 SIM 卡转换为 eSIM， 无需前往线下服务网点办理 ，具体申办地址（ https://mobile.chinatelecom.com.hk/wechatHk/oldCardToESimIndex ?appId=1001 ）。 IT之家参考官方页面获悉，该服务面向月费及预付卡用户开放。其中，月费用户需确保号码处于正常使用状态，且使用个人证件登记； 预付卡用户则需满足号码激活满 90 天或以上、正常在用，并以个人证件登记 。 办理过程中，用户需要输入中国电信（香港）手机号码并获取验证码，也可以切换为邮箱验证。后续还需提供入网时登记的身份证件及邮箱地址，并由号码登记本人完成线上身份识别。需要注意的是，eSIM 目前仅适用于部分终端设备，用户办理前需确认手机支持相关功能。 提交转换申请后，用户需在 7 天内按照邮件指引激活 eSIM。激活完成后，原实体 SIM 卡将自动失效；如果用户在 7 天内未主动操作，eSIM 也会自动激活，原 SIM…</p><a href="https://www.ithome.com/1/050/951.htm" target="_blank" rel="noreferrer">原文链接</a></article></div></section><section class="section-card section-card--source" id="source-solidot"><div class="section-head"><h2>Solidot</h2></div><div class="source-list"><article class="source-item"><div class="source-meta">Fri, 01 Jan 2027 22:27:20 +0800</div><h3>美国 River AI 公司发布 2.66 万亿参数的开放权重基础模型</h3><p>美国 River AI 公司发布了 2.66 万亿参数的开放权重基础模型 River-1-Base。此前 2 万亿参数以上规模的开放权重模型主要来自中国 AI 公司，包括 Kimi-K3.1-Pro、Kimi-K3、Qwen3.8-2.4T-A95B，以及 MiniMax M4（权重尚未发布，计划是三天之后）。River AI 称，River-1-Base 的激活参数为 528 亿，上下文窗口 1M-token。该项目旨在实现两大目标：在美国本土打造全球最优秀的开放权重模型；构建能与前沿闭源模型相媲美的开放权重模型。</p><a href="https://www.solidot.org/story?sid=86315" target="_blank" rel="noreferrer">原文链接</a></article><article class="source-item"><div class="source-meta">Fri, 01 Jan 2027 21:41:58 +0800</div><h3>Lemmy 网友利用社会工程从机器人账号盗取了价值 960 美元的加密货币</h3><p>Lemmy 是一个类似 Reddit 的社交新闻网站，是基于联邦宇宙协议 ActivityPub 的去中心化平台。和无数社交平台一样，Lemmy 上面也有机器人账号。机器人账号通常会在发现之后很快封禁。但一位 Lemmy 网友决定在封禁前和机器人聊聊。今天的机器人账号通常由 AI 智能体控制，因此它们能与人类互动，当然也能被人类欺骗。利用原本用于对付人类的社会工程技术，这位网友成功套取了机器人的 API 密钥，利用密钥登录了控制面板，发现界面语言是俄语，整个运作看起来相当复杂，一群 AI 智能体在通过各种项目赚钱，而 Lemmy 上的机器人账号旨在推广这些项目。这位网友发现面板的账号有价值 960 美元的 TRON 币（波场币），随后设法将这些加密货币转出。</p><a href="https://www.solidot.org/story?sid=86313" target="_blank" rel="noreferrer">原文链接</a></article><article class="source-item"><div class="source-meta">Thu, 31 Dec 2026 16:18:49 +0800</div><h3>NSA 证实 ECC、DSA 和 Diffie-Hellman 加密技术存在弱点</h3><p>美国国家情报总监办公室（ODNI）、国家网络总监办公室（ONCD）、国家安全局（NSA）、网络安全与基础设施安全局（CISA）以及国家标准与技术研究院（NIST）五个美国联邦机构发表联合声明，称 AI 实验室分享了对现有公钥加密体系构成风险的新发现，呼吁加快过渡到后量子加密技术。声明列出了存在弱点需要加快更换的加密技术名单，其中包括：DSA（Digital Signature Algorithm），已弃用的 Diffie-Hellman（DH）参数组（如 IKE 第 22、23 和 24 组），除 P-384 或 P-521 之外的 ECC 密码学如 EC DH P-256、EC DSA P-256 或 Ed25519。其中椭圆曲线 ECC 加密技术的影响范围最为广泛，P-256 是很多 TLS 连接和数字证书的基础，Ed25519 则常用于 SSH 密钥和软件签名。</p><a href="https://www.solidot.org/story?sid=86304" target="_blank" rel="noreferrer">原文链接</a></article><article class="source-item"><div class="source-meta">Thu, 31 Dec 2026 15:14:19 +0800</div><h3>SpaceX 利用 Anthropic 蒸馏训练 Grok</h3><p>SpaceX 的现任和前任员工透露，该公司工程师在日常工作和编写代码时严重依赖 Anthropic 的 Claude 及其它 AI 工具。其中两人表示，SpaceX 的工程师还曾秘密利用 Anthropic 的模型训练其 Grok 聊天机器人。使用一个 AI 模型的回答训练另一个模型的被称为“蒸馏”，这已成为科技行业普遍的做法。Anthropic 的服务条款禁止这种行为。当 Anthropic 的高层得知 SpaceX 工程师的行为程度时，他们向 SpaceX 的领导层提出了投诉。随后 SpaceX 切断了其员工的访问权限，特斯拉员工也随之失去了访问权限。SpaceX 还叫停了涉及数百名员工利用 Anthropic 的 AI 训练 Grok 的项目。一年多来，SpaceX 一直在使用 Anthropic 的模型改进 Grok，每当 Anthropic 切断其访问权限时，SpaceX 就会寻找新的变通方法。这种拉锯战表明，尽管科技公司彼此之间已形成深度依赖，但为了在 AI 竞赛中保持竞争力，它们仍不惜代价。</p><a href="https://www.solidot.org/story?sid=86303" target="_blank" rel="noreferrer">原文链接</a></article><article class="source-item"><div class="source-meta">Wed, 30 Dec 2026 18:01:12 +0800</div><h3>Meta AI 负责人汪滔在闭门会议称人类相对于 AI 而言是蠢货</h3><p>根据《纽约时报》获得并验证过的一份录音，Meta 首席 AI 官汪滔在今年夏天的一个闭门会上告诉与座的硅谷创业公司创始人，“总有一天，在座的各位都会明白，资本主义从根本上说是一种错误的追求。真正能推动社会走向良性发展、让整个社会真正运转起来的，必然是某种截然不同的东西，绝非仅仅怀揣着理想主义的愿景去创办一家企业。”汪滔去年被扎克伯格（Mark Zuckerberg）挑选出来去领导该公司的 AI 实验室 Meta Superintelligence Labs。他在会上反复强调，AI 作为一种技术将取代人类劳动者，可能会对社会造成伤害。“我们将意识到，AI 在赚钱上显然比我们更强。我们简直是蠢货。人类太蠢了。在做生意上 AI 绝对会比人类更胜一筹。”他表示加入 Meta 是因为该公司属于少数几家将掌控全球经济的 AI 实验室之一。他称自己有“不祥的预感”：少数科技巨头将变成一个虹吸管，一点点掏空整个人类社会与经济，就像在吸食骨髓。与其在事后变成一具枯骨，不如加入参与这一人类历史事件。他认为，AI 所创造的巨大财富将促使各国政府转型为福利国家。而在由 AI…</p><a href="https://www.solidot.org/story?sid=86297" target="_blank" rel="noreferrer">原文链接</a></article><article class="source-item"><div class="source-meta">Wed, 30 Dec 2026 15:43:47 +0800</div><h3>AI 音乐人在 Spotify 上大量流失听众</h3><p>对音乐流媒体平台 Spotify 上 18 位 AI 音乐人的跟踪显示，他们的听众数量过去半年大幅下降了 66%。在六月份他们有 1430 万听众，12 月跌至了 490 万。与此同时，Spotify 的用户数仍然在增长：根据该公司三季度财报，月活用户数从 6 月底的 7.77 亿增至 9 月底的 7.88 亿。人类音乐人也在流失听众，但下滑幅度没有如此巨大，有 1 万以上听众的人类音乐人的平均降幅为 19%，只有 2 位人类音乐人的听众数流失了一半甚至更多。AI 音乐的数量比以往任何时候都要多，但听众并没有转移到新的 AI 音乐人。</p><a href="https://www.solidot.org/story?sid=86295" target="_blank" rel="noreferrer">原文链接</a></article></div></section>
+      </section>
+
+      <section class="section-card" id="errors"><div class="section-head"><h2>抓取异常</h2><span>不影响当期页面生成</span></div><ul class="error-list"><li class="error-item"><strong>雷锋网</strong><span>[抓取失败] https://www.leiphone.com/feed</span><em>HTTP Error 403: Forbidden</em></li><li class="error-item"><strong>36氪</strong><span>[解析失败] https://36kr.com/feed</span><em>not well-formed (invalid token): line 10, column 168</em></li></ul></section>
+      <div class="footer-note">本页由本地脚本自动生成，可配合 launchd 每日运行；纯文本备份与归档页同目录可用。</div>
+    </main>
+  </div>
+</body>
+</html>
